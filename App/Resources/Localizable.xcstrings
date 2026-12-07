@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "History" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "紀錄" } } } },
+    "Lessons" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "課程" } } } },
+    "Lessons coming soon" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "課程即將推出" } } } },
+    "No sessions yet" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "還沒有練習紀錄" } } } }
+  },
+  "version" : "1.0"
+}
