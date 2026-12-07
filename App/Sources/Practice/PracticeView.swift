@@ -92,6 +92,7 @@ struct PracticeView: View {
 
     // MARK: - Run
 
+    @MainActor
     private func ride(_ calibration: Calibration) async {
         let profile = BoardProfiles.bundled.profile(board: board, mount: mount)
         Speaker.shared.say(Prompt.countdown)
@@ -120,6 +121,7 @@ struct PracticeView: View {
         finish(calibration: calibration, profile: profile)
     }
 
+    @MainActor
     private func finish(calibration: Calibration, profile: BoardProfile) {
         let (raw, samples) = session.stop()
         let ride = RideAnalysis(samples: samples, profile: profile)

@@ -43,6 +43,7 @@ struct CalibrationView: View {
         if case .failed = phase { return true } else { return false }
     }
 
+    @MainActor
     private func run() async {
         phase = .getReady
         Speaker.shared.say(Prompt.getReady)
