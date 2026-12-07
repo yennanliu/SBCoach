@@ -1,0 +1,7 @@
+# CodeRabbit config. PRs here are stacked (each phase targets the previous phase's branch),
+# so review PRs against any base branch, not only main.
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    base_branches: [".*"]
