@@ -1,23 +1,30 @@
 import SwiftUI
 
 struct RootView: View {
-    var body: some View {
-        TabView {
-            NavigationStack {
-                Text("Lessons coming soon")
-                    .navigationTitle("Lessons")
-            }
-            .tabItem { Label("Lessons", systemImage: "list.bullet.rectangle") }
+    @AppStorage(SettingsKey.onboarded) private var onboarded = false
 
-            NavigationStack {
-                Text("No sessions yet")
-                    .navigationTitle("History")
+    var body: some View {
+        if onboarded {
+            TabView {
+                NavigationStack { LessonListView() }
+                    .tabItem { Label("Lessons", systemImage: "list.bullet.rectangle") }
+
+                NavigationStack {
+                    Text("No sessions yet")
+                        .navigationTitle("History")
+                }
+                .tabItem { Label("History", systemImage: "clock") }
+
+                NavigationStack { SettingsView() }
+                    .tabItem { Label("Settings", systemImage: "gearshape") }
             }
-            .tabItem { Label("History", systemImage: "clock") }
+        } else {
+            OnboardingView { onboarded = true }
         }
     }
 }
 
 #Preview {
     RootView()
+        .modelContainer(for: AttemptRecord.self, inMemory: true)
 }

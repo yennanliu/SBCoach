@@ -1,0 +1,89 @@
+import SBCoachKit
+import SwiftData
+import SwiftUI
+
+struct LessonDetailView: View {
+    let lesson: Lesson
+
+    @Environment(\.modelContext) private var context
+    @Query private var attempts: [AttemptRecord]
+    @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
+    @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
+
+    private var progress: LessonProgress {
+        LessonProgress(catalog: .bundled, attempts: attempts.map(\.outcome))
+    }
+
+    var body: some View {
+        List {
+            Section {
+                Text(lesson.summary.current)
+            }
+
+            Section("Videos") {
+                LessonVideos(lesson: lesson)
+            }
+
+            Section("Steps") {
+                ForEach(Array(lesson.steps.current.enumerated()), id: \.offset) { index, step in
+                    Label {
+                        Text(step)
+                    } icon: {
+                        Text("\(index + 1)").font(.callout.monospacedDigit().bold()).foregroundStyle(.tint)
+                    }
+                }
+            }
+
+            Section("Common mistakes") {
+                ForEach(lesson.commonMistakes.current, id: \.self) { mistake in
+                    Label(mistake, systemImage: "exclamationmark.triangle")
+                }
+            }
+
+            Section {
+                practice
+            }
+        }
+        .navigationTitle(lesson.title.current)
+    }
+
+    @ViewBuilder private var practice: some View {
+        if let drill = lesson.drill {
+            Label(drill.goal.current, systemImage: "target")
+        } else if progress.isPassed(lesson) {
+            Label("Done", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+        } else {
+            Button {
+                context.insert(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
+            } label: {
+                Label("Mark as done", systemImage: "checkmark.circle")
+            }
+        }
+    }
+}
+
+/// Curated videos when online; otherwise (or when none are curated yet) a YouTube search link.
+private struct LessonVideos: View {
+    let lesson: Lesson
+    private let connectivity = Connectivity.shared
+
+    var body: some View {
+        if !connectivity.isOnline {
+            Label("Videos are available when you're online. The steps below work offline.", systemImage: "wifi.slash")
+                .foregroundStyle(.secondary)
+        } else {
+            ForEach(lesson.videos, id: \.youtubeId) { video in
+                VStack(alignment: .leading, spacing: 4) {
+                    YouTubePlayerView(video: video)
+                        .aspectRatio(16 / 9, contentMode: .fit)
+                        .clipShape(.rect(cornerRadius: 8))
+                    Text(video.channel).font(.caption).foregroundStyle(.secondary)
+                }
+                .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
+            }
+            Link(destination: lesson.searchURL()) {
+                Label(lesson.videos.isEmpty ? "Find videos on YouTube" : "More on YouTube", systemImage: "play.rectangle")
+            }
+        }
+    }
+}

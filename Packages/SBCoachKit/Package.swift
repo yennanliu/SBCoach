@@ -8,7 +8,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [.library(name: "SBCoachKit", targets: ["SBCoachKit"])],
     targets: [
-        .target(name: "SBCoachKit"),
+        .target(name: "SBCoachKit", resources: [.process("Resources")]),
         .testTarget(name: "SBCoachKitTests", dependencies: ["SBCoachKit"]),
     ]
 )
