@@ -44,3 +44,10 @@ extension XCUIApplication {
         }
     }
 }
+
+extension XCUIApplication {
+    /// Static text matched ignoring case: list section headers are capitalized on iOS 18 but not on iOS 26+.
+    func text(ignoringCase label: String) -> XCUIElement {
+        staticTexts.matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+    }
+}
