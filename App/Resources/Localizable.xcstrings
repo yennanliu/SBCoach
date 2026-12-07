@@ -11,6 +11,16 @@
         }
       }
     },
+    "%lld degrees" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 度"
+          }
+        }
+      }
+    },
     "A surfskate feels more like a snowboard. Both work." : {
       "localizations" : {
         "zh-Hant" : {
@@ -21,12 +31,42 @@
         }
       }
     },
+    "About" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於"
+          }
+        }
+      }
+    },
+    "About & privacy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於與隱私"
+          }
+        }
+      }
+    },
     "Best %lld" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "最佳 %lld"
+          }
+        }
+      }
+    },
+    "Best for the snowboard drills (B3–B6), which measure the board's edge angle directly." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最適合單板練習（B3–B6），可直接量測板子的立刃角度。"
           }
         }
       }
@@ -51,12 +91,32 @@
         }
       }
     },
+    "Calibrate again every time you put it back in the pocket." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次把手機放回口袋後都要重新校正。"
+          }
+        }
+      }
+    },
     "Calibration failed" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "校正失敗"
+          }
+        }
+      }
+    },
+    "Check ground clearance: with you standing on the board, the phone must not touch the ground, even when you tilt it fully onto each edge." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查離地高度：人站在板上、板子完全壓到前刃或後刃時，手機都不能碰到地面。"
           }
         }
       }
@@ -97,6 +157,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立刃角度"
+          }
+        }
+      }
+    },
+    "Everything stays on this device: your profile, scores and sensor recordings. SBCoach has no account, no server and no analytics. Only YouTube videos need the internet, and they are played by YouTube." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有資料都留在這台裝置上：你的設定、分數與感測器錄製資料。SBCoach 沒有帳號、沒有伺服器，也沒有分析追蹤。只有 YouTube 影片需要網路，並由 YouTube 播放。"
           }
         }
       }
@@ -191,12 +261,32 @@
         }
       }
     },
+    "I understand and will ride safely" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我了解，並會安全地練習"
+          }
+        }
+      }
+    },
     "In my pocket" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "放在口袋"
+          }
+        }
+      }
+    },
+    "In your pocket (safest)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放在口袋（最安全）"
           }
         }
       }
@@ -251,6 +341,16 @@
         }
       }
     },
+    "Lesson videos belong to their YouTube creators and are played with the official YouTube player." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "課程影片屬於各 YouTube 創作者，並以 YouTube 官方播放器播放。"
+          }
+        }
+      }
+    },
     "Lessons" : {
       "localizations" : {
         "zh-Hant" : {
@@ -287,6 +387,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已標記完成"
+          }
+        }
+      }
+    },
+    "Measures your body lean, not the board, so angles are smaller and results are approximate. Good for the basics (A2–A5) and edge rocking (B2)." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "量的是身體傾斜而不是板子，所以角度較小、結果為近似值。適合基礎課程（A2–A5）與前後刃搖擺（B2）。"
           }
         }
       }
@@ -381,12 +491,42 @@
         }
       }
     },
+    "Phone placement" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機位置"
+          }
+        }
+      }
+    },
+    "Phone placement guide" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機位置說明"
+          }
+        }
+      }
+    },
     "Phone position" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "手機位置"
+          }
+        }
+      }
+    },
+    "Pick your board type in Settings: each has its own thresholds. On a regular skateboard, slightly looser trucks make leaning and turning easier." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「設定」選擇板型，每種板型有各自的門檻值。一般滑板把橋調鬆一點，會更容易傾斜與轉彎。"
           }
         }
       }
@@ -427,6 +567,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "壓腳尖讓板子傾斜。"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱私"
+          }
+        }
+      }
+    },
+    "Put the phone in a front trouser pocket or a tight armband, so it doesn't bounce." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把手機放在褲子前口袋或貼身臂套裡，避免晃動。"
+          }
+        }
+      }
+    },
+    "Put the phone in a slim, hard, shock-absorbing case." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把手機裝進薄型、堅固、可吸震的手機殼。"
           }
         }
       }
@@ -481,22 +651,32 @@
         }
       }
     },
+    "Ride safely" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全第一"
+          }
+        }
+      }
+    },
+    "SBCoach gives training feedback, not professional instruction. You ride at your own risk." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SBCoach 提供的是練習回饋，不是專業教學。練習風險請自行承擔。"
+          }
+        }
+      }
+    },
     "Score %lld of 100" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "分數 %lld／100"
-          }
-        }
-      }
-    },
-    "See the live edge angle and record raw sensor data." : {
-      "localizations" : {
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看即時立刃角度，並錄製原始感測器資料。"
           }
         }
       }
@@ -511,6 +691,16 @@
         }
       }
     },
+    "Sensor check shows the live edge angle and records raw sensor data." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感測器檢查會顯示即時立刃角度，並可錄製原始感測器資料。"
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "zh-Hant" : {
@@ -521,12 +711,32 @@
         }
       }
     },
+    "Shake the board: the phone must not move. A loose phone gives wrong angles." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搖一搖板子：手機不能晃動。手機鬆動會讓角度量錯。"
+          }
+        }
+      }
+    },
     "Share recording" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "分享錄製資料"
+          }
+        }
+      }
+    },
+    "Skateboarding can cause injuries. Always wear a helmet, wrist guards and knee pads. Practice on a flat, empty area away from cars and people, at low speed. Never look at your phone while riding." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑板可能造成受傷。請務必配戴安全帽、護腕與護膝。在遠離車輛與行人的平坦空曠場地低速練習。滑行中絕對不要看手機。"
           }
         }
       }
@@ -611,12 +821,32 @@
         }
       }
     },
+    "Strap it under the deck, centered between the trucks, screen facing the deck or the ground. Any direction works: calibration figures it out." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用綁帶固定在板底、兩橋正中間，螢幕朝板面或朝地面都可以。任何方向都行，校正會自動判斷。"
+          }
+        }
+      }
+    },
     "Surfskate" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "衝浪滑板"
+          }
+        }
+      }
+    },
+    "Surfskate or regular board" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衝浪滑板或一般滑板"
           }
         }
       }
@@ -701,12 +931,32 @@
         }
       }
     },
+    "Under the board (most accurate)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定在板底（最準確）"
+          }
+        }
+      }
+    },
     "Under the board, between the trucks, gives the most accurate edge angles. Use a slim, hard case and check the ground clearance first. In a pocket is safest for beginners." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "固定在板底、兩橋中間，量到的立刃角度最準確。請使用薄型硬殼，並先確認離地高度。放在口袋對初學者最安全。"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本"
           }
         }
       }
@@ -737,6 +987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歡迎使用 SBCoach"
+          }
+        }
+      }
+    },
+    "Where do I put the phone?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機要放在哪裡？"
           }
         }
       }

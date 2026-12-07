@@ -23,6 +23,9 @@ struct CalibrationView: View {
             Text(title).font(.title2.bold()).multilineTextAlignment(.center)
             Text(detail).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Spacer()
+            if phase == .intro {
+                NavigationLink("Where do I put the phone?") { MountGuideView() }
+            }
             if phase == .intro || isFailure {
                 Button(isFailure ? "Try again" : "Start calibration") {
                     Task { await run() }
