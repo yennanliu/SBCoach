@@ -9,10 +9,7 @@ struct RootView: View {
                 NavigationStack { LessonListView() }
                     .tabItem { Label("Lessons", systemImage: "list.bullet.rectangle") }
 
-                NavigationStack {
-                    Text("No sessions yet")
-                        .navigationTitle("History")
-                }
+                NavigationStack { HistoryView() }
                 .tabItem { Label("History", systemImage: "clock") }
 
                 NavigationStack { SettingsView() }

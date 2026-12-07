@@ -1,12 +1,32 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "A surfskate feels more like a snowboard. Both work." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "衝浪滑板的感覺更像滑雪單板，兩種都可以。"
+          }
+        }
+      }
+    },
+    "Best %lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最佳 %lld"
           }
         }
       }
@@ -51,6 +71,16 @@
         }
       }
     },
+    "Details" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細數據"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "zh-Hant" : {
@@ -91,12 +121,32 @@
         }
       }
     },
+    "Focus on" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改進重點"
+          }
+        }
+      }
+    },
     "Get on the board" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "站上板子"
+          }
+        }
+      }
+    },
+    "Go" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
           }
         }
       }
@@ -151,6 +201,16 @@
         }
       }
     },
+    "Keep practicing" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續練習"
+          }
+        }
+      }
+    },
     "Knees slightly bent, board level." : {
       "localizations" : {
         "zh-Hant" : {
@@ -181,6 +241,16 @@
         }
       }
     },
+    "Lesson complete" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "課程完成"
+          }
+        }
+      }
+    },
     "Lessons" : {
       "localizations" : {
         "zh-Hant" : {
@@ -207,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "標記為完成"
+          }
+        }
+      }
+    },
+    "Marked as done" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已標記完成"
           }
         }
       }
@@ -251,6 +331,16 @@
         }
       }
     },
+    "Orange = toe edge, blue = heel edge." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橘色 ＝ 前刃，藍色 ＝ 後刃。"
+          }
+        }
+      }
+    },
     "Part A · Skateboard basics" : {
       "localizations" : {
         "zh-Hant" : {
@@ -281,6 +371,16 @@
         }
       }
     },
+    "Passes in your last 3 tries: %lld of %lld needed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近 3 次中通過 %lld 次（需要 %lld 次）"
+          }
+        }
+      }
+    },
     "Phone position" : {
       "localizations" : {
         "zh-Hant" : {
@@ -297,6 +397,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "放好手機、點「開始」，然後站上板子（在草地或地毯上）。跟著語音：先保持不動，再壓腳尖。"
+          }
+        }
+      }
+    },
+    "Practice" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始練習"
+          }
+        }
+      }
+    },
+    "Practice a lesson to see your scores here." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習任一課程後，分數會顯示在這裡。"
           }
         }
       }
@@ -361,6 +481,16 @@
         }
       }
     },
+    "Score %lld of 100" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分數 %lld／100"
+          }
+        }
+      }
+    },
     "See the live edge angle and record raw sensor data." : {
       "localizations" : {
         "zh-Hant" : {
@@ -387,6 +517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
+          }
+        }
+      }
+    },
+    "Share recording" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享錄製資料"
           }
         }
       }
@@ -451,6 +591,16 @@
         }
       }
     },
+    "Stop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止"
+          }
+        }
+      }
+    },
     "Stop and save CSV" : {
       "localizations" : {
         "zh-Hant" : {
@@ -471,12 +621,32 @@
         }
       }
     },
+    "Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after %lld seconds, or as soon as you pass." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點「開始」後放好手機，聽到「開始」再出發。滑行會在 %lld 秒後自動結束，或一過關就結束。"
+          }
+        }
+      }
+    },
     "The toe lean was too small. Lean a bit more." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "壓腳尖的幅度太小，請再多壓一點。"
+          }
+        }
+      }
+    },
+    "This drill measures the board itself. Put the phone under the board for accurate results." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個練習量測的是板子本身，請把手機固定在板底以取得準確結果。"
           }
         }
       }
@@ -497,6 +667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再試一次"
+          }
+        }
+      }
+    },
+    "Turn path" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轉彎路徑"
           }
         }
       }
