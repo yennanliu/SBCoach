@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-linux:
+    name: Core tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test SBCoachKit
+        working-directory: Packages/SBCoachKit
+        run: swift test
+
+  ios:
+    name: Build & test (iOS Simulator)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Core tests (macOS)
+        working-directory: Packages/SBCoachKit
+        run: swift test
+      - name: Generate project
+        run: xcodegen generate
+      - name: Pick a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep "$id"
+      - name: Build and run UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach \
+            -destination "id=$SIMULATOR_ID" -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tail -n 80
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TestResults.xcresult

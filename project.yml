@@ -17,6 +17,9 @@ targets:
   SBCoach:
     type: application
     platform: iOS
+    scheme:
+      testTargets: [SBCoachUITests]
+      gatherCoverageData: true
     sources:
       - App/Sources
       - App/Resources
@@ -39,3 +42,14 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_EMIT_LOC_STRINGS: YES
+  # UI tests: drive the app in the Simulator (which plays scripted motion, see SimulatedMotion).
+  SBCoachUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: SBCoach
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sbcoach.SBCoachUITests
+        GENERATE_INFOPLIST_FILE: YES
