@@ -1,0 +1,141 @@
+import SBCoachKit
+import SwiftData
+import SwiftUI
+
+/// One practice run: calibrate → countdown → ride (sound cues, early finish on pass) → results.
+struct PracticeView: View {
+    let lesson: Lesson
+    let drill: DrillSpec
+
+    @Environment(\.modelContext) private var context
+    @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
+    @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
+
+    private enum Stage {
+        case calibrate
+        case ready(Calibration)
+        case riding(Calibration)
+        case result(PracticeOutcome, Calibration)
+    }
+
+    @State private var stage = Stage.calibrate
+    @State private var session = RideSession()
+    @State private var elapsed = 0.0
+    @State private var stopRequested = false
+    @State private var rideTask: Task<Void, Never>?
+
+    var body: some View {
+        Group {
+            switch stage {
+            case .calibrate:
+                CalibrationView { stage = .ready($0) }
+            case .ready(let calibration):
+                ready(calibration)
+            case .riding:
+                riding
+            case .result(let outcome, let calibration):
+                ResultsView(lesson: lesson, outcome: outcome) {
+                    stage = .ready(calibration)
+                }
+            }
+        }
+        .navigationTitle(lesson.title.current)
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { Feedback.keepScreenAwake(true) }
+        .onDisappear {
+            rideTask?.cancel()
+            session.stop()
+            Feedback.keepScreenAwake(false)
+        }
+    }
+
+    // MARK: - Stages
+
+    private func ready(_ calibration: Calibration) -> some View {
+        VStack(spacing: 24) {
+            Spacer()
+            Image(systemName: "target").font(.system(size: 56)).foregroundStyle(.tint)
+            Text(drill.goal.current).font(.title3.bold()).multilineTextAlignment(.center)
+            Text("Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after \(Int(drill.recordingSeconds)) seconds, or as soon as you pass.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+            Button {
+                rideTask = Task { await ride(calibration) }
+            } label: {
+                Text("Go").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+        }
+        .padding()
+    }
+
+    private var riding: some View {
+        VStack(spacing: 24) {
+            EdgeGauge(roll: session.latest?.roll ?? 0, edge: session.edge)
+                .frame(height: 200)
+            ProgressView(value: min(elapsed / drill.recordingSeconds, 1))
+            Text(Duration.seconds(elapsed), format: .time(pattern: .minuteSecond))
+                .font(.largeTitle.monospacedDigit())
+            Spacer()
+            Button(role: .destructive) {
+                stopRequested = true
+            } label: {
+                Text("Stop").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+        }
+        .padding()
+    }
+
+    // MARK: - Run
+
+    private func ride(_ calibration: Calibration) async {
+        let profile = BoardProfiles.bundled.profile(board: board, mount: mount)
+        Speaker.shared.say(Prompt.countdown)
+        try? await Task.sleep(for: .seconds(4))
+        guard !Task.isCancelled else { return }
+
+        stopRequested = false
+        elapsed = 0
+        session.onEdge = { _ in Feedback.tick() }
+        session.start(calibration: calibration, profile: profile)
+        stage = .riding(calibration)
+
+        let start = ContinuousClock.now
+        var checks = 0
+        while !Task.isCancelled && !stopRequested && elapsed < drill.recordingSeconds {
+            try? await Task.sleep(for: .milliseconds(500))
+            elapsed = (ContinuousClock.now - start) / .seconds(1)
+            // Every 2 s, check whether the drill is already passed.
+            checks += 1
+            if checks % 4 == 0,
+               DrillEvaluator.evaluate(drill, RideAnalysis(samples: session.boardSamples, profile: profile)).passed {
+                break
+            }
+        }
+        guard !Task.isCancelled else { return }
+        finish(calibration: calibration, profile: profile)
+    }
+
+    private func finish(calibration: Calibration, profile: BoardProfile) {
+        let (raw, samples) = session.stop()
+        let ride = RideAnalysis(samples: samples, profile: profile)
+        let result = DrillEvaluator.evaluate(drill, ride)
+        let file = try? SessionFiles.save(raw, calibration: calibration, label: lesson.id)
+
+        context.insert(AttemptRecord(lessonId: lesson.id, passed: result.passed, score: result.score,
+                                     board: board, mount: mount, csvFileName: file))
+        try? context.save()  // don't rely on autosave: the app may be closed right after a run
+        Speaker.shared.say(result.passed ? Prompt.passed : result.tip.text)
+        stage = .result(PracticeOutcome(ride: ride, result: result), calibration)
+    }
+}
+
+/// What the results screen shows.
+struct PracticeOutcome {
+    let ride: RideAnalysis
+    let result: DrillResult
+}

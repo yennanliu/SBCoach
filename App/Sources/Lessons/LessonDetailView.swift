@@ -50,6 +50,21 @@ struct LessonDetailView: View {
     @ViewBuilder private var practice: some View {
         if let drill = lesson.drill {
             Label(drill.goal.current, systemImage: "target")
+            if !lesson.recommendedMounts.contains(mount) {
+                Label("This drill measures the board itself. Put the phone under the board for accurate results.", systemImage: "iphone.gen3")
+                    .font(.footnote).foregroundStyle(.orange)
+            }
+            if progress.isPassed(lesson) {
+                Label("Passed", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+            } else {
+                Text("Passes in your last 3 tries: \(progress.recentPasses(lesson)) of \(LessonProgress.required) needed")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            NavigationLink {
+                PracticeView(lesson: lesson, drill: drill)
+            } label: {
+                Label("Practice", systemImage: "figure.skateboarding").bold()
+            }
         } else if progress.isPassed(lesson) {
             Label("Done", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
         } else {

@@ -8,6 +8,10 @@ struct SensorCheckView: View {
     @State private var isRecording = false
     @State private var savedFile: URL?
     @State private var saveError: String?
+    @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
+    @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
+
+    private var profile: BoardProfile { BoardProfiles.bundled.profile(board: board, mount: mount) }
 
     var body: some View {
         Group {
@@ -25,7 +29,7 @@ struct SensorCheckView: View {
         let sample = session.latest
         return List {
             Section {
-                EdgeGauge(roll: sample?.roll ?? 0)
+                EdgeGauge(roll: sample?.roll ?? 0, edge: session.edge)
                     .frame(height: 160)
                     .listRowInsets(EdgeInsets())
             }
@@ -53,7 +57,7 @@ struct SensorCheckView: View {
                 }
             }
         }
-        .onAppear { if !session.isRunning { session.start(calibration: calibration) } }
+        .onAppear { if !session.isRunning { session.start(calibration: calibration, profile: profile) } }
     }
 
     private func toggleRecording(_ calibration: Calibration) {
@@ -65,10 +69,10 @@ struct SensorCheckView: View {
             } catch {
                 saveError = error.localizedDescription
             }
-            session.start(calibration: calibration)
+            session.start(calibration: calibration, profile: profile)
         } else {
             session.stop()
-            session.start(calibration: calibration)
+            session.start(calibration: calibration, profile: profile)
             isRecording = true
             savedFile = nil
         }
@@ -78,9 +82,9 @@ struct SensorCheckView: View {
 /// The board seen from behind, tilted by the edge angle: toe-side orange, heel-side blue.
 struct EdgeGauge: View {
     let roll: Double
+    let edge: BoardEdge
 
     var body: some View {
-        let edge: BoardEdge = roll > 3 ? .toe : roll < -3 ? .heel : .flat
         VStack(spacing: 12) {
             Capsule()
                 .fill(edge.color.gradient)
