@@ -28,6 +28,8 @@ targets:
         CFBundleDisplayName: SBCoach
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, zh-Hant]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSMotionUsageDescription: "SBCoach reads the motion sensors to measure your board's edge angle and turns. All data stays on your device."
