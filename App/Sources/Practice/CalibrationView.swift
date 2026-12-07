@@ -11,7 +11,7 @@ struct CalibrationView: View {
     }
 
     @State private var phase = Phase.intro
-    @State private var recorder = MotionRecorder()
+    @State private var recorder = MotionRecorder(simulation: .calibration)
 
     var body: some View {
         VStack(spacing: 24) {
