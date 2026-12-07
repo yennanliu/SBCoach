@@ -128,6 +128,7 @@ struct PracticeView: View {
 
         context.insert(AttemptRecord(lessonId: lesson.id, passed: result.passed, score: result.score,
                                      board: board, mount: mount, csvFileName: file))
+        try? context.save()  // don't rely on autosave: the app may be closed right after a run
         Speaker.shared.say(result.passed ? Prompt.passed : result.tip.text)
         stage = .result(PracticeOutcome(ride: ride, result: result), calibration)
     }

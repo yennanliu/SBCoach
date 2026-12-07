@@ -58,3 +58,15 @@ struct SettingsView: View {
         .navigationTitle("Settings")
     }
 }
+
+/// Debug-build-only switches, set with launch arguments (e.g. `-unlockAll YES` in a UI test or the Xcode scheme).
+enum DebugOptions {
+    /// Opens every lesson, to test later drills without passing the earlier ones.
+    static var unlockAll: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "unlockAll")
+        #else
+        false
+        #endif
+    }
+}
