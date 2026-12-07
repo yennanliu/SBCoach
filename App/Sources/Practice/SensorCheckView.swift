@@ -61,7 +61,7 @@ struct SensorCheckView: View {
             let (raw, _) = session.stop()
             isRecording = false
             do {
-                savedFile = SessionFiles.url(for: try SessionFiles.save(raw, label: "sensor-check"))
+                savedFile = SessionFiles.url(for: try SessionFiles.save(raw, calibration: calibration, label: "sensor-check"))
             } catch {
                 saveError = error.localizedDescription
             }

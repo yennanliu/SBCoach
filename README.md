@@ -24,3 +24,14 @@ make open          # generate SBCoach.xcodeproj and open it in Xcode
 make test          # run SBCoachKit unit tests (Command Line Tools are enough)
 make test-docker   # run the same tests on Linux in Docker
 ```
+
+### Tuning thresholds on real rides
+
+Record a run in the app (Settings → Sensor check → Record, or any practice run), share the CSV to your Mac, then:
+
+```sh
+cd Packages/SBCoachKit
+swift run sbcoach-analyze ~/Downloads/2026-12-20_101500_B4.csv --lesson B4 --board surfskate --mount board
+```
+
+It prints the detected edge segments, edge changes and the drill score. Adjust `Sources/SBCoachKit/Resources/BoardProfiles.json` until it matches what really happened (film the run to compare).
