@@ -23,10 +23,10 @@ final class PolishTests: XCTestCase {
         onboard(app)
         app.tabBars.buttons["Settings"].tap()
         app.buttons["Phone placement guide"].tap()
-        XCTAssertTrue(app.header("Under the board (most accurate)").waitForExistence(timeout: 3))
+        XCTAssertTrue(app.text(ignoringCase: "Under the board (most accurate)").waitForExistence(timeout: 3))
         app.navigationBars.buttons.firstMatch.tap()
         app.buttons["About & privacy"].tap()
-        XCTAssertTrue(app.header("Privacy").waitForExistence(timeout: 3))
+        XCTAssertTrue(app.text(ignoringCase: "Privacy").waitForExistence(timeout: 3))
         screenshot("about")
     }
 
@@ -36,13 +36,6 @@ final class PolishTests: XCTestCase {
         app.tabBars.buttons["Settings"].tap()
         app.buttons["Sensor check"].tap()
         app.buttons["Where do I put the phone?"].tap()
-        XCTAssertTrue(app.header("Under the board (most accurate)").waitForExistence(timeout: 3))
-    }
-}
-
-private extension XCUIApplication {
-    /// A list section header. iOS 18 shows headers in capitals, iOS 26+ does not: match ignoring case.
-    func header(_ text: String) -> XCUIElement {
-        staticTexts.matching(NSPredicate(format: "label ==[c] %@", text)).firstMatch
+        XCTAssertTrue(app.text(ignoringCase: "Under the board (most accurate)").waitForExistence(timeout: 3))
     }
 }
