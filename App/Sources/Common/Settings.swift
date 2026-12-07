@@ -49,6 +49,11 @@ struct SettingsView: View {
     var body: some View {
         Form {
             ProfileForm()
+            Section {
+                NavigationLink("Sensor check") { SensorCheckView() }
+            } footer: {
+                Text("See the live edge angle and record raw sensor data.")
+            }
         }
         .navigationTitle("Settings")
     }

@@ -21,6 +21,26 @@
         }
       }
     },
+    "Calibrate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "校正"
+          }
+        }
+      }
+    },
+    "Calibration failed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "校正失敗"
+          }
+        }
+      }
+    },
     "Common mistakes" : {
       "localizations" : {
         "zh-Hant" : {
@@ -41,6 +61,16 @@
         }
       }
     },
+    "Edge angle" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立刃角度"
+          }
+        }
+      }
+    },
     "Find videos on YouTube" : {
       "localizations" : {
         "zh-Hant" : {
@@ -51,12 +81,52 @@
         }
       }
     },
+    "Flat" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平板"
+          }
+        }
+      }
+    },
+    "Get on the board" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "站上板子"
+          }
+        }
+      }
+    },
     "Goofy (right foot forward)" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Goofy（右腳在前）"
+          }
+        }
+      }
+    },
+    "Heading" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方向"
+          }
+        }
+      }
+    },
+    "Heel edge" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後刃"
           }
         }
       }
@@ -77,6 +147,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "放在口袋"
+          }
+        }
+      }
+    },
+    "Knees slightly bent, board level." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "膝蓋微彎，板子保持水平。"
+          }
+        }
+      }
+    },
+    "Lean onto your toes and hold" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壓腳尖並保持住"
           }
         }
       }
@@ -141,6 +231,16 @@
         }
       }
     },
+    "Not enough sensor data. Try again." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感測器資料不足，請再試一次。"
+          }
+        }
+      }
+    },
     "Not sure? Lesson A1 helps you find out." : {
       "localizations" : {
         "zh-Hant" : {
@@ -191,6 +291,56 @@
         }
       }
     },
+    "Place the phone, tap Start, then step on the board (on grass or carpet). Follow the voice: stand still, then lean onto your toes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放好手機、點「開始」，然後站上板子（在草地或地毯上）。跟著語音：先保持不動，再壓腳尖。"
+          }
+        }
+      }
+    },
+    "Press your toes so the board tilts." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壓腳尖讓板子傾斜。"
+          }
+        }
+      }
+    },
+    "Recalibrate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新校正"
+          }
+        }
+      }
+    },
+    "Record" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄製"
+          }
+        }
+      }
+    },
+    "Recordings are saved on this device only. Share them to tune thresholds." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄製資料只存在這台裝置上。可分享出去用來調整門檻值。"
+          }
+        }
+      }
+    },
     "Regular (left foot forward)" : {
       "localizations" : {
         "zh-Hant" : {
@@ -207,6 +357,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一般滑板"
+          }
+        }
+      }
+    },
+    "See the live edge angle and record raw sensor data." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看即時立刃角度，並錄製原始感測器資料。"
+          }
+        }
+      }
+    },
+    "Sensor check" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感測器檢查"
           }
         }
       }
@@ -231,12 +401,42 @@
         }
       }
     },
+    "Stand still" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持不動"
+          }
+        }
+      }
+    },
     "Start" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "開始"
+          }
+        }
+      }
+    },
+    "Start calibration" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始校正"
+          }
+        }
+      }
+    },
+    "Step on in your riding stance." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用你的滑行站姿站上去。"
           }
         }
       }
@@ -251,12 +451,62 @@
         }
       }
     },
+    "Stop and save CSV" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止並儲存 CSV"
+          }
+        }
+      }
+    },
     "Surfskate" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "衝浪滑板"
+          }
+        }
+      }
+    },
+    "The toe lean was too small. Lean a bit more." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "壓腳尖的幅度太小，請再多壓一點。"
+          }
+        }
+      }
+    },
+    "Toe edge" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前刃"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試一次"
+          }
+        }
+      }
+    },
+    "Turning" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轉彎速度"
           }
         }
       }
@@ -307,6 +557,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歡迎使用 SBCoach"
+          }
+        }
+      }
+    },
+    "You moved while standing still. Try to stay level and quiet." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持不動時你有晃動。請盡量站穩、保持水平。"
           }
         }
       }
