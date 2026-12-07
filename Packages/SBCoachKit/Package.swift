@@ -1,4 +1,4 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.0
 import PackageDescription
 
 // Platform-independent core: content, signal processing, analysis.
@@ -10,5 +10,7 @@ let package = Package(
     targets: [
         .target(name: "SBCoachKit", resources: [.process("Resources")]),
         .testTarget(name: "SBCoachKitTests", dependencies: ["SBCoachKit"]),
-    ]
+    ],
+    // Swift 6 tools (for Swift Testing), Swift 5 language mode (the app target uses Swift 5 too).
+    swiftLanguageModes: [.v5]
 )
