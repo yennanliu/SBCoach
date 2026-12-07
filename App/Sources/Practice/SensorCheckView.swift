@@ -95,6 +95,7 @@ struct EdgeGauge: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .combine)
+        .accessibilityValue(Text("\(Int(roll.rounded())) degrees"))
     }
 }
 
