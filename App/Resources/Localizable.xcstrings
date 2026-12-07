@@ -1,10 +1,316 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "History" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "紀錄" } } } },
-    "Lessons" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "課程" } } } },
-    "Lessons coming soon" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "課程即將推出" } } } },
-    "No sessions yet" : { "localizations" : { "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "還沒有練習紀錄" } } } }
+    "A surfskate feels more like a snowboard. Both work." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衝浪滑板的感覺更像滑雪單板，兩種都可以。"
+          }
+        }
+      }
+    },
+    "Board" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "板型"
+          }
+        }
+      }
+    },
+    "Common mistakes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常見錯誤"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Find videos on YouTube" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 YouTube 上找影片"
+          }
+        }
+      }
+    },
+    "Goofy (right foot forward)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goofy（右腳在前）"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紀錄"
+          }
+        }
+      }
+    },
+    "In my pocket" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放在口袋"
+          }
+        }
+      }
+    },
+    "Learn to ride a skateboard, then train your snowboard turns on it. Your iPhone measures your edges and turns." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先學會滑板，再用它練習滑雪單板的轉彎。你的 iPhone 會量測你的立刃與轉彎。"
+          }
+        }
+      }
+    },
+    "Lessons" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "課程"
+          }
+        }
+      }
+    },
+    "Locked" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已鎖定"
+          }
+        }
+      }
+    },
+    "Mark as done" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標記為完成"
+          }
+        }
+      }
+    },
+    "More on YouTube" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 YouTube 上看更多"
+          }
+        }
+      }
+    },
+    "No sessions yet" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還沒有練習紀錄"
+          }
+        }
+      }
+    },
+    "Not sure? Lesson A1 helps you find out." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不確定嗎？A1 課程可以幫你找出來。"
+          }
+        }
+      }
+    },
+    "Part A · Skateboard basics" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part A · 滑板基礎"
+          }
+        }
+      }
+    },
+    "Part B · Snowboard on a skateboard" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part B · 用滑板練單板"
+          }
+        }
+      }
+    },
+    "Passed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通過"
+          }
+        }
+      }
+    },
+    "Phone position" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機位置"
+          }
+        }
+      }
+    },
+    "Regular (left foot forward)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regular（左腳在前）"
+          }
+        }
+      }
+    },
+    "Regular skateboard" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般滑板"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Stance" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "站姿"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
+          }
+        }
+      }
+    },
+    "Steps" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "步驟"
+          }
+        }
+      }
+    },
+    "Surfskate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "衝浪滑板"
+          }
+        }
+      }
+    },
+    "Under the board" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定在板底"
+          }
+        }
+      }
+    },
+    "Under the board, between the trucks, gives the most accurate edge angles. Use a slim, hard case and check the ground clearance first. In a pocket is safest for beginners." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定在板底、兩橋中間，量到的立刃角度最準確。請使用薄型硬殼，並先確認離地高度。放在口袋對初學者最安全。"
+          }
+        }
+      }
+    },
+    "Videos" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "影片"
+          }
+        }
+      }
+    },
+    "Videos are available when you're online. The steps below work offline." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連上網路後即可觀看影片。下方的步驟離線也能使用。"
+          }
+        }
+      }
+    },
+    "Welcome to SBCoach" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎使用 SBCoach"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

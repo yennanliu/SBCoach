@@ -1,0 +1,106 @@
+import Foundation
+import Testing
+@testable import SBCoachKit
+
+@Suite struct LessonCatalogTests {
+    let catalog = LessonCatalog.bundled
+
+    @Test func containsThePlannedLessonsInOrder() {
+        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"])
+        #expect(catalog.lessons(in: .skateboard).count == 7)
+        #expect(catalog.lessons(in: .snowboard).count == 6)
+    }
+
+    @Test(arguments: LessonCatalog.bundled.lessons)
+    func everyLessonIsFullyTranslated(lesson: Lesson) {
+        for language in Language.allCases {
+            #expect(!lesson.title[language].isEmpty)
+            #expect(!lesson.summary[language].isEmpty)
+            #expect(!lesson.searchQuery[language].isEmpty)
+            #expect(!lesson.steps[language].isEmpty)
+        }
+        #expect(lesson.steps.en.count == lesson.steps.zhTW.count, "\(lesson.id) steps differ between languages")
+        #expect(lesson.commonMistakes.en.count == lesson.commonMistakes.zhTW.count)
+    }
+
+    @Test func drillsMatchThePlan() {
+        let kinds = Dictionary(uniqueKeysWithValues: catalog.lessons.map { ($0.id, $0.drill?.kind) })
+        #expect(kinds["A0"] == .some(nil))
+        #expect(kinds["A2"] == .steady)
+        #expect(kinds["B4"] == .edgeChange)
+        #expect(kinds["B5"] == .cTurn)
+        #expect(kinds["B6"] == .sTurn)
+        #expect(catalog.lesson(id: "B6")?.drill?.reps == 4)
+    }
+
+    @Test func searchURLEncodesQuery() {
+        let url = catalog.lesson(id: "B4")!.searchURL(.zhTW).absoluteString
+        #expect(url.hasPrefix("https://www.youtube.com/results?search_query="))
+        #expect(!url.contains(" "))
+    }
+
+    @Test func embedURLUsesPrivacyEnhancedHost() {
+        let video = Video(youtubeId: "abc123", startSec: 30, channel: "X", checkedAt: "2026-12-15")
+        #expect(video.embedURL.absoluteString == "https://www.youtube-nocookie.com/embed/abc123?playsinline=1&rel=0&start=30")
+    }
+
+    @Test func nextLessonFollowsCatalogOrder() {
+        #expect(catalog.next(after: "A6")?.id == "B1")
+        #expect(catalog.next(after: "B6") == nil)
+    }
+}
+
+@Suite struct LessonProgressTests {
+    let catalog = LessonCatalog.bundled
+    let day = Date(timeIntervalSince1970: 1_800_000_000)
+
+    func attempt(_ id: String, _ passed: Bool, minutes: Double) -> AttemptOutcome {
+        AttemptOutcome(lessonId: id, date: day.addingTimeInterval(minutes * 60), passed: passed)
+    }
+
+    @Test func onlyFirstLessonUnlockedAtStart() {
+        let progress = LessonProgress(catalog: catalog, attempts: [])
+        #expect(progress.isUnlocked(catalog.lessons[0]))
+        #expect(!progress.isUnlocked(catalog.lessons[1]))
+        #expect(progress.current?.id == "A0")
+    }
+
+    @Test func lessonWithoutDrillPassesWhenMarkedDone() {
+        let progress = LessonProgress(catalog: catalog, attempts: [attempt("A0", true, minutes: 0)])
+        #expect(progress.isPassed(catalog.lesson(id: "A0")!))
+        #expect(progress.isUnlocked(catalog.lesson(id: "A1")!))
+    }
+
+    @Test func drillNeedsTwoOfLastThree() {
+        let a2 = catalog.lesson(id: "A2")!
+        let one = LessonProgress(catalog: catalog, attempts: [attempt("A2", true, minutes: 0)])
+        #expect(!one.isPassed(a2))
+
+        let two = LessonProgress(catalog: catalog, attempts: [
+            attempt("A2", true, minutes: 0), attempt("A2", false, minutes: 1), attempt("A2", true, minutes: 2),
+        ])
+        #expect(two.isPassed(a2))
+
+        // Old passes outside the last three don't count.
+        let stale = LessonProgress(catalog: catalog, attempts: [
+            attempt("A2", true, minutes: 0), attempt("A2", true, minutes: 1),
+            attempt("A2", false, minutes: 2), attempt("A2", false, minutes: 3), attempt("A2", true, minutes: 4),
+        ])
+        #expect(!stale.isPassed(a2))
+    }
+
+    @Test func optionalLessonDoesNotBlock() {
+        let passes = ["A0", "A1", "A4"].map { attempt($0, true, minutes: 0) }
+            + ["A2", "A3", "A5"].flatMap { [attempt($0, true, minutes: 1), attempt($0, true, minutes: 2)] }
+        let progress = LessonProgress(catalog: catalog, attempts: passes)
+        #expect(progress.isUnlocked(catalog.lesson(id: "B1")!))
+        #expect(progress.current?.id == "B1")
+    }
+}
+
+@Test func drillGoalsReadNaturally() {
+    let catalog = LessonCatalog.bundled
+    #expect(catalog.lesson(id: "A2")?.drill?.goal.en == "Keep the board level (within ±3°) for 20 s.")
+    #expect(catalog.lesson(id: "B4")?.drill?.goal.zhTW == "完成 6 次平順的換刃。")
+    #expect(catalog.lesson(id: "B5")?.drill?.goal.en == "Make a complete turn (90°+) on one edge.")
+}

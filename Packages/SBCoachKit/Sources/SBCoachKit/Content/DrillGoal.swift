@@ -1,0 +1,36 @@
+import Foundation
+
+extension DrillSpec {
+    /// What the rider must do to pass, in plain words.
+    public var goal: LocalizedText {
+        let n = reps ?? 1
+        let s = seconds.map { $0.formatted(.number.precision(.fractionLength(0...1))) } ?? "1"
+        let tol = toleranceDeg.map { $0.formatted(.number.precision(.fractionLength(0))) } ?? "3"
+        switch kind {
+        case .steady:
+            return LocalizedText(en: "Keep the board level (within ±\(tol)°) for \(s) s.",
+                                 zhTW: "板子保持水平（±\(tol)° 內）\(s) 秒。")
+        case .edgeHold where bothEdges == true:
+            return LocalizedText(en: "Hold the toe edge, then the heel edge, for at least \(s) s each.",
+                                 zhTW: "前刃、後刃各維持至少 \(s) 秒。")
+        case .edgeHold:
+            return LocalizedText(en: "Hold one edge for \(s) s.",
+                                 zhTW: "維持同一個刃 \(s) 秒。")
+        case .rocking:
+            return LocalizedText(en: "Rock heel ↔ toe \(n) times.",
+                                 zhTW: "前後刃來回搖擺 \(n) 次。")
+        case .edgeChange:
+            return LocalizedText(en: "Make \(n) smooth edge changes.",
+                                 zhTW: "完成 \(n) 次平順的換刃。")
+        case .cTurn:
+            return LocalizedText(en: "Make \(n == 1 ? "a complete turn" : "\(n) complete turns") (90°+) on one edge.",
+                                 zhTW: "在同一刃上完成 \(n) 個完整轉彎（90° 以上）。")
+        case .sTurn:
+            return LocalizedText(en: "Link \(n) turns with a steady rhythm.",
+                                 zhTW: "以穩定節奏連續完成 \(n) 個轉彎。")
+        case .pivot:
+            return LocalizedText(en: "Pivot 45° or more in under 1 second.",
+                                 zhTW: "1 秒內轉向 45° 以上。")
+        }
+    }
+}

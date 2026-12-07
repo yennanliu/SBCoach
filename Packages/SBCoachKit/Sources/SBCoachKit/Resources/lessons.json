@@ -1,0 +1,370 @@
+[
+  {
+    "id": "A0",
+    "track": "skateboard",
+    "title": { "en": "Safety & gear", "zh-TW": "安全與裝備" },
+    "summary": { "en": "Gear up, pick a safe spot, and learn how to fall.", "zh-TW": "穿好護具、選安全的場地，學會怎麼跌倒。" },
+    "steps": {
+      "en": [
+        "Wear a helmet, wrist guards and knee pads every time.",
+        "Pick a flat, smooth, empty area: an empty parking lot, a basketball court, a quiet park path.",
+        "Check the ground for pebbles, cracks and wet spots.",
+        "Practice falling on grass: bend your knees, go low, and roll onto your side or backside.",
+        "Never look at your phone while riding. The app talks to you."
+      ],
+      "zh-TW": [
+        "每次都戴安全帽、護腕、護膝。",
+        "選平坦、光滑、空曠的地方：空停車場、籃球場、人少的公園步道。",
+        "檢查地面有沒有小石頭、裂縫、積水。",
+        "在草地上練習跌倒：屈膝、降低重心，往側邊或臀部方向順勢滾。",
+        "滑行中絕對不要看手機，App 會用語音提醒你。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Catching a fall with straight arms (wrist injuries).", "Riding near cars, slopes or people."],
+      "zh-TW": ["用伸直的手撐地（容易傷手腕）。", "在車輛、斜坡或行人附近練習。"]
+    },
+    "searchQuery": { "en": "how to fall skateboarding beginner", "zh-TW": "滑板 跌倒 技巧" }
+  },
+  {
+    "id": "A1",
+    "track": "skateboard",
+    "title": { "en": "Find your stance", "zh-TW": "找到你的站姿" },
+    "summary": { "en": "Regular (left foot forward) or goofy (right foot forward).", "zh-TW": "Regular（左腳在前）或 goofy（右腳在前）。" },
+    "steps": {
+      "en": [
+        "Stand with your feet together and ask a friend to give you a gentle push from behind.",
+        "The foot you step forward with to catch yourself is usually your front foot.",
+        "Also try: which foot do you kick a ball with? That is often your back foot.",
+        "Left foot forward = regular. Right foot forward = goofy.",
+        "Use the same stance as on your snowboard, if you already have one."
+      ],
+      "zh-TW": [
+        "雙腳併攏站好，請朋友從後面輕輕推你一下。",
+        "你先跨出去穩住身體的那隻腳，通常就是前腳。",
+        "也可以想想：你習慣用哪隻腳踢球？那通常是後腳。",
+        "左腳在前 ＝ regular；右腳在前 ＝ goofy。",
+        "如果你已經有滑雪單板的站姿，就用一樣的。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Switching stance between sessions.", "Choosing by handedness only."],
+      "zh-TW": ["每次練習換不同站姿。", "只依慣用手來決定。"]
+    },
+    "searchQuery": { "en": "regular or goofy stance test", "zh-TW": "滑板 站姿 regular goofy" }
+  },
+  {
+    "id": "A2",
+    "track": "skateboard",
+    "title": { "en": "Standing balance", "zh-TW": "原地平衡" },
+    "summary": { "en": "Stand still on the board and keep it level.", "zh-TW": "站在板上不動，讓板子保持水平。" },
+    "steps": {
+      "en": [
+        "Put the board on grass or carpet so it can't roll.",
+        "Step on with your front foot over the front bolts, then your back foot over the back bolts.",
+        "Feet across the board, shoulder width apart.",
+        "Bend your knees a little, keep your back straight, arms relaxed.",
+        "Look forward, not at your feet, and hold still."
+      ],
+      "zh-TW": [
+        "把板子放在草地或地毯上，讓它不會滾動。",
+        "前腳先踩在前面的螺絲上方，再把後腳踩在後面的螺絲上方。",
+        "雙腳橫跨板子，與肩同寬。",
+        "膝蓋微彎，背打直，手臂放鬆。",
+        "眼睛看前方，不要看腳，保持不動。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Straight, locked knees.", "Feet too close together.", "Looking down."],
+      "zh-TW": ["膝蓋打直鎖死。", "雙腳太靠近。", "低頭看腳。"]
+    },
+    "searchQuery": { "en": "skateboard beginner balance stance", "zh-TW": "滑板 新手 平衡 站姿" },
+    "drill": { "kind": "steady", "seconds": 20, "toleranceDeg": 3 }
+  },
+  {
+    "id": "A3",
+    "track": "skateboard",
+    "title": { "en": "Push & glide", "zh-TW": "蹬地與滑行" },
+    "summary": { "en": "Push off and glide in a straight line.", "zh-TW": "蹬地出發，直線滑行。" },
+    "steps": {
+      "en": [
+        "Front foot on the front bolts, pointing forward.",
+        "Push gently with your back foot next to the board.",
+        "After 1–3 pushes, put your back foot on the board over the back bolts.",
+        "Turn your front foot sideways and bend your knees.",
+        "Glide straight with the board level."
+      ],
+      "zh-TW": [
+        "前腳踩在前面螺絲上，腳尖朝前。",
+        "後腳在板子旁邊輕輕蹬地。",
+        "蹬 1–3 下後，把後腳放回板上、踩在後面螺絲上方。",
+        "前腳轉成橫向，膝蓋微彎。",
+        "板子保持水平，直線滑行。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Pushing with the front foot (\"mongo\").", "Leaning back while gliding."],
+      "zh-TW": ["用前腳蹬地（mongo）。", "滑行時身體往後仰。"]
+    },
+    "searchQuery": { "en": "skateboard beginner how to push", "zh-TW": "滑板 新手 蹬地" },
+    "drill": { "kind": "steady", "seconds": 3, "toleranceDeg": 5 },
+    "recommendedMounts": ["board", "pocket"]
+  },
+  {
+    "id": "A4",
+    "track": "skateboard",
+    "title": { "en": "Stopping", "zh-TW": "停止" },
+    "summary": { "en": "Slow down with a foot brake, or step off safely.", "zh-TW": "用腳煞減速，或安全下板。" },
+    "steps": {
+      "en": [
+        "Glide slowly in a straight line.",
+        "Bend your front knee and keep your weight over the front foot.",
+        "Lower your back foot and let the sole lightly drag on the ground.",
+        "Press harder little by little until you stop.",
+        "At low speed you can also step off with your back foot and run it out."
+      ],
+      "zh-TW": [
+        "慢速直線滑行。",
+        "前腳膝蓋彎曲，重心放在前腳。",
+        "後腳放低，讓鞋底輕輕在地上摩擦。",
+        "慢慢加壓，直到停下來。",
+        "低速時也可以後腳先下板，順勢跑幾步停下。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Stamping the foot down hard.", "Putting weight on the braking foot."],
+      "zh-TW": ["腳用力跺地。", "把重心放在煞車的腳上。"]
+    },
+    "searchQuery": { "en": "skateboard beginner how to stop foot brake", "zh-TW": "滑板 新手 煞車 腳煞" }
+  },
+  {
+    "id": "A5",
+    "track": "skateboard",
+    "title": { "en": "Lean turns", "zh-TW": "壓板轉彎入門" },
+    "summary": { "en": "Turn by pressing your toes, then your heels.", "zh-TW": "壓腳尖轉彎，再壓腳跟轉彎。" },
+    "steps": {
+      "en": [
+        "Glide slowly with bent knees.",
+        "Press gently with your toes: the board tilts and turns toward your toe side.",
+        "Come back to level, then press with your heels to turn the other way.",
+        "Turn your head and shoulders toward where you want to go.",
+        "Hold each lean for at least a second."
+      ],
+      "zh-TW": [
+        "膝蓋微彎，慢速滑行。",
+        "腳尖輕輕下壓：板子傾斜，往腳尖方向轉。",
+        "回到水平，再用腳跟下壓，往另一邊轉。",
+        "頭和肩膀轉向你要去的方向。",
+        "每次傾斜至少維持一秒。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Leaning only the upper body while the board stays flat.", "Heel turns much weaker than toe turns."],
+      "zh-TW": ["只有上半身傾斜，板子還是平的。", "後刃轉彎比前刃弱很多。"]
+    },
+    "searchQuery": { "en": "skateboard carving lean turn beginner", "zh-TW": "滑板 壓板 轉彎" },
+    "drill": { "kind": "edgeHold", "seconds": 1, "bothEdges": true },
+    "recommendedMounts": ["board", "pocket"]
+  },
+  {
+    "id": "A6",
+    "track": "skateboard",
+    "title": { "en": "Kick turn (optional)", "zh-TW": "Kick turn（選修）" },
+    "summary": { "en": "Lift the front wheels and pivot to change direction.", "zh-TW": "抬起前輪、以後輪為軸轉向。" },
+    "steps": {
+      "en": [
+        "Start standing still, back foot on the tail.",
+        "Press the tail just enough to lift the front wheels a little.",
+        "Turn your shoulders, and the board follows.",
+        "Put the front wheels down gently.",
+        "Try small turns first, then bigger ones while rolling slowly."
+      ],
+      "zh-TW": [
+        "先原地站好，後腳踩在板尾。",
+        "輕壓板尾，讓前輪剛好離地一點點。",
+        "轉動肩膀，板子會跟著轉。",
+        "前輪輕輕放下。",
+        "先小角度練習，再在慢速滑行中轉大一點。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Pressing the tail too hard and falling backward.", "Turning only the legs, not the shoulders."],
+      "zh-TW": ["板尾壓太用力，往後跌。", "只轉腳，肩膀沒轉。"]
+    },
+    "searchQuery": { "en": "kick turn tutorial beginner", "zh-TW": "滑板 kick turn 教學" },
+    "drill": { "kind": "pivot", "reps": 1 },
+    "recommendedMounts": ["board"],
+    "isOptional": true
+  },
+  {
+    "id": "B1",
+    "track": "snowboard",
+    "title": { "en": "Snowboard stance", "zh-TW": "單板站姿" },
+    "summary": { "en": "Set up your body the way you will ride on snow.", "zh-TW": "用滑雪時的身體姿勢站上板子。" },
+    "steps": {
+      "en": [
+        "Feet a bit wider than shoulder width, like your bindings.",
+        "Bend ankles and knees. Hips over your feet, not behind them.",
+        "Upper body tall and relaxed, shoulders in line with the board.",
+        "Hands relaxed in front of you, at about hip height.",
+        "Eyes forward, over your front shoulder."
+      ],
+      "zh-TW": [
+        "雙腳比肩稍寬，像固定器的位置。",
+        "腳踝和膝蓋彎曲，髖部在雙腳正上方，不要往後坐。",
+        "上半身挺直放鬆，肩膀與板子平行。",
+        "雙手放鬆放在身體前方，大約髖部高度。",
+        "視線從前肩往前看。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Bending at the waist instead of the knees.", "Arms waving around."],
+      "zh-TW": ["彎腰而不是屈膝。", "手臂亂揮。"]
+    },
+    "searchQuery": { "en": "snowboard basic stance dryland", "zh-TW": "單板 基本站姿 陸上" }
+  },
+  {
+    "id": "B2",
+    "track": "snowboard",
+    "title": { "en": "Static edge rocking", "zh-TW": "原地前後刃搖擺" },
+    "summary": { "en": "Feel heel-side and toe-side edges without moving.", "zh-TW": "原地感受後刃與前刃。" },
+    "steps": {
+      "en": [
+        "Board on grass or carpet, in your snowboard stance.",
+        "Slowly press your toes: the board tilts onto its toe-side edge.",
+        "Come back through flat, then press your heels: heel-side edge.",
+        "Use your ankles and knees, not just your upper body.",
+        "Keep a slow, even rhythm: about 2 seconds per side."
+      ],
+      "zh-TW": [
+        "板子放在草地或地毯上，用單板站姿站好。",
+        "慢慢壓腳尖：板子傾向前刃。",
+        "經過平板回來，再壓腳跟：傾向後刃。",
+        "用腳踝和膝蓋帶動，不要只動上半身。",
+        "保持緩慢、平均的節奏：每邊約 2 秒。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Heel side much smaller than toe side.", "Rushing and wobbling."],
+      "zh-TW": ["後刃傾斜幅度比前刃小很多。", "太急，板子晃動。"]
+    },
+    "searchQuery": { "en": "surfskate snowboard training heel toe edge", "zh-TW": "陸沖板 練 單板 前刃 後刃" },
+    "drill": { "kind": "rocking", "reps": 10 }
+  },
+  {
+    "id": "B3",
+    "track": "snowboard",
+    "title": { "en": "Single-edge glide", "zh-TW": "單刃滑行" },
+    "summary": { "en": "Glide while holding one edge, like a traverse on snow.", "zh-TW": "滑行中維持一個刃，就像雪地上的橫滑。" },
+    "steps": {
+      "en": [
+        "Push off and glide in your snowboard stance.",
+        "Press your heels gently and hold a soft heel-side edge.",
+        "Keep it steady: same pressure, same tilt.",
+        "Next run, do the same on your toe-side edge.",
+        "Look where you are going, not at the board."
+      ],
+      "zh-TW": [
+        "蹬地出發，用單板站姿滑行。",
+        "輕壓腳跟，維持一個輕微的後刃。",
+        "保持穩定：壓力一樣、傾斜一樣。",
+        "下一趟改用前刃做一次。",
+        "看你要去的方向，不要看板子。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Edge fades back to flat.", "Too much tilt, turning too sharply."],
+      "zh-TW": ["刃慢慢消失、回到平板。", "傾斜太多，轉太急。"]
+    },
+    "searchQuery": { "en": "snowboard traverse drill surfskate", "zh-TW": "單板 橫滑 陸上 練習" },
+    "drill": { "kind": "edgeHold", "seconds": 3, "bothEdges": false },
+    "recommendedMounts": ["board"]
+  },
+  {
+    "id": "B4",
+    "track": "snowboard",
+    "title": { "en": "Edge change", "zh-TW": "換刃" },
+    "summary": { "en": "Roll smoothly from one edge, through flat, to the other.", "zh-TW": "從一個刃平順地經過平板換到另一個刃。" },
+    "steps": {
+      "en": [
+        "Glide on a gentle heel-side edge.",
+        "Rise up a little to release the edge: the board goes flat.",
+        "Move your weight over your toes and sink: the board rolls onto the toe-side edge.",
+        "Do it smoothly, no jumps: one flowing motion of about half a second.",
+        "Then change back from toe to heel."
+      ],
+      "zh-TW": [
+        "以輕微的後刃滑行。",
+        "身體微微站高、放掉刃：板子回到平板。",
+        "重心移到腳尖並下沉：板子滾到前刃。",
+        "動作要順，不要跳：大約半秒的一個連續動作。",
+        "再從前刃換回後刃。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Snapping from edge to edge (too fast).", "Staying flat too long between edges.", "Wobbling through the middle."],
+      "zh-TW": ["刃換得太急、太猛。", "換刃中間停在平板太久。", "中段晃動。"]
+    },
+    "searchQuery": { "en": "snowboard edge change drill skateboard", "zh-TW": "單板 換刃 陸上 練習" },
+    "drill": { "kind": "edgeChange", "reps": 6 },
+    "recommendedMounts": ["board"]
+  },
+  {
+    "id": "B5",
+    "track": "snowboard",
+    "title": { "en": "C-turn", "zh-TW": "C 字轉" },
+    "summary": { "en": "One complete turn on a single edge.", "zh-TW": "在同一個刃上完成一個完整轉彎。" },
+    "steps": {
+      "en": [
+        "Start gliding straight on a flat or very gentle slope.",
+        "Turn your head and front shoulder toward the turn.",
+        "Roll onto the edge and keep the pressure through the whole turn.",
+        "Bend your knees deeper as the turn tightens.",
+        "Finish when the board has turned across (about 90° or more)."
+      ],
+      "zh-TW": [
+        "在平地或很緩的坡上直線滑行。",
+        "頭和前肩先轉向轉彎方向。",
+        "壓上刃，整個轉彎中持續施壓。",
+        "轉彎越緊，膝蓋彎得越深。",
+        "板子轉到橫向（約 90° 以上）時結束。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Releasing the edge halfway.", "Turning with the arms instead of the edge."],
+      "zh-TW": ["轉到一半就放掉刃。", "用手臂甩，而不是用刃轉。"]
+    },
+    "searchQuery": { "en": "snowboard C turn surfskate", "zh-TW": "單板 C 字轉" },
+    "drill": { "kind": "cTurn", "reps": 1 },
+    "recommendedMounts": ["board"]
+  },
+  {
+    "id": "B6",
+    "track": "snowboard",
+    "title": { "en": "S-turn", "zh-TW": "S 字轉" },
+    "summary": { "en": "Link turns with edge changes and a steady rhythm.", "zh-TW": "用換刃串連轉彎，保持穩定節奏。" },
+    "steps": {
+      "en": [
+        "Start with a heel-side turn.",
+        "Before the board goes fully across, rise up and change edges.",
+        "Sink into the toe-side turn.",
+        "Rise, change edges, sink into the heel-side turn again.",
+        "Count a rhythm in your head (\"up – down – up – down\") and make both sides equal."
+      ],
+      "zh-TW": [
+        "先做一個後刃轉彎。",
+        "在板子完全橫過來之前，站高並換刃。",
+        "下沉進入前刃轉彎。",
+        "再站高、換刃，下沉進入後刃轉彎。",
+        "心裡數節奏（「起—壓—起—壓」），讓左右兩邊一樣。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["One side much stronger than the other.", "Uneven rhythm: one long turn, one short."],
+      "zh-TW": ["一邊比另一邊強很多。", "節奏不穩：一個轉彎長、一個短。"]
+    },
+    "searchQuery": { "en": "snowboard linked turns surfskate dryland", "zh-TW": "單板 S 彎 連續轉彎 陸上訓練" },
+    "drill": { "kind": "sTurn", "reps": 4 },
+    "recommendedMounts": ["board"]
+  }
+]
