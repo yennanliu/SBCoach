@@ -55,6 +55,7 @@ struct LessonDetailView: View {
         } else {
             Button {
                 context.insert(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
+                try? context.save()  // don't rely on autosave: the app may be closed right after
             } label: {
                 Label("Mark as done", systemImage: "checkmark.circle")
             }
