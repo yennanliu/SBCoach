@@ -11,6 +11,9 @@ enum DebugOptions {
         #endif
     }
 
+    /// `-unlockAll YES`: open every lesson, to test later drills without passing the earlier ones.
+    static var unlockAll: Bool { flag("unlockAll") }
+
     /// `-resetData YES`: start like a fresh install (no settings, no progress). Used by UI tests.
     static func resetIfRequested() {
         guard flag("resetData") else { return }
