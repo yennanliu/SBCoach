@@ -1,0 +1,26 @@
+{
+  "surfskate": {
+    "edgeEnterDeg": 6,
+    "edgeExitDeg": 3,
+    "targetPeakDeg": 12,
+    "edgeChangeMinSec": 0.2,
+    "edgeChangeMaxSec": 0.8,
+    "cTurnMinHeadingDeg": 90,
+    "sTurnMinHeadingDeg": 45,
+    "debounceSec": 0.15
+  },
+  "regular": {
+    "edgeEnterDeg": 4,
+    "edgeExitDeg": 2,
+    "targetPeakDeg": 8,
+    "edgeChangeMinSec": 0.2,
+    "edgeChangeMaxSec": 1.0,
+    "cTurnMinHeadingDeg": 60,
+    "sTurnMinHeadingDeg": 30,
+    "debounceSec": 0.15
+  },
+  "pocket": {
+    "angleMultiplier": 0.8,
+    "debounceSec": 0.2
+  }
+}

@@ -1,0 +1,192 @@
+import Foundation
+import Testing
+@testable import SBCoachKit
+
+/// One part of a scripted ride: hold `roll` degrees and turn at `yaw` °/s for `duration` seconds.
+/// Roll ramps linearly from the previous piece over the first `ramp` seconds.
+struct Piece {
+    var duration: Double
+    var roll: Double
+    var yaw: Double = 0
+    var ramp: Double = 0.4
+}
+
+/// Runs a scripted ride through the full pipeline: synthetic sensors → calibration → processing → analysis.
+func analyze(_ pieces: [Piece], board: BoardType = .surfskate, mount: MountMode = .board, noise: Double = 0.5) throws -> RideAnalysis {
+    var ride = SyntheticRide()
+    ride.noiseDeg = noise
+    let starts = pieces.indices.map { i in pieces[..<i].map(\.duration).reduce(0, +) }
+    func piece(at t: Double) -> Int { starts.lastIndex { $0 <= t } ?? 0 }
+    let roll: (Double) -> Double = { t in
+        let i = piece(at: t)
+        let p = pieces[i], previous = i > 0 ? pieces[i - 1].roll : 0
+        let k = p.ramp > 0 ? min((t - starts[i]) / p.ramp, 1) : 1
+        return previous + (p.roll - previous) * k
+    }
+    let samples = ride.samples(duration: pieces.map(\.duration).reduce(0, +), roll: roll, yawRate: { pieces[piece(at: $0)].yaw })
+    let processed = MotionProcessor.process(samples, calibration: try SyntheticRide().calibration())
+    return RideAnalysis(samples: processed, profile: BoardProfiles.bundled.profile(board: board, mount: mount))
+}
+
+/// Alternating heel/toe turns: `count` turns of `seconds` each, with `peak` degrees and `yaw` °/s.
+func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13, yaw: Double = 40) -> [Piece] {
+    [Piece(duration: 1, roll: 0)] + (0..<count).map { i in
+        let isHeel = i % 2 == 0
+        return Piece(duration: seconds[i % seconds.count], roll: isHeel ? heel : toe, yaw: isHeel ? yaw : -yaw)
+    } + [Piece(duration: 1, roll: 0)]
+}
+
+@Suite struct ProfileTests {
+    @Test func pocketModeScalesAngles() {
+        let profiles = BoardProfiles.bundled
+        let board = profiles.profile(board: .surfskate, mount: .board)
+        let pocket = profiles.profile(board: .surfskate, mount: .pocket)
+        #expect(board.edgeEnterDeg == 6)
+        #expect(abs(pocket.edgeEnterDeg - 4.8) < 1e-9)
+        #expect(pocket.debounceSec == 0.2)
+        #expect(profiles.profile(board: .regular, mount: .board).cTurnMinHeadingDeg == 60)
+    }
+}
+
+@Suite struct EdgeStateMachineTests {
+    let profile = BoardProfiles.bundled.profile(board: .surfskate, mount: .board)
+
+    @Test func hysteresisAndDebounce() {
+        var machine = EdgeStateMachine(profile: profile)
+        var changes: [EdgeStateMachine.Change] = []
+        // 0.1 s spike to 8° (shorter than debounce): ignored. Then a real toe edge from t = 1.
+        let rolls: [(Double, Double)] = (0..<300).map { i in
+            let t = Double(i) / 100
+            if t >= 0.3 && t < 0.4 { return (t, 8) }
+            if t >= 1 && t < 2 { return (t, 8) }
+            if t >= 2 && t < 2.5 { return (t, 4) }   // between exit (3) and enter (6): still toe
+            return (t, 0)
+        }
+        for (t, roll) in rolls {
+            if let change = machine.update(roll: roll, t: t) { changes.append(change) }
+        }
+        #expect(changes.map(\.edge) == [.toe, .flat])
+        #expect(abs(changes[0].since - 1) < 0.011)
+        #expect(abs(changes[1].since - 2.5) < 0.011)
+    }
+}
+
+@Suite struct DrillTests {
+    func evaluate(_ kind: DrillSpec.Kind, reps: Int? = nil, seconds: Double? = nil, tolerance: Double? = nil,
+                  both: Bool? = nil, _ ride: RideAnalysis) -> DrillResult {
+        DrillEvaluator.evaluate(DrillSpec(kind: kind, reps: reps, seconds: seconds, toleranceDeg: tolerance, bothEdges: both), ride)
+    }
+
+    @Test func steadyPassesWhenLevel() throws {
+        let ride = try analyze([Piece(duration: 22, roll: 1)])
+        let result = evaluate(.steady, seconds: 20, tolerance: 3, ride)
+        #expect(result.passed)
+        #expect(result.score == 100)
+    }
+
+    @Test func steadyFailsWhenWobbling() throws {
+        let ride = try analyze((0..<12).map { Piece(duration: 2, roll: $0 % 2 == 0 ? 6 : -6, ramp: 0.2) })
+        let result = evaluate(.steady, seconds: 20, tolerance: 3, ride)
+        #expect(!result.passed)
+        #expect(result.tip == .keepLevel)
+    }
+
+    @Test func edgeHoldBothSides() throws {
+        let good = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 1.6, roll: 10), Piece(duration: 1, roll: 0),
+                                Piece(duration: 1.6, roll: -10), Piece(duration: 1, roll: 0)])
+        #expect(evaluate(.edgeHold, seconds: 1, both: true, good).passed)
+
+        let toeOnly = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 2, roll: 10), Piece(duration: 1, roll: 0),
+                                   Piece(duration: 2, roll: -3), Piece(duration: 1, roll: 0)])
+        let result = evaluate(.edgeHold, seconds: 1, both: true, toeOnly)
+        #expect(!result.passed)
+        #expect(result.tip == .moreHeel)
+        #expect(result.score == 50)
+    }
+
+    @Test func rockingCountsAlternations() throws {
+        let pieces = [Piece(duration: 1, roll: 0)] + (0..<12).map { Piece(duration: 1.5, roll: $0 % 2 == 0 ? 10 : -10, ramp: 0.6) }
+        let result = try evaluate(.rocking, reps: 10, analyze(pieces))
+        #expect(result.passed)
+        #expect(result.metrics[0].value == 11)
+    }
+
+    @Test func smoothEdgeChangesPass() throws {
+        let pieces = [Piece(duration: 1, roll: 0)] + (0..<7).map { Piece(duration: 1.5, roll: $0 % 2 == 0 ? -12 : 12, ramp: 0.5) }
+        let ride = try analyze(pieces)
+        #expect(ride.edgeChanges.count == 6)
+        #expect(ride.edgeChanges.allSatisfy { $0.isSmooth })
+        #expect(evaluate(.edgeChange, reps: 6, ride).passed)
+    }
+
+    @Test func snappedEdgeChangesAreNotSmooth() throws {
+        let pieces = [Piece(duration: 1, roll: 0)] + (0..<7).map { Piece(duration: 1.5, roll: $0 % 2 == 0 ? -12 : 12, ramp: 0.02) }
+        let result = try evaluate(.edgeChange, reps: 6, analyze(pieces))
+        #expect(!result.passed)
+        #expect(result.tip == .smootherEdgeChange)
+    }
+
+    @Test func lingeringFlatAsksForQuickerChange() throws {
+        let pieces = [Piece(duration: 1, roll: 0)] + (0..<7).flatMap { i in
+            [Piece(duration: 1.5, roll: i % 2 == 0 ? -12 : 12, ramp: 0.2), Piece(duration: 1.2, roll: 0, ramp: 0.2)]
+        }
+        let result = try evaluate(.edgeChange, reps: 6, analyze(pieces))
+        #expect(!result.passed)
+        #expect(result.tip == .quickerEdgeChange)
+    }
+
+    @Test func cTurnNeedsHeadingChange() throws {
+        let turn = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 4, roll: 14, yaw: 30), Piece(duration: 1, roll: 0)])
+        #expect(evaluate(.cTurn, reps: 1, turn).passed)
+
+        let straight = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 4, roll: 14, yaw: 5), Piece(duration: 1, roll: 0)])
+        let result = evaluate(.cTurn, reps: 1, straight)
+        #expect(!result.passed)
+        #expect(result.tip == .holdEdgeLonger)
+    }
+
+    @Test func steadySTurnsPass() throws {
+        let result = try evaluate(.sTurn, reps: 4, analyze(sTurns(count: 5, seconds: [2])))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics[0].value == 5)
+    }
+
+    @Test func unevenRhythmFails() throws {
+        let result = try evaluate(.sTurn, reps: 4, analyze(sTurns(count: 6, seconds: [1.5, 4], yaw: 60)))
+        #expect(!result.passed)
+        #expect(result.tip == .steadyRhythm)
+    }
+
+    @Test func weakHeelSideFails() throws {
+        let result = try evaluate(.sTurn, reps: 4, analyze(sTurns(count: 5, seconds: [2], heel: -7, toe: 15)))
+        #expect(!result.passed)
+        #expect(result.tip == .moreHeel)
+    }
+
+    @Test func tooFewLinkedTurns() throws {
+        let result = try evaluate(.sTurn, reps: 4, analyze(sTurns(count: 2, seconds: [2])))
+        #expect(!result.passed)
+        #expect(result.tip == .linkTurns)
+    }
+
+    @Test func pivotDetectsQuickTurn() throws {
+        let ride = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 0.8, roll: 0, yaw: 90), Piece(duration: 1, roll: 0)])
+        #expect(evaluate(.pivot, ride).passed)
+    }
+
+    @Test func regularBoardUsesLowerThresholds() throws {
+        let profile = BoardProfiles.bundled.profile(board: .regular, mount: .board)
+        let samples = MotionProcessor.process(
+            SyntheticRide().samples(duration: 4, roll: { $0 > 1 && $0 < 3 ? 5 : 0 }),
+            calibration: try SyntheticRide().calibration())
+        #expect(RideAnalysis(samples: samples, profile: profile).edgeSegments(.toe).count == 1)
+        let surf = BoardProfiles.bundled.profile(board: .surfskate, mount: .board)
+        #expect(RideAnalysis(samples: samples, profile: surf).edgeSegments(.toe).isEmpty)
+    }
+
+    @Test func everyTipIsTranslated() {
+        for tip in Tip.allCases {
+            #expect(!tip.text.en.isEmpty && !tip.text.zhTW.isEmpty)
+        }
+    }
+}

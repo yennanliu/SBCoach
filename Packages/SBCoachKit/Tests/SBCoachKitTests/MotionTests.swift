@@ -85,3 +85,14 @@ import Testing
     }
     #expect(throws: SampleCSV.DecodingError(line: 2)) { try SampleCSV.decode("t,gx,gy,gz,rx,ry,rz\n1,2,3\n") }
 }
+
+@Test func csvCarriesCalibration() throws {
+    let ride = SyntheticRide()
+    let calibration = try ride.calibration()
+    let csv = SampleCSV.encode(ride.samples(duration: 0.1, roll: { _ in 5 }), calibration: calibration)
+    let recording = try SampleCSV.decodeRecording(csv)
+    let decoded = try #require(recording.calibration)
+    #expect((decoded.level - calibration.level).length < 1e-5)
+    #expect((decoded.rollAxis - calibration.rollAxis).length < 1e-5)
+    #expect(recording.samples.count == 10)
+}
