@@ -12,7 +12,7 @@ struct LessonListView: View {
             ForEach(Lesson.Track.allCases, id: \.self) { track in
                 Section(track.title) {
                     ForEach(catalog.lessons(in: track)) { lesson in
-                        let unlocked = progress.isUnlocked(lesson)
+                        let unlocked = progress.isUnlocked(lesson) || DebugOptions.unlockAll
                         NavigationLink(value: lesson) {
                             LessonRow(lesson: lesson, passed: progress.isPassed(lesson), unlocked: unlocked)
                         }
