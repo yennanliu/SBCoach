@@ -304,6 +304,8 @@ Feedback     { sessionId, topIssue, tips[], llmSummary? }
 
 ## 10. Open questions
 
+> **Resolved 2026-12-07.** See the [V1 plan](./plan-v1-en.md): both board types, under-deck mount with a pocket fallback, no Apple Watch, curated YouTube lessons, fully offline V1 with no LLM.
+
 1. Primary board type: surfskate only, or also regular skateboards (different thresholds)?
 2. Which mount location gives the best roll signal for typical decks — top or bottom?
 3. Do we want Apple Watch support for wrist/upper-body rotation?

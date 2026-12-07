@@ -304,6 +304,8 @@ Feedback     { sessionId, topIssue, tips[], llmSummary? }
 
 ## 10. 待決問題
 
+> **已於 2026-12-07 決定。** 詳見 [V1 開發計畫](./plan-v1-zh-tw.md)：兩種板型都支援、板底固定（口袋模式備案）、不支援 Apple Watch、使用精選 YouTube 課程、V1 完全離線且不使用 LLM。
+
 1. 主要板型：只支援衝浪滑板，還是也支援一般滑板（門檻不同）？
 2. 對一般板面來說，哪個固定位置的 roll 訊號最好——板面上方還是板底？
 3. 是否要支援 Apple Watch 來量手腕／上半身旋轉？
