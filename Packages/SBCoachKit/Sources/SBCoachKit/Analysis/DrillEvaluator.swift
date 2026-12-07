@@ -66,8 +66,13 @@ public enum DrillEvaluator {
         let changes = ride.edgeChanges
         let smooth = changes.filter(\.isSmooth).count
         let average = changes.isEmpty ? 0 : changes.map(\.transitionSec).reduce(0, +) / Double(changes.count)
+        // Tip from the edge changes that were not smooth: mostly too slow, or mostly too fast.
+        // If all were smooth, there were just too few of them.
+        let rough = changes.filter { !$0.isSmooth }
+        let tooSlow = rough.filter { $0.transitionSec > ride.profile.edgeChangeMaxSec }.count
         let tip: Tip = changes.isEmpty ? .deeperEdge
-            : average > ride.profile.edgeChangeMaxSec ? .quickerEdgeChange : .smootherEdgeChange
+            : rough.isEmpty ? .rideLonger
+            : tooSlow * 2 >= rough.count ? .quickerEdgeChange : .smootherEdgeChange
         return DrillResult(
             score: Double(smooth) / Double(reps), passed: smooth >= reps,
             metrics: [Metric(Name.smoothChanges, Double(smooth), unit: "×", target: Double(reps)),

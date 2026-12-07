@@ -190,3 +190,11 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         }
     }
 }
+
+@Test func tooFewSmoothEdgeChangesAsksToKeepGoing() throws {
+    // 3 smooth edge changes when 6 are needed: the advice is to keep going, not to change technique.
+    let pieces = [Piece(duration: 1, roll: 0)] + (0..<4).map { Piece(duration: 1.5, roll: $0 % 2 == 0 ? -12 : 12, ramp: 0.5) }
+    let result = DrillEvaluator.evaluate(DrillSpec(kind: .edgeChange, reps: 6), try analyze(pieces))
+    #expect(!result.passed)
+    #expect(result.tip == .rideLonger)
+}
