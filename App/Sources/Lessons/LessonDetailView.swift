@@ -20,6 +20,13 @@ struct LessonDetailView: View {
                 Text(lesson.summary.current)
             }
 
+            if let drill = lesson.drill {
+                Section("How it looks") {
+                    DrillDemoView(kind: drill.kind)
+                        .padding(.vertical, 4)
+                }
+            }
+
             Section("Videos") {
                 LessonVideos(lesson: lesson)
             }

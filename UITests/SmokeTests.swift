@@ -11,6 +11,7 @@ final class SmokeTests: XCTestCase {
         onboard(app)
         XCTAssertTrue(app.tabBars.buttons["Lessons"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.tabBars.buttons["History"].exists)
+        XCTAssertTrue(app.tabBars.buttons["Home"].exists)
         screenshot("launch")
     }
 }

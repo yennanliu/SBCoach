@@ -1,12 +1,12 @@
 import XCTest
 
-/// M1: onboarding, lesson list, lock/unlock, mark as done, persistence, Traditional Chinese.
+/// M1: onboarding, lesson list (all open, "Next" tag), mark as done, persistence, Traditional Chinese.
 final class LessonTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
     }
 
-    func testOnboardingThenUnlockByMarkingDone() {
+    func testAllLessonsOpenAndMarkingDoneMovesNext() {
         let app = launch(["-resetData", "YES"])
         XCTAssertTrue(app.navigationBars["Welcome to SBCoach"].waitForExistence(timeout: 5))
         screenshot("onboarding")
@@ -14,7 +14,15 @@ final class LessonTests: XCTestCase {
 
         let a0 = app.button(containing: "Safety & gear")
         XCTAssertTrue(a0.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.button(containing: "Find your stance").isEnabled, "A1 starts locked")
+        XCTAssertTrue(a0.staticTexts["Next"].exists, "A0 is the suggested lesson")
+        XCTAssertTrue(app.button(containing: "Find your stance").isEnabled, "every lesson is open from the start")
+        let last = app.button(containing: "Figure 8")
+        app.scroll(to: last)
+        XCTAssertTrue(last.isEnabled, "even the last snowboard lesson")
+        last.tap()
+        XCTAssertTrue(app.navigationBars["Figure 8"].waitForExistence(timeout: 3))
+        app.navigationBars.buttons.firstMatch.tap()
+        for _ in 0..<8 where !a0.isHittable { app.swipeDown() }
         screenshot("lessons")
 
         a0.tap()
@@ -24,14 +32,16 @@ final class LessonTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Done"].waitForExistence(timeout: 3))
 
         app.navigationBars.buttons.firstMatch.tap()
-        XCTAssertTrue(app.button(containing: "Find your stance").isEnabled, "A1 unlocks after A0")
-        XCTAssertFalse(app.button(containing: "Standing balance").isEnabled, "A2 stays locked")
+        let a1 = app.button(containing: "Find your stance")
+        XCTAssertTrue(a1.waitForExistence(timeout: 3))
+        XCTAssertTrue(a1.staticTexts["Next"].exists, "Next moves on after A0 is done")
 
         // Progress survives a relaunch.
         app.terminate()
         let again = launch()
+        openLessons(again)
         XCTAssertTrue(again.button(containing: "Find your stance").waitForExistence(timeout: 5))
-        XCTAssertTrue(again.button(containing: "Find your stance").isEnabled, "progress must be saved")
+        XCTAssertTrue(again.button(containing: "Find your stance").staticTexts["Next"].exists, "progress must be saved")
     }
 
     func testLessonDetailInTraditionalChinese() {
@@ -47,7 +57,7 @@ final class LessonTests: XCTestCase {
 
     /// S-turn plan P1: tips on the snowboard lessons and the skateboard-to-snow guide.
     func testSnowGuideAndTips() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        let app = launch(["-resetData", "YES"])
         onboard(app)
 
         let guide = app.button(containing: "What transfers to snow")
@@ -71,7 +81,7 @@ final class LessonTests: XCTestCase {
 
     /// S-turn plan step 2: the optional radius ladder sits after the S-turn and shows its goal.
     func testRadiusLadderLesson() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         let row = app.button(containing: "Radius ladder")
         app.scroll(to: row)
@@ -85,7 +95,7 @@ final class LessonTests: XCTestCase {
 
     /// S-turn plan step 3: the weekly plan counts this week's sessions and links to the lessons.
     func testWeeklyPlan() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        let app = launch(["-resetData", "YES"])
         onboard(app)
         app.buttons["Weekly plan"].tap()
         XCTAssertTrue(app.staticTexts["This week: 0 of 3 sessions"].waitForExistence(timeout: 5))
@@ -98,7 +108,7 @@ final class LessonTests: XCTestCase {
 
     /// S-turn plan step 4: the optional tic-tac (Part A) and figure 8 (Part B) lessons.
     func testTicTacAndFigure8Lessons() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         for (title, goal) in [("Tic-tac", "Swing the nose left and right 10 times, at an even beat."),
                               ("Figure 8", "Ride a figure 8: a full loop one way, then a full loop the other way.")] {
@@ -114,7 +124,7 @@ final class LessonTests: XCTestCase {
 
     /// Filming guide: how to film a run and what to look for (plan F3).
     func testFilmingGuide() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        let app = launch(["-resetData", "YES"])
         onboard(app)
         let row = app.button(containing: "Film yourself")
         app.scroll(to: row)

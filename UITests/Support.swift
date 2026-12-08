@@ -1,7 +1,7 @@
 import XCTest
 
 extension XCTestCase {
-    /// Launches the app in a given language, with extra launch arguments (e.g. `-unlockAll YES`).
+    /// Launches the app in a given language, with extra launch arguments (e.g. `-mount board`).
     @discardableResult
     func launch(language: String = "en", _ arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
@@ -19,14 +19,29 @@ extension XCTestCase {
         add(attachment)
     }
 
-    /// Completes onboarding if it is showing (accepting the safety notice when there is one).
+    /// Completes onboarding if it is showing (accepting the safety notice when there is one),
+    /// then opens the Lessons tab (the app opens on Home).
     func onboard(_ app: XCUIApplication, title: String = "Welcome to SBCoach", start: String = "Start") {
-        guard app.navigationBars[title].waitForExistence(timeout: 5) else { return }
-        let startButton = app.buttons[start]
-        app.scroll(to: startButton)
-        acceptSafety(app)
-        XCTAssertTrue(wait(for: startButton, "isEnabled == true"), "Start stays disabled: the safety switch did not turn on")
-        startButton.tap()
+        if app.navigationBars[title].waitForExistence(timeout: 5) {
+            let startButton = app.buttons[start]
+            app.scroll(to: startButton)
+            // Rarely, Start stays disabled after the switch turned on (seen on simulators): accept again.
+            var enabled = false
+            for _ in 0..<3 where !enabled {
+                acceptSafety(app)
+                enabled = wait(for: startButton, "isEnabled == true", timeout: 3)
+            }
+            XCTAssertTrue(enabled, "Start stays disabled: the safety switch did not turn on")
+            startButton.tap()
+        }
+        openLessons(app)
+    }
+
+    /// Taps the second tab, Lessons, whatever the language.
+    func openLessons(_ app: XCUIApplication) {
+        let lessons = app.tabBars.buttons.element(boundBy: 1)
+        XCTAssertTrue(lessons.waitForExistence(timeout: 5))
+        lessons.tap()
     }
 
     /// Turns the safety switch on. On a slow CI simulator a single tap is sometimes dropped,

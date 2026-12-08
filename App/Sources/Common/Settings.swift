@@ -4,6 +4,8 @@ import SwiftUI
 /// `@AppStorage` keys. The rider profile is three small enums, so plain user defaults are enough.
 enum SettingsKey {
     static let onboarded = "onboarded"
+    /// App language: "" follows the device, otherwise a `Language` raw value.
+    static let language = Language.overrideKey
     static let stance = "stance"
     static let board = "board"
     static let mount = "mount"
@@ -19,6 +21,8 @@ struct ProfileForm: View {
     @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
 
     var body: some View {
+        LanguagePicker()
+
         Section {
             Picker("Stance", selection: $stance) {
                 Text("Regular (left foot forward)").tag(Stance.regular)
@@ -49,3 +53,18 @@ struct ProfileForm: View {
     }
 }
 
+
+/// Device language, English or Traditional Chinese. Each language is named in itself, so it can be found whatever the current one is.
+struct LanguagePicker: View {
+    @AppStorage(SettingsKey.language) private var language = ""
+
+    var body: some View {
+        Section {
+            Picker("Language", selection: $language) {
+                Text("Device language").tag("")
+                Text(verbatim: "English").tag(Language.en.rawValue)
+                Text(verbatim: "繁體中文").tag(Language.zhTW.rawValue)
+            }
+        }
+    }
+}

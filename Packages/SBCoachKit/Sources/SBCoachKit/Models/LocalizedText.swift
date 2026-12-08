@@ -5,9 +5,26 @@ public enum Language: String, Codable, CaseIterable, Sendable {
     case en
     case zhTW = "zh-TW"
 
-    /// Picks zh-TW for any Chinese preferred language, English otherwise.
-    public static func preferred(_ preferredLanguages: [String] = Locale.preferredLanguages) -> Language {
-        preferredLanguages.first?.hasPrefix("zh") == true ? .zhTW : .en
+    /// User-defaults key of the language chosen in the app's settings. Missing or empty means "follow the device".
+    public static let overrideKey = "appLanguage"
+
+    /// The language chosen in the app's settings, if any; otherwise zh-TW for any Chinese preferred language, English otherwise.
+    public static func preferred(
+        _ preferredLanguages: [String] = Locale.preferredLanguages,
+        defaults: UserDefaults = .standard
+    ) -> Language {
+        if let chosen = defaults.string(forKey: overrideKey).flatMap(Language.init(rawValue:)) {
+            return chosen
+        }
+        return preferredLanguages.first?.hasPrefix("zh") == true ? .zhTW : .en
+    }
+
+    /// The locale UI strings are looked up in.
+    public var localeIdentifier: String {
+        switch self {
+        case .en: "en"
+        case .zhTW: "zh-Hant"
+        }
     }
 }
 

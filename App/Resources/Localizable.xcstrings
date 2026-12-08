@@ -161,12 +161,32 @@
         }
       }
     },
+    "Demo animation" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示範動畫"
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "詳細數據"
+          }
+        }
+      }
+    },
+    "Device language" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟隨裝置"
           }
         }
       }
@@ -187,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "立刃角度"
+          }
+        }
+      }
+    },
+    "Every lesson passed. Keep linking those turns!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有課程都通過了，繼續練連續轉彎吧！"
           }
         }
       }
@@ -251,6 +281,26 @@
         }
       }
     },
+    "From above" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "俯視"
+          }
+        }
+      }
+    },
+    "From behind" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後視"
+          }
+        }
+      }
+    },
     "From skateboard to snow" : {
       "localizations" : {
         "zh-Hant" : {
@@ -311,12 +361,32 @@
         }
       }
     },
+    "Guides" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指南"
+          }
+        }
+      }
+    },
     "Heading" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "方向"
+          }
+        }
+      }
+    },
+    "Heel" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "腳跟"
           }
         }
       }
@@ -341,12 +411,32 @@
         }
       }
     },
+    "Home" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁"
+          }
+        }
+      }
+    },
     "How did it feel?" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "感覺如何？"
+          }
+        }
+      }
+    },
+    "How it looks" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示範動畫"
           }
         }
       }
@@ -401,6 +491,26 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言"
+          }
+        }
+      }
+    },
+    "Last: %@ · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次：%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "Lean onto your toes and hold" : {
       "localizations" : {
         "zh-Hant" : {
@@ -451,16 +561,6 @@
         }
       }
     },
-    "Locked" : {
-      "localizations" : {
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已鎖定"
-          }
-        }
-      }
-    },
     "Longboard" : {
       "localizations" : {
         "zh-Hant" : {
@@ -507,6 +607,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 YouTube 上看更多"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一課"
           }
         }
       }
@@ -1121,6 +1231,16 @@
         }
       }
     },
+    "Toe" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "腳尖"
+          }
+        }
+      }
+    },
     "Toe edge" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1197,6 +1317,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "固定在板底、兩橋中間，量到的立刃角度最準確。請使用薄型硬殼，並先確認離地高度。放在口袋對初學者最安全。"
+          }
+        }
+      }
+    },
+    "Up next" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一步"
           }
         }
       }
@@ -1287,6 +1417,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持不動時你有晃動。請盡量站穩、保持水平。"
+          }
+        }
+      }
+    },
+    "Your practice" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的練習"
           }
         }
       }

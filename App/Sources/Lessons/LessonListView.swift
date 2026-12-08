@@ -31,11 +31,9 @@ struct LessonListView: View {
                         }
                     }
                     ForEach(catalog.lessons(in: track)) { lesson in
-                        let unlocked = progress.isUnlocked(lesson) || DebugOptions.unlockAll
                         NavigationLink(value: lesson) {
-                            LessonRow(lesson: lesson, passed: progress.isPassed(lesson), unlocked: unlocked)
+                            LessonRow(lesson: lesson, passed: progress.isPassed(lesson), isNext: progress.current == lesson)
                         }
-                        .disabled(!unlocked)
                     }
                 }
             }
@@ -48,14 +46,15 @@ struct LessonListView: View {
 private struct LessonRow: View {
     let lesson: Lesson
     let passed: Bool
-    let unlocked: Bool
+    /// The first lesson not passed yet: the suggested one. Every lesson is open.
+    let isNext: Bool
 
     var body: some View {
         HStack(spacing: 12) {
             Text(lesson.id)
                 .font(.caption.monospaced().bold())
                 .frame(width: 32, height: 32)
-                .background(.tint.opacity(unlocked ? 0.15 : 0.05), in: .circle)
+                .background(.tint.opacity(0.15), in: .circle)
             VStack(alignment: .leading, spacing: 2) {
                 Text(lesson.title.current).font(.headline)
                 Text(lesson.summary.current).font(.subheadline).foregroundStyle(.secondary)
@@ -63,16 +62,18 @@ private struct LessonRow: View {
             Spacer()
             statusIcon
         }
-        .opacity(unlocked ? 1 : 0.5)
     }
 
     @ViewBuilder private var statusIcon: some View {
         if passed {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                 .accessibilityLabel("Passed")
-        } else if !unlocked {
-            Image(systemName: "lock.fill").foregroundStyle(.secondary)
-                .accessibilityLabel("Locked")
+        } else if isNext {
+            Text("Next")
+                .font(.caption.bold())
+                .padding(.horizontal, 8).padding(.vertical, 2)
+                .background(.tint.opacity(0.15), in: .capsule)
+                .foregroundStyle(.tint)
         }
     }
 }
