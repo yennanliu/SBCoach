@@ -68,4 +68,18 @@ final class LessonTests: XCTestCase {
         app.scroll(to: tip)
         XCTAssertTrue(tip.exists, "B6 shows its tips")
     }
+
+    /// S-turn plan step 2: the optional radius ladder sits after the S-turn and shows its goal.
+    func testRadiusLadderLesson() {
+        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        onboard(app)
+        let row = app.button(containing: "Radius ladder")
+        app.scroll(to: row)
+        XCTAssertTrue(row.isEnabled)
+        row.tap()
+        let goal = app.staticTexts["Link 9 turns: a third wide and slow, a third medium, a third tight and quick."]
+        app.scroll(to: goal)
+        XCTAssertTrue(goal.exists, "B9 shows its drill goal")
+        XCTAssertTrue(app.button(containing: "Practice").exists)
+    }
 }

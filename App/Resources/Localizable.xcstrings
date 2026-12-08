@@ -391,6 +391,16 @@
         }
       }
     },
+    "Longboard" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "長板"
+          }
+        }
+      }
+    },
     "Mark as done" : {
       "localizations" : {
         "zh-Hant" : {

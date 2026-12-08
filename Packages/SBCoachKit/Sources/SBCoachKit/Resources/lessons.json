@@ -406,5 +406,47 @@
     "searchQuery": { "en": "snowboard linked turns surfskate dryland", "zh-TW": "單板 S 彎 連續轉彎 陸上訓練" },
     "drill": { "kind": "sTurn", "reps": 4 },
     "recommendedMounts": ["board"]
+  },
+  {
+    "id": "B9",
+    "track": "snowboard",
+    "title": { "en": "Radius ladder", "zh-TW": "半徑階梯" },
+    "summary": { "en": "Control speed with turn size: wide, then medium, then tight.", "zh-TW": "用轉彎大小控制速度：大彎、中彎，再到小彎。" },
+    "steps": {
+      "en": [
+        "Start with three wide, slow S-turns: long arcs, plenty of time on each edge.",
+        "Without stopping, make the next three turns shorter.",
+        "Finish with three tight, quick turns: change edges sooner, sink and rise faster.",
+        "Keep the rhythm even inside each set: count it in your head.",
+        "Stay on flat or very gentle ground. On snow, this is how you'll control speed without skidding."
+      ],
+      "zh-TW": [
+        "先做三個大而慢的 S 型轉彎：弧線長，每個刃都停留久一點。",
+        "不要停，接下來三個轉彎做短一點。",
+        "最後三個做小而快的轉彎：早一點換刃，壓和起都快一點。",
+        "每一組裡面節奏要一致：在心裡數拍子。",
+        "在平地或很緩的坡練。上雪後，這就是不靠搓雪控制速度的方法。"
+      ]
+    },
+    "commonMistakes": {
+      "en": [
+        "Making every turn the same size.",
+        "Tight turns by kicking the back foot instead of changing edges sooner.",
+        "Speeding up on a slope to make the turns feel tighter."
+      ],
+      "zh-TW": [
+        "每個轉彎都一樣大。",
+        "靠後腳甩板做小彎，而不是早一點換刃。",
+        "在斜坡上加速，讓轉彎感覺變小。"
+      ]
+    },
+    "tips": {
+      "en": ["Wide turns are for control, tight turns are for rhythm. On snow you'll use both to manage speed."],
+      "zh-TW": ["大彎練控制，小彎練節奏。上雪後兩種都會用來控制速度。"]
+    },
+    "searchQuery": { "en": "snowboard turn shape speed control drill", "zh-TW": "單板 轉彎 大小 控速 練習" },
+    "drill": { "kind": "radiusLadder", "reps": 9 },
+    "recommendedMounts": ["board"],
+    "isOptional": true
   }
 ]

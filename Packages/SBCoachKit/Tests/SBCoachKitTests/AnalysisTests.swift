@@ -169,6 +169,67 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         #expect(result.tip == .linkTurns)
     }
 
+    /// Wide → medium → tight: three turns each, shorter every set. Faster yaw keeps tight turns above the minimum heading.
+    func ladder(wide: Double = 3, medium: Double = 2, tight: Double = 1.4) -> [Piece] {
+        let sets = [(wide, 30.0), (medium, 40.0), (tight, 60.0)]
+        var pieces = [Piece(duration: 1, roll: 0)]
+        for (i, (seconds, yaw)) in sets.flatMap({ Array(repeating: $0, count: 3) }).enumerated() {
+            let isHeel = i % 2 == 0
+            pieces.append(Piece(duration: seconds, roll: isHeel ? -13 : 13, yaw: isHeel ? yaw : -yaw))
+        }
+        return pieces + [Piece(duration: 1, roll: 0)]
+    }
+
+    @Test func radiusLadderPassesWhenTurnsGetTighter() throws {
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(ladder()))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics[0].value == 9)
+        #expect(result.metrics[1].value > result.metrics[2].value && result.metrics[2].value > result.metrics[3].value)
+    }
+
+    @Test func radiusLadderFailsWhenTurnsStayTheSameSize() throws {
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(sTurns(count: 9, seconds: [2], yaw: 40)))
+        #expect(!result.passed)
+        #expect(result.tip == .tighterTurns)
+    }
+
+    @Test func radiusLadderNeedsEnoughTurns() throws {
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(Array(ladder().prefix(6))))
+        #expect(!result.passed)
+        #expect(result.tip == .rideLonger)
+    }
+
+    /// Alternating turns of the given lengths, each turning 90° (yaw scaled to the duration).
+    func turns(_ seconds: [Double], trailingFlat: Bool = true) -> [Piece] {
+        [Piece(duration: 1, roll: 0)] + seconds.enumerated().map { i, s in
+            Piece(duration: s, roll: i % 2 == 0 ? -13 : 13, yaw: (i % 2 == 0 ? 1 : -1) * 90 / s)
+        } + (trailingFlat ? [Piece(duration: 1, roll: 0)] : [])
+    }
+
+    @Test func radiusLadderIgnoresTheTurnStillInProgress() throws {
+        // Mid-recording: 8 finished turns, and a 9th cut short by the end of the data. It must not count,
+        // or its short duration would pass the ladder early.
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(turns([3, 3, 3, 2, 2, 2, 2, 2, 1], trailingFlat: false)))
+        #expect(!result.passed)
+        #expect(result.metrics[0].value == 8)
+    }
+
+    @Test func radiusLadderRhythmTipIsAboutEachSet() throws {
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(turns([2, 4, 6, 2.8, 2.8, 2.8, 1.8, 1.8, 1.8])))
+        #expect(!result.passed)
+        #expect(result.tip == .evenWithinSets, "not .steadyRhythm, which asks for every turn to be the same length")
+    }
+
+    @Test func radiusLadderGoalDefaultsToNineTurns() {
+        #expect(DrillSpec(kind: .radiusLadder).goal.en.hasPrefix("Link 9 turns"))
+        #expect(DrillSpec(kind: .radiusLadder, reps: 12).goal.en.hasPrefix("Link 12 turns"))
+    }
+
+    @Test func radiusLadderSplitsIntoThirds() {
+        #expect(DrillEvaluator.thirds(Array(1...10)) == [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]])
+        #expect(DrillEvaluator.thirds([1]) == [[1], [], []])
+    }
+
     @Test func pivotDetectsQuickTurn() throws {
         let ride = try analyze([Piece(duration: 1, roll: 0), Piece(duration: 0.8, roll: 0, yaw: 90), Piece(duration: 1, roll: 0)])
         #expect(evaluate(.pivot, ride).passed)
@@ -182,6 +243,14 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         #expect(RideAnalysis(samples: samples, profile: profile).edgeSegments(.toe).count == 1)
         let surf = BoardProfiles.bundled.profile(board: .surfskate, mount: .board)
         #expect(RideAnalysis(samples: samples, profile: surf).edgeSegments(.toe).isEmpty)
+    }
+
+    @Test func longboardSitsBetweenRegularAndSurfskate() {
+        let profiles = BoardProfiles.bundled
+        let long = profiles.profile(board: .longboard, mount: .board)
+        #expect(profiles.regular.edgeEnterDeg < long.edgeEnterDeg && long.edgeEnterDeg < profiles.surfskate.edgeEnterDeg)
+        #expect(profiles.regular.targetPeakDeg < long.targetPeakDeg && long.targetPeakDeg < profiles.surfskate.targetPeakDeg)
+        #expect(profiles.profile(board: .longboard, mount: .pocket).edgeEnterDeg < long.edgeEnterDeg)
     }
 
     @Test func everyTipIsTranslated() {
