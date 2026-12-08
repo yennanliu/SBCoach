@@ -95,4 +95,20 @@ final class LessonTests: XCTestCase {
         sTurns.tap()
         XCTAssertTrue(app.navigationBars["S-turn"].waitForExistence(timeout: 5), "a block opens its lesson")
     }
+
+    /// S-turn plan step 4: the optional tic-tac (Part A) and figure 8 (Part B) lessons.
+    func testTicTacAndFigure8Lessons() {
+        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        onboard(app)
+        for (title, goal) in [("Tic-tac", "Swing the nose left and right 10 times, at an even beat."),
+                              ("Figure 8", "Ride a figure 8: a full loop one way, then a full loop the other way.")] {
+            let row = app.button(containing: title)
+            app.scroll(to: row)
+            row.tap()
+            let target = app.staticTexts[goal]
+            app.scroll(to: target)
+            XCTAssertTrue(target.exists, "\(title) shows its drill goal")
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+    }
 }

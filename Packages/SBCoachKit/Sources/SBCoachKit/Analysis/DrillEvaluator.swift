@@ -12,6 +12,8 @@ public enum DrillEvaluator {
         case .sTurn: sTurn(ride, reps: drill.reps ?? 4)
         case .pivot: pivot(ride)
         case .radiusLadder: radiusLadder(ride, reps: drill.reps ?? 9)
+        case .figure8: figure8(ride)
+        case .ticTac: ticTac(ride, reps: drill.reps ?? 10)
         }
     }
 
@@ -178,7 +180,98 @@ public enum DrillEvaluator {
     /// Most rhythm variation allowed inside one third.
     static let ladderMaxCV = 0.3
 
+    /// A full loop each way. Loops are called "bigger" and "smaller", not left and right:
+    /// which way is toe side depends on the stance, which the phone doesn't know.
+    static func figure8(_ ride: RideAnalysis) -> DrillResult {
+        let (rise, drop) = biggestSwings(ride.samples.map(\.heading))
+        let bigger = max(rise, drop), smaller = min(rise, drop)
+        let (toe, heel) = peaks(ride.segments)
+        let ratio = toe > 0 ? heel / toe : 0
+
+        let loopScore = (min(bigger / figure8LoopDeg, 1) + min(smaller / figure8LoopDeg, 1)) / 2
+        let symmetryScore = ratio == 0 ? 0 : 1 - clamp((abs(log(ratio)) - log(1.3)) / 0.45)
+        let passed = smaller >= figure8LoopDeg && (0.7...1.3).contains(ratio)
+        let tip: Tip = loopScore < 1 ? .fullLoops : weakerSideTip(toe: toe, heel: heel) ?? .fullLoops
+        return DrillResult(
+            score: 0.7 * loopScore + 0.3 * symmetryScore, passed: passed,
+            metrics: [Metric(Name.biggerLoop, bigger, unit: "°", target: figure8LoopDeg),
+                      Metric(Name.smallerLoop, smaller, unit: "°", target: figure8LoopDeg),
+                      Metric(Name.toePeak, toe, unit: "°"), Metric(Name.heelPeak, heel, unit: "°")],
+            tip: tip)
+    }
+
+    /// Heading change that counts as a full figure-8 loop (a little under 360°: riders cut the last bit).
+    static let figure8LoopDeg = 300.0
+
+    /// Quick nose swings: heading turning points at least `ticTacSwingDeg` apart, with an even beat.
+    static func ticTac(_ ride: RideAnalysis, reps: Int) -> DrillResult {
+        let points = turningPoints(ride.samples, minSwing: ticTacSwingDeg)
+        let pairs = zip(points, points.dropFirst())
+        let swings = points.count > 1 ? points.count - 1 : 0
+        let sizes = pairs.map { abs($1.heading - $0.heading) }
+        let beat = coefficientOfVariation(pairs.map { $1.t - $0.t })
+        let average = sizes.isEmpty ? 0 : sizes.reduce(0, +) / Double(sizes.count)
+
+        let countScore = min(Double(swings) / Double(reps), 1)
+        let rhythmScore = swings < 2 ? 0 : 1 - clamp((beat - ticTacMaxCV) / ticTacMaxCV)
+        let passed = swings >= reps && beat <= ticTacMaxCV
+        return DrillResult(
+            score: 0.7 * countScore + 0.3 * rhythmScore, passed: passed,
+            metrics: [Metric(Name.swings, Double(swings), unit: "×", target: Double(reps)),
+                      Metric(Name.swingSize, average, unit: "°"),
+                      Metric(Name.rhythm, beat * 100, unit: "%", target: ticTacMaxCV * 100)],
+            tip: countScore < 1 ? .widerSwings : .steadyRhythm)
+    }
+
+    /// Smallest nose swing that counts for tic-tac.
+    static let ticTacSwingDeg = 20.0
+    /// Most variation allowed in the time between swings.
+    static let ticTacMaxCV = 0.3
+
     // MARK: - Helpers
+    /// Largest rise and largest drop between any earlier and later value.
+    static func biggestSwings(_ values: [Double]) -> (rise: Double, drop: Double) {
+        var low = Double.infinity, high = -Double.infinity, rise = 0.0, drop = 0.0
+        for v in values {
+            low = min(low, v)
+            high = max(high, v)
+            rise = max(rise, v - low)
+            drop = max(drop, high - v)
+        }
+        return (rise, drop)
+    }
+
+    /// Heading extremes where the direction then reverses by at least `minSwing` degrees (a zigzag filter).
+    /// Only confirmed extremes count, so the first one is where the board started moving.
+    static func turningPoints(_ samples: [BoardSample], minSwing: Double) -> [BoardSample] {
+        guard var low = samples.first else { return [] }
+        var high = low, candidate = low
+        var direction = 0  // +1 heading rising, -1 falling, 0 not decided yet
+        var points: [BoardSample] = []
+        for s in samples.dropFirst() {
+            switch direction {
+            case 0:
+                // <= and >=: while the board is still, keep the latest sample, so the first swing starts when it moves.
+                if s.heading <= low.heading { low = s }
+                if s.heading >= high.heading { high = s }
+                if high.heading - low.heading >= minSwing {
+                    let rising = high.t > low.t
+                    points.append(rising ? low : high)
+                    candidate = rising ? high : low
+                    direction = rising ? 1 : -1
+                }
+            case 1:
+                if s.heading > candidate.heading { candidate = s }
+                else if candidate.heading - s.heading >= minSwing { points.append(candidate); candidate = s; direction = -1 }
+            default:
+                if s.heading < candidate.heading { candidate = s }
+                else if s.heading - candidate.heading >= minSwing { points.append(candidate); candidate = s; direction = 1 }
+            }
+        }
+        // The last candidate is never confirmed by a reversal: the ride just ended, so its time means nothing.
+        return points
+    }
+
     /// Splits `items` into three consecutive groups of (nearly) equal size; the earlier groups get any extra.
     static func thirds<T>(_ items: [T]) -> [[T]] {
         let base = items.count / 3, extra = items.count % 3
@@ -259,5 +352,9 @@ public enum DrillEvaluator {
         static let wideTurn = LocalizedText(en: "Wide turns (average)", zhTW: "大彎（平均）")
         static let mediumTurn = LocalizedText(en: "Medium turns (average)", zhTW: "中彎（平均）")
         static let tightTurn = LocalizedText(en: "Tight turns (average)", zhTW: "小彎（平均）")
+        static let biggerLoop = LocalizedText(en: "Bigger loop", zhTW: "較大的一圈")
+        static let smallerLoop = LocalizedText(en: "Smaller loop", zhTW: "較小的一圈")
+        static let swings = LocalizedText(en: "Nose swings", zhTW: "板頭擺動次數")
+        static let swingSize = LocalizedText(en: "Average swing", zhTW: "平均擺動角度")
     }
 }

@@ -61,8 +61,8 @@ The edge state machine already gives turn duration, peak edge angle, heading cha
 | # | Drill | Source | Pass criteria (draft, tune with recordings) |
 |---|---|---|---|
 | B9 | **Radius ladder** (wide → medium → tight) | #8 step 5, #9 table | ≥ 9 turns, split in order into wide, medium and tight thirds (the rider may pause between sets or ride straight through). Each third's mean turn duration ≤ 85 % of the one before. Rhythm CV ≤ 30 % inside each third. **Done in step 2** |
-| B10 | **Figure 8** | #8 step 4 | Cumulative heading ≥ +300° on one edge pair and ≤ −300° on the other within one run. Heel/toe peak ratio 0.7–1.3 |
-| A7 | **Tic-tac** (flat ground) | #9 stage 2 | ≥ 10 yaw swings of ≥ 20° each, with a steady swing period (CV ≤ 30 %). Kick-turn style lift detection is not needed |
+| B10 | **Figure 8** | #8 step 4 | Within one run, the heading rises by ≥ 300° somewhere and drops by ≥ 300° somewhere (a full loop each way). Heel/toe peak ratio 0.7–1.3. Loops are shown as bigger/smaller, since left/right depends on stance. **Done in step 4** |
+| A7 | **Tic-tac** (flat ground) | #9 stage 2 | ≥ 10 yaw swings of ≥ 20° each (heading turning points, 20° zigzag filter; only confirmed turning points count), with a steady beat (CV ≤ 30 %). **Done in step 4** |
 | B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 8 linked turns in a row, with no push or foot-down event in between (see §3, risk R2) |
 
 New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` gets an optional `noFootDown` flag.
@@ -95,6 +95,6 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
 1. **P1 content** (about 2 days): one PR that changes `lessons.json` and the localized strings, with UI tests for the new cards. — **done, PR #11**
 2. **B9 Radius ladder + F4 Longboard profile** (about 1 week): highest value from the guides, and it reuses existing metrics. Collect 10 recordings per board type first. — **done, PR #12**
 3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session. — **done, PR #13** (local reminders not yet)
-4. **B10 Figure 8, A7 Tic-tac** (about 1 week).
+4. **B10 Figure 8, A7 Tic-tac** (about 1 week). — **done, PR #14**
 5. **B6+ no foot down**: only after the R2 spike shows that detection works.
 6. **F3 Filming guide**: together with V2 video posture.

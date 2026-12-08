@@ -6,9 +6,9 @@ import Testing
     let catalog = LessonCatalog.bundled
 
     @Test func containsThePlannedLessonsInOrder() {
-        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6", "B9"])
-        #expect(catalog.lessons(in: .skateboard).count == 7)
-        #expect(catalog.lessons(in: .snowboard).count == 7)
+        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B9", "B10"])
+        #expect(catalog.lessons(in: .skateboard).count == 8)
+        #expect(catalog.lessons(in: .snowboard).count == 8)
     }
 
     @Test(arguments: LessonCatalog.bundled.lessons)
@@ -33,6 +33,9 @@ import Testing
         #expect(kinds["B6"] == .sTurn)
         #expect(catalog.lesson(id: "B6")?.drill?.reps == 4)
         #expect(kinds["B9"] == .radiusLadder)
+        #expect(kinds["A7"] == .ticTac)
+        #expect(kinds["B10"] == .figure8)
+        #expect(catalog.lesson(id: "A7")?.isOptional == true && catalog.lesson(id: "B10")?.isOptional == true)
         #expect(catalog.lesson(id: "B9")?.isOptional == true, "B9 is extra practice and never blocks")
     }
 
@@ -64,9 +67,11 @@ import Testing
     }
 
     @Test func nextLessonFollowsCatalogOrder() {
-        #expect(catalog.next(after: "A6")?.id == "B1")
+        #expect(catalog.next(after: "A6")?.id == "A7")
+        #expect(catalog.next(after: "A7")?.id == "B1")
         #expect(catalog.next(after: "B6")?.id == "B9")
-        #expect(catalog.next(after: "B9") == nil)
+        #expect(catalog.next(after: "B9")?.id == "B10")
+        #expect(catalog.next(after: "B10") == nil)
     }
 }
 

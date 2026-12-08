@@ -43,7 +43,7 @@ public struct TrainingPlan: Sendable {
             Session(id: 2, title: LocalizedText(en: "Day 2 · Carving & S-turns", zhTW: "Day 2 · Carving 與 S 轉"), blocks: [
                 Block(minutes: 5, text: LocalizedText(en: "Warm up: easy glides", zhTW: "暖身：輕鬆滑行"), lessonId: nil),
                 Block(minutes: 10, text: LocalizedText(en: "C-turns on both edges", zhTW: "前後刃 C 字轉"), lessonId: "B5"),
-                Block(minutes: 10, text: LocalizedText(en: "Figure 8", zhTW: "8 字形"), lessonId: nil),
+                Block(minutes: 10, text: LocalizedText(en: "Figure 8", zhTW: "8 字形"), lessonId: "B10"),
                 Block(minutes: 10, text: LocalizedText(en: "Linked S-turns", zhTW: "連續 S 轉"), lessonId: "B6"),
             ]),
             Session(id: 3, title: LocalizedText(en: "Day 3 · Control & consistency", zhTW: "Day 3 · 控制與穩定"), blocks: [
