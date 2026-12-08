@@ -66,8 +66,8 @@ final class AppShellTests: XCTestCase {
         let sTurn = app.button(containing: "B6")
         app.scroll(to: sTurn)
         sTurn.tap()
-        XCTAssertTrue(app.staticTexts["How it looks"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.otherElements["drillDemo"].exists)
+        XCTAssertTrue(app.text(ignoringCase: "How it looks").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.otherElements["drillDemo"].waitForExistence(timeout: 3))
         screenshot("demo on lesson")
 
         let practice = app.button(containing: "Practice")

@@ -22,10 +22,13 @@ final class PolishTests: XCTestCase {
         let app = launch(["-resetData", "YES"])
         onboard(app)
         app.tabBars.buttons["Settings"].tap()
+        app.scroll(to: app.buttons["Phone placement guide"])
         app.buttons["Phone placement guide"].tap()
         XCTAssertTrue(app.text(ignoringCase: "Under the board (most accurate)").waitForExistence(timeout: 3))
         app.navigationBars.buttons.firstMatch.tap()
-        app.buttons["About & privacy"].tap()
+        let about = app.buttons["About & privacy"]
+        app.scroll(to: about)  // below the fold on small phones
+        about.tap()
         XCTAssertTrue(app.text(ignoringCase: "Privacy").waitForExistence(timeout: 3))
         screenshot("about")
     }
@@ -34,6 +37,7 @@ final class PolishTests: XCTestCase {
         let app = launch(["-resetData", "YES"])
         onboard(app)
         app.tabBars.buttons["Settings"].tap()
+        app.scroll(to: app.buttons["Sensor check"])
         app.buttons["Sensor check"].tap()
         app.buttons["Where do I put the phone?"].tap()
         XCTAssertTrue(app.text(ignoringCase: "Under the board (most accurate)").waitForExistence(timeout: 3))
