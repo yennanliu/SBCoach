@@ -28,6 +28,7 @@ struct SnowGuideView: View {
             FirstDayOnSnowSection()
         }
         .navigationTitle("From skateboard to snow")
+        .navigationBarTitleDisplayMode(.inline)  // the large title doesn't fit on a phone
     }
 }
 
