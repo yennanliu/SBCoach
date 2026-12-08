@@ -42,6 +42,7 @@ final class PracticeTests: XCTestCase {
         let phone = app.staticTexts["Phone: yes"]
         app.scroll(to: phone)
         XCTAssertTrue(phone.exists, "the phone judges even arcs on S-turns")
+        screenshot("self-check")
 
         app.tabBars.buttons["History"].tap()
         XCTAssertTrue(app.text(ignoringCase: "Best 100").waitForExistence(timeout: 5), "the run should be in History")
