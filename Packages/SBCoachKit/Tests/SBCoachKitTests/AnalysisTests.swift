@@ -199,6 +199,32 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         #expect(result.tip == .rideLonger)
     }
 
+    /// Alternating turns of the given lengths, each turning 90° (yaw scaled to the duration).
+    func turns(_ seconds: [Double], trailingFlat: Bool = true) -> [Piece] {
+        [Piece(duration: 1, roll: 0)] + seconds.enumerated().map { i, s in
+            Piece(duration: s, roll: i % 2 == 0 ? -13 : 13, yaw: (i % 2 == 0 ? 1 : -1) * 90 / s)
+        } + (trailingFlat ? [Piece(duration: 1, roll: 0)] : [])
+    }
+
+    @Test func radiusLadderIgnoresTheTurnStillInProgress() throws {
+        // Mid-recording: 8 finished turns, and a 9th cut short by the end of the data. It must not count,
+        // or its short duration would pass the ladder early.
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(turns([3, 3, 3, 2, 2, 2, 2, 2, 1], trailingFlat: false)))
+        #expect(!result.passed)
+        #expect(result.metrics[0].value == 8)
+    }
+
+    @Test func radiusLadderRhythmTipIsAboutEachSet() throws {
+        let result = try evaluate(.radiusLadder, reps: 9, analyze(turns([2, 4, 6, 2.8, 2.8, 2.8, 1.8, 1.8, 1.8])))
+        #expect(!result.passed)
+        #expect(result.tip == .evenWithinSets, "not .steadyRhythm, which asks for every turn to be the same length")
+    }
+
+    @Test func radiusLadderGoalDefaultsToNineTurns() {
+        #expect(DrillSpec(kind: .radiusLadder).goal.en.hasPrefix("Link 9 turns"))
+        #expect(DrillSpec(kind: .radiusLadder, reps: 12).goal.en.hasPrefix("Link 12 turns"))
+    }
+
     @Test func radiusLadderSplitsIntoThirds() {
         #expect(DrillEvaluator.thirds(Array(1...10)) == [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]])
         #expect(DrillEvaluator.thirds([1]) == [[1], [], []])
