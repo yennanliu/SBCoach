@@ -16,8 +16,11 @@ final class MotionTests: XCTestCase {
         let start = app.buttons["Start calibration"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
-        XCTAssertTrue(app.staticTexts["Stand still"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["Edge angle"].waitForExistence(timeout: 15), "calibration should succeed")
+        // "Stand still" shows for only 3.5 s, 5 s after the tap: a slow CI runner can poll right past it.
+        // Accept either calibration step, then wait for the result.
+        let step = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Stand still", "Lean onto your toes and hold"])).firstMatch
+        XCTAssertTrue(step.waitForExistence(timeout: 12), "calibration should start")
+        XCTAssertTrue(app.staticTexts["Edge angle"].waitForExistence(timeout: 20), "calibration should succeed")
 
         // The scripted ride rocks heel ↔ toe: both edges should show up on the gauge.
         XCTAssertTrue(app.staticTexts["Toe edge"].waitForExistence(timeout: 6))

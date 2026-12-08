@@ -12,8 +12,8 @@ final class PolishTests: XCTestCase {
         let start = app.buttons["Start"]
         app.scroll(to: start)
         XCTAssertFalse(start.isEnabled, "Start must wait for the safety notice")
-        app.switches["I understand and will ride safely"].switches.firstMatch.tap()
-        XCTAssertTrue(start.isEnabled)
+        acceptSafety(app)
+        XCTAssertTrue(wait(for: start, "isEnabled == true"))
         start.tap()
         XCTAssertTrue(app.tabBars.buttons["Lessons"].waitForExistence(timeout: 5))
     }

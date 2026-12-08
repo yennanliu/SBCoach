@@ -4,6 +4,7 @@ Snowboard Coach: learn skateboard basics, then train snowboard fundamentals (edg
 
 - Design: [EN](doc/design-doc-en.md) · [繁中](doc/design-doc-zh-tw.md)
 - V1 plan: [EN](doc/plan-v1-en.md) · [繁中](doc/plan-v1-zh-tw.md)
+- S-turn improvement plan: [EN](doc/plan-s-turn-en.md) · [繁中](doc/plan-s-turn-zh-tw.md)
 - TestFlight checklist: [EN / 繁中](doc/testflight-checklist.md)
 
 ## What V1 does
