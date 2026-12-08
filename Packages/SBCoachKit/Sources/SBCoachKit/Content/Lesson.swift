@@ -120,6 +120,10 @@ public struct DrillSpec: Codable, Hashable, Sendable {
         /// `reps` turns that get tighter: the ride splits into wide, medium and tight thirds,
         /// each with shorter turns than the one before and a steady rhythm inside.
         case radiusLadder
+        /// A full loop each way: heading rises and drops by at least 300° somewhere in the ride, on even edges.
+        case figure8
+        /// `reps` quick nose swings of 20° or more (pivoting on the back wheels), with an even beat.
+        case ticTac
     }
 
     public let kind: Kind

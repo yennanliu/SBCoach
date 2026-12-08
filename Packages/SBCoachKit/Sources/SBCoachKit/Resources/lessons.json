@@ -197,6 +197,39 @@
     "isOptional": true
   },
   {
+    "id": "A7",
+    "track": "skateboard",
+    "title": { "en": "Tic-tac", "zh-TW": "Tic-tac 推擺" },
+    "summary": { "en": "Swing the nose left and right on flat ground, with an even beat.", "zh-TW": "在平地上讓板頭左右擺動，保持平均的節奏。" },
+    "steps": {
+      "en": [
+        "On flat ground, stand with your back foot on the tail and your front foot just behind the front bolts.",
+        "Press the tail just enough to lighten the front wheels.",
+        "Turn your shoulders and hips to swing the nose to one side, then the other.",
+        "Keep a steady beat, like a metronome: tic, tac, tic, tac.",
+        "Stay low and relaxed. Small swings are fine: even beats matter more than big ones."
+      ],
+      "zh-TW": [
+        "在平地上，後腳踩板尾，前腳放在前輪螺絲稍後方。",
+        "輕壓板尾，讓前輪變輕。",
+        "轉動肩膀和髖部，讓板頭擺向一邊，再擺向另一邊。",
+        "保持穩定的拍子，像節拍器一樣：滴、答、滴、答。",
+        "身體放低、放鬆。擺動小一點沒關係，節奏平均比擺得大更重要。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["Lifting the nose too high and falling back.", "Swinging only the arms while the hips stay still."],
+      "zh-TW": ["板頭抬太高，往後倒。", "只甩手臂，髖部沒有跟著轉。"]
+    },
+    "tips": {
+      "en": ["This trains the upper and lower body working together, and the rhythm of switching sides, which you'll use in every S-turn."],
+      "zh-TW": ["這個練習訓練上下半身協調，以及左右切換的節奏，每個 S 型轉彎都會用到。"]
+    },
+    "searchQuery": { "en": "skateboard tic tac tutorial beginner", "zh-TW": "滑板 tic tac 教學" },
+    "drill": { "kind": "ticTac", "reps": 10 },
+    "isOptional": true
+  },
+  {
     "id": "B1",
     "track": "snowboard",
     "title": { "en": "Snowboard stance", "zh-TW": "單板站姿" },
@@ -446,6 +479,40 @@
     },
     "searchQuery": { "en": "snowboard turn shape speed control drill", "zh-TW": "單板 轉彎 大小 控速 練習" },
     "drill": { "kind": "radiusLadder", "reps": 9 },
+    "recommendedMounts": ["board"],
+    "isOptional": true
+  },
+  {
+    "id": "B10",
+    "track": "snowboard",
+    "title": { "en": "Figure 8", "zh-TW": "8 字形" },
+    "summary": { "en": "A full loop on each edge, to make both directions equally strong.", "zh-TW": "前後刃各繞一整圈，讓左右兩個方向一樣強。" },
+    "steps": {
+      "en": [
+        "Put two marks (cones, bottles) about 6–8 m apart on flat, open ground.",
+        "Loop around the first mark on your toe edge, all the way around.",
+        "Ride straight between the marks and change edges.",
+        "Loop around the second mark the other way, on your heel edge.",
+        "Keep the two loops the same size and speed."
+      ],
+      "zh-TW": [
+        "在平坦空曠的地方，放兩個標記（三角錐、水瓶），相距約 6–8 公尺。",
+        "用前刃繞第一個標記，繞完整一圈。",
+        "在兩個標記之間直行並換刃。",
+        "用後刃往另一個方向繞第二個標記。",
+        "兩圈的大小和速度盡量一樣。"
+      ]
+    },
+    "commonMistakes": {
+      "en": ["One loop much tighter than the other.", "Cutting the loop short before going all the way around.", "Stepping off to finish the loop."],
+      "zh-TW": ["一圈比另一圈小很多。", "還沒繞完整一圈就切出來。", "下板走完剩下的一圈。"]
+    },
+    "tips": {
+      "en": ["Look at the mark the whole time you loop around it: your shoulders and the board will follow your eyes."],
+      "zh-TW": ["繞圈時眼睛一直看著標記：肩膀和板子會跟著視線走。"]
+    },
+    "searchQuery": { "en": "surfskate figure 8 carving drill", "zh-TW": "陸沖板 8字 練習" },
+    "drill": { "kind": "figure8" },
     "recommendedMounts": ["board"],
     "isOptional": true
   }

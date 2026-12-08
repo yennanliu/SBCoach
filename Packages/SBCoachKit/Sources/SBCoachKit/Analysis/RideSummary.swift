@@ -6,7 +6,8 @@ extension DrillSpec {
         switch kind {
         case .steady: (seconds ?? 5) + 10
         case .edgeHold, .cTurn, .pivot: 20
-        case .rocking, .edgeChange, .sTurn: 45
+        case .rocking, .edgeChange, .sTurn, .figure8: 45
+        case .ticTac: 30
         case .radiusLadder: 60
         }
     }

@@ -34,6 +34,12 @@ extension DrillSpec {
         case .radiusLadder:
             return LocalizedText(en: "Link \(n) turns: a third wide and slow, a third medium, a third tight and quick.",
                                  zhTW: "連續 \(n) 個轉彎：前三分之一大而慢、中間三分之一中等、最後三分之一小而快。")
+        case .figure8:
+            return LocalizedText(en: "Ride a figure 8: a full loop one way, then a full loop the other way.",
+                                 zhTW: "滑一個 8 字：先往一邊繞完整一圈，再往另一邊繞一圈。")
+        case .ticTac:
+            return LocalizedText(en: "Swing the nose left and right \(n) times, at an even beat.",
+                                 zhTW: "板頭左右擺動 \(n) 次，節奏平均。")
         }
     }
 }

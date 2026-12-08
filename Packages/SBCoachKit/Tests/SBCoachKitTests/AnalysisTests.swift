@@ -219,6 +219,59 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         #expect(RideAnalysis(samples: samples, profile: surf).edgeSegments(.toe).isEmpty)
     }
 
+    /// A loop on the toe edge, a straight bit, then a loop the other way on the heel edge. 40 °/s for 9 s = 360°.
+    func figure8(secondLoop: Double = 9, heel: Double = -13) -> [Piece] {
+        [Piece(duration: 1, roll: 0), Piece(duration: 9, roll: 13, yaw: -40), Piece(duration: 1, roll: 0),
+         Piece(duration: secondLoop, roll: heel, yaw: 40), Piece(duration: 1, roll: 0)]
+    }
+
+    @Test func figure8PassesWithAFullLoopEachWay() throws {
+        let result = try evaluate(.figure8, analyze(figure8()))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics[1].value >= 300)
+    }
+
+    @Test func figure8NeedsTheSecondLoopToo() throws {
+        let result = try evaluate(.figure8, analyze(figure8(secondLoop: 4)))
+        #expect(!result.passed)
+        #expect(result.metrics[1].value < 200)
+        #expect(result.tip == .fullLoops)
+    }
+
+    @Test func figure8NeedsEvenEdges() throws {
+        let result = try evaluate(.figure8, analyze(figure8(heel: -7.5)))
+        #expect(!result.passed)
+        #expect(result.tip == .moreHeel)
+    }
+
+    /// Nose swings on flat ground: no edge, heading going back and forth by `swing` degrees.
+    func ticTac(count: Int = 12, seconds: [Double] = [0.5], swing: Double = 40) -> [Piece] {
+        [Piece(duration: 1, roll: 0)] + (0..<count).map { i in
+            let s = seconds[i % seconds.count]
+            return Piece(duration: s, roll: 0, yaw: (i % 2 == 0 ? 1 : -1) * swing / s)
+        } + [Piece(duration: 1, roll: 0)]
+    }
+
+    @Test func ticTacCountsEvenSwings() throws {
+        let result = try evaluate(.ticTac, reps: 10, analyze(ticTac()))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics[0].value >= 10)
+        #expect(result.metrics[1].value > 30, "swings are about 40° (a little less after filtering)")
+    }
+
+    @Test func ticTacNeedsAnEvenBeat() throws {
+        let result = try evaluate(.ticTac, reps: 10, analyze(ticTac(seconds: [0.3, 1.0])))
+        #expect(!result.passed)
+        #expect(result.tip == .steadyRhythm)
+    }
+
+    @Test func ticTacIgnoresSmallWiggles() throws {
+        let result = try evaluate(.ticTac, reps: 10, analyze(ticTac(swing: 10)))
+        #expect(!result.passed)
+        #expect(result.metrics[0].value == 0)
+        #expect(result.tip == .widerSwings)
+    }
+
     @Test func longboardSitsBetweenRegularAndSurfskate() {
         let profiles = BoardProfiles.bundled
         let long = profiles.profile(board: .longboard, mount: .board)
