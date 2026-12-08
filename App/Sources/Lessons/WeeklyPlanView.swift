@@ -61,7 +61,8 @@ private struct BlockRow: View {
             NavigationLink {
                 LessonDetailView(lesson: lesson)
             } label: {
-                content(detail: "\(lesson.id) · \(lesson.title.current)")
+                // Just the id when the block already has the lesson's name.
+                content(detail: block.text.current == lesson.title.current ? lesson.id : "\(lesson.id) · \(lesson.title.current)")
             }
         } else {
             content(detail: nil)

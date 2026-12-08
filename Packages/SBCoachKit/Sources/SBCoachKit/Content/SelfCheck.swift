@@ -14,7 +14,7 @@ public enum SelfCheckItem: String, CaseIterable, Codable, Sendable {
         case .evenArcs:
             LocalizedText(en: "My left and right arcs were about the same size.", zhTW: "左右弧線大小差不多。")
         case .linkedTurns:
-            LocalizedText(en: "I linked 5 or more turns in a row.", zhTW: "我連續完成 5 個以上的轉彎。")
+            LocalizedText(en: "I linked my turns without stopping between them.", zhTW: "我連續轉彎，中間沒有停下來。")
         case .noFootDown:
             LocalizedText(en: "I didn't put a foot down to keep my balance.", zhTW: "我沒有踩地維持平衡。")
         case .variedRadius:
@@ -35,8 +35,9 @@ public enum SelfCheckItem: String, CaseIterable, Codable, Sendable {
             guard let toe = value(Name.toePeak), let heel = value(Name.heelPeak), toe > 0, heel > 0 else { return nil }
             return (0.7...1.3).contains(heel / toe)
         case .linkedTurns:
-            guard let linked = value(Name.linkedTurns) else { return nil }
-            return linked >= 5
+            // Same bar as the drill, so a passed run never shows "not yet" here.
+            guard let metric = result.metrics.first(where: { $0.name == Name.linkedTurns }) else { return nil }
+            return metric.value >= (metric.target ?? 4)
         case .variedRadius:
             guard let wide = value(Name.wideTurn), let tight = value(Name.tightTurn), wide > 0, tight > 0 else { return nil }
             return tight <= wide * DrillEvaluator.ladderStep * DrillEvaluator.ladderStep
