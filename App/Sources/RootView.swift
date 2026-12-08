@@ -7,9 +7,9 @@ struct RootView: View {
     @AppStorage(SettingsKey.reminders) private var remindersOn = false
     @AppStorage(SettingsKey.reminderMinutes) private var reminderMinutes = 18 * 60
     /// Kept outside the rebuilt content, so changing the language in Settings stays on Settings.
-    @State private var tab = Tab.lessons
+    @State private var tab = Tab.home
 
-    enum Tab { case lessons, history, settings }
+    enum Tab { case home, lessons, history, settings }
 
     var body: some View {
         let language = Language.preferred()
@@ -27,6 +27,10 @@ struct RootView: View {
     @ViewBuilder private var content: some View {
         if onboarded {
             TabView(selection: $tab) {
+                NavigationStack { HomeView() }
+                    .tabItem { Label("Home", systemImage: "house") }
+                    .tag(Tab.home)
+
                 NavigationStack { LessonListView() }
                     .tabItem { Label("Lessons", systemImage: "list.bullet.rectangle") }
                     .tag(Tab.lessons)

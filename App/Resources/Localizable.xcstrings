@@ -201,6 +201,16 @@
         }
       }
     },
+    "Every lesson passed. Keep linking those turns!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有課程都通過了，繼續練連續轉彎吧！"
+          }
+        }
+      }
+    },
     "Everything stays on this device: your profile, scores and sensor recordings. SBCoach has no account, no server and no analytics. Only YouTube videos need the internet, and they are played by YouTube." : {
       "localizations" : {
         "zh-Hant" : {
@@ -321,6 +331,16 @@
         }
       }
     },
+    "Guides" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指南"
+          }
+        }
+      }
+    },
     "Heading" : {
       "localizations" : {
         "zh-Hant" : {
@@ -347,6 +367,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紀錄"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁"
           }
         }
       }
@@ -417,6 +447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "語言"
+          }
+        }
+      }
+    },
+    "Last: %@ · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次：%1$@ · %2$@"
           }
         }
       }
@@ -1221,6 +1261,16 @@
         }
       }
     },
+    "Up next" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一步"
+          }
+        }
+      }
+    },
     "Version" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1307,6 +1357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持不動時你有晃動。請盡量站穩、保持水平。"
+          }
+        }
+      }
+    },
+    "Your practice" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的練習"
           }
         }
       }

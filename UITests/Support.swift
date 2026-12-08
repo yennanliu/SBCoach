@@ -19,14 +19,24 @@ extension XCTestCase {
         add(attachment)
     }
 
-    /// Completes onboarding if it is showing (accepting the safety notice when there is one).
+    /// Completes onboarding if it is showing (accepting the safety notice when there is one),
+    /// then opens the Lessons tab (the app opens on Home).
     func onboard(_ app: XCUIApplication, title: String = "Welcome to SBCoach", start: String = "Start") {
-        guard app.navigationBars[title].waitForExistence(timeout: 5) else { return }
-        let startButton = app.buttons[start]
-        app.scroll(to: startButton)
-        acceptSafety(app)
-        XCTAssertTrue(wait(for: startButton, "isEnabled == true"), "Start stays disabled: the safety switch did not turn on")
-        startButton.tap()
+        if app.navigationBars[title].waitForExistence(timeout: 5) {
+            let startButton = app.buttons[start]
+            app.scroll(to: startButton)
+            acceptSafety(app)
+            XCTAssertTrue(wait(for: startButton, "isEnabled == true"), "Start stays disabled: the safety switch did not turn on")
+            startButton.tap()
+        }
+        openLessons(app)
+    }
+
+    /// Taps the second tab, Lessons, whatever the language.
+    func openLessons(_ app: XCUIApplication) {
+        let lessons = app.tabBars.buttons.element(boundBy: 1)
+        XCTAssertTrue(lessons.waitForExistence(timeout: 5))
+        lessons.tap()
     }
 
     /// Turns the safety switch on. On a slow CI simulator a single tap is sometimes dropped,

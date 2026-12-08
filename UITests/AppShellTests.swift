@@ -26,4 +26,37 @@ final class AppShellTests: XCTestCase {
         app.buttons["跟隨裝置"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
     }
+
+    func testHomeTab() {
+        let app = launch(["-resetData", "YES"])
+        onboard(app)
+        let home = app.tabBars.buttons["Home"]
+        home.tap()
+
+        // A fresh start suggests A0 and shows no sessions this week.
+        XCTAssertTrue(app.navigationBars["SBCoach"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.button(containing: "Safety & gear").exists)
+        XCTAssertTrue(app.button(containing: "This week: 0 of 3 sessions").exists)
+        screenshot("home")
+
+        // Mark A0 done from Home: "Up next" moves to A1 and the last practice shows.
+        app.button(containing: "Safety & gear").tap()
+        let done = app.buttons["Mark as done"]
+        app.scroll(to: done)
+        done.tap()
+        XCTAssertTrue(app.staticTexts["Done"].waitForExistence(timeout: 3))
+
+        // One tap on Home goes back to the home page, from deep in another tab too.
+        app.tabBars.buttons["Lessons"].tap()
+        app.button(containing: "Find your stance").tap()
+        home.tap()
+        home.tap()
+        XCTAssertTrue(app.navigationBars["SBCoach"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.button(containing: "Find your stance").exists)
+        XCTAssertTrue(app.button(containing: "This week: 1 of 3 sessions").exists)
+        XCTAssertTrue(app.button(containing: "Last: A0").exists)
+
+        app.button(containing: "What transfers to snow").tap()
+        XCTAssertTrue(app.navigationBars.element.waitForExistence(timeout: 3))
+    }
 }

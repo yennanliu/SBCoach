@@ -39,6 +39,7 @@ final class LessonTests: XCTestCase {
         // Progress survives a relaunch.
         app.terminate()
         let again = launch()
+        openLessons(again)
         XCTAssertTrue(again.button(containing: "Find your stance").waitForExistence(timeout: 5))
         XCTAssertTrue(again.button(containing: "Find your stance").staticTexts["Next"].exists, "progress must be saved")
     }
