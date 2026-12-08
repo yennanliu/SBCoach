@@ -1,19 +1,43 @@
+import SBCoachKit
 import SwiftUI
 
 struct RootView: View {
     @AppStorage(SettingsKey.onboarded) private var onboarded = false
+    @AppStorage(SettingsKey.language) private var languageChoice = ""
+    @AppStorage(SettingsKey.reminders) private var remindersOn = false
+    @AppStorage(SettingsKey.reminderMinutes) private var reminderMinutes = 18 * 60
+    /// Kept outside the rebuilt content, so changing the language in Settings stays on Settings.
+    @State private var tab = Tab.lessons
+
+    enum Tab { case lessons, history, settings }
 
     var body: some View {
+        let language = Language.preferred()
+        content
+            .environment(\.locale, Locale(identifier: language.localeIdentifier))
+            // Content text (`.current`) is read when a view is built, so rebuild everything in the new language.
+            .id(language)
+            .onChange(of: languageChoice) {
+                if remindersOn {
+                    Task { await PracticeReminders.schedule(minutesAfterMidnight: reminderMinutes) }
+                }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
         if onboarded {
-            TabView {
+            TabView(selection: $tab) {
                 NavigationStack { LessonListView() }
                     .tabItem { Label("Lessons", systemImage: "list.bullet.rectangle") }
+                    .tag(Tab.lessons)
 
                 NavigationStack { HistoryView() }
-                .tabItem { Label("History", systemImage: "clock") }
+                    .tabItem { Label("History", systemImage: "clock") }
+                    .tag(Tab.history)
 
                 NavigationStack { SettingsView() }
                     .tabItem { Label("Settings", systemImage: "gearshape") }
+                    .tag(Tab.settings)
             }
         } else {
             OnboardingView { onboarded = true }

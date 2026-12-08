@@ -62,8 +62,10 @@ private struct AttemptRow: View {
                 .foregroundStyle(attempt.passed ? .green : .secondary)
             VStack(alignment: .leading) {
                 Text(attempt.date, format: .dateTime.month().day().hour().minute())
-                Text(attempt.score.map { "\($0) / 100" } ?? String(localized: "Marked as done"))
-                    .font(.caption).foregroundStyle(.secondary)
+                Group {
+                    if let score = attempt.score { Text("\(score) / 100") } else { Text("Marked as done") }
+                }
+                .font(.caption).foregroundStyle(.secondary)
                 if let answers = attempt.selfCheck {
                     Text("Self-check \(answers.count) of \(SelfCheckItem.allCases.count)")
                         .font(.caption).foregroundStyle(.secondary)

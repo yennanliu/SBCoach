@@ -21,3 +21,16 @@ import Testing
     let data = try JSONEncoder().encode(profile)
     #expect(try JSONDecoder().decode(RiderProfile.self, from: data) == profile)
 }
+
+@Test func chosenLanguageOverridesTheDevice() throws {
+    let defaults = try #require(UserDefaults(suiteName: "LocalizedTextTests.override"))
+    defer { defaults.removePersistentDomain(forName: "LocalizedTextTests.override") }
+
+    #expect(Language.preferred(["en-US"], defaults: defaults) == .en)
+    defaults.set(Language.zhTW.rawValue, forKey: Language.overrideKey)
+    #expect(Language.preferred(["en-US"], defaults: defaults) == .zhTW)
+    defaults.set(Language.en.rawValue, forKey: Language.overrideKey)
+    #expect(Language.preferred(["zh-Hant-TW"], defaults: defaults) == .en)
+    defaults.set("", forKey: Language.overrideKey)  // "follow the device"
+    #expect(Language.preferred(["zh-Hant-TW"], defaults: defaults) == .zhTW)
+}

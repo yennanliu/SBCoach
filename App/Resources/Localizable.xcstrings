@@ -171,6 +171,16 @@
         }
       }
     },
+    "Device language" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟隨裝置"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "zh-Hant" : {
@@ -397,6 +407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "膝蓋微彎，板子保持水平。"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言"
           }
         }
       }
