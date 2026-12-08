@@ -7,6 +7,9 @@ enum SettingsKey {
     static let stance = "stance"
     static let board = "board"
     static let mount = "mount"
+    static let reminders = "reminders"
+    /// Reminder time, in minutes after midnight.
+    static let reminderMinutes = "reminderMinutes"
 }
 
 /// Stance, board type and mount mode pickers, shared by onboarding and settings.

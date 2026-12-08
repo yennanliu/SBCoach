@@ -22,6 +22,8 @@ struct WeeklyPlanView: View {
                 Text("A session is any day you practice. Rest a day between sessions.")
             }
 
+            RemindersSection()
+
             ForEach(plan.sessions) { session in
                 Section {
                     ForEach(session.blocks, id: \.self) { block in
@@ -49,6 +51,47 @@ struct WeeklyPlanView: View {
             }
         }
         .navigationTitle("Weekly plan")
+    }
+}
+
+/// Opt-in reminders on session days (Monday, Wednesday, Friday).
+private struct RemindersSection: View {
+    @AppStorage(SettingsKey.reminders) private var enabled = false
+    @AppStorage(SettingsKey.reminderMinutes) private var minutes = 18 * 60
+    @State private var denied = false
+
+    var body: some View {
+        Section {
+            Toggle("Remind me to practice", isOn: Binding(get: { enabled }, set: toggle))
+            if enabled {
+                DatePicker("Time", selection: time, displayedComponents: .hourAndMinute)
+            }
+        } footer: {
+            Text(denied
+                 ? "Notifications are off for SBCoach. Turn them on in the Settings app to get reminders."
+                 : "On Monday, Wednesday and Friday, with that day's session.")
+        }
+    }
+
+    private func toggle(_ on: Bool) {
+        enabled = on
+        guard on else { PracticeReminders.disable(); return }
+        Task {
+            let ok = await PracticeReminders.enable(minutesAfterMidnight: minutes)
+            denied = !ok
+            if !ok { enabled = false }
+        }
+    }
+
+    /// The stored minutes as a `Date` today, for the picker; changes reschedule the reminders.
+    private var time: Binding<Date> {
+        Binding {
+            Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
+        } set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            minutes = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)
+            Task { await PracticeReminders.schedule(minutesAfterMidnight: minutes) }
+        }
     }
 }
 

@@ -551,6 +551,26 @@
         }
       }
     },
+    "Notifications are off for SBCoach. Turn them on in the Settings app to get reminders." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SBCoach 的通知已關閉。請到「設定」App 開啟，才能收到提醒。"
+          }
+        }
+      }
+    },
+    "On Monday, Wednesday and Friday, with that day's session." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週一、三、五提醒，並附上當天的練習內容。"
+          }
+        }
+      }
+    },
     "Only on snow" : {
       "localizations" : {
         "zh-Hant" : {
@@ -787,6 +807,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一般滑板"
+          }
+        }
+      }
+    },
+    "Remind me to practice" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒我練習"
           }
         }
       }
@@ -1067,6 +1097,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本週：%1$lld／%2$lld 次"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間"
           }
         }
       }

@@ -32,6 +32,32 @@ public struct TrainingPlan: Sendable {
         return Set(dates.filter { week.contains($0) }.map { calendar.startOfDay(for: $0) }).count
     }
 
+    /// A repeating weekly reminder for one session.
+    public struct Reminder: Hashable, Sendable {
+        /// Stable id, so rescheduling replaces the old reminder.
+        public let id: String
+        /// `Calendar` weekday: 1 = Sunday, 2 = Monday, …
+        public let weekday: Int
+        public let hour: Int
+        public let minute: Int
+        public let title: LocalizedText
+        public let body: LocalizedText
+    }
+
+    /// Session days: Monday, Wednesday and Friday, so there is a rest day between sessions.
+    public static let sessionWeekdays = [2, 4, 6]
+
+    /// One reminder per session, on its weekday, at `minutesAfterMidnight` local time.
+    public func reminders(minutesAfterMidnight: Int) -> [Reminder] {
+        let time = min(max(minutesAfterMidnight, 0), 24 * 60 - 1)
+        return zip(sessions, Self.sessionWeekdays).map { session, weekday in
+            Reminder(id: "practice-\(session.id)", weekday: weekday, hour: time / 60, minute: time % 60,
+                     title: LocalizedText(en: "Time to practice", zhTW: "練習時間到了"),
+                     body: LocalizedText(en: "\(session.title.en) · \(session.minutes) min",
+                                         zhTW: "\(session.title.zhTW) · \(session.minutes) 分鐘"))
+        }
+    }
+
     public static let weekly = TrainingPlan(
         sessions: [
             Session(id: 1, title: LocalizedText(en: "Day 1 · Balance & weight shift", zhTW: "Day 1 · 平衡與重心轉移"), blocks: [
