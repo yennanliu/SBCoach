@@ -58,6 +58,7 @@ struct LessonDetailView: View {
                 }
                 Section {
                     NavigationLink("From skateboard to snow") { SnowGuideView() }
+                    NavigationLink("Film yourself") { FilmingGuideView() }
                 }
             }
         }

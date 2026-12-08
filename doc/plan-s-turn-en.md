@@ -97,4 +97,4 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
 3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session. — **done, PR #13** (local reminders not yet)
 4. **B10 Figure 8, A7 Tic-tac** (about 1 week). — **done, PR #14**
 5. **B6+ no foot down**: only after the R2 spike shows that detection works.
-6. **F3 Filming guide**: together with V2 video posture.
+6. **F3 Filming guide**: together with V2 video posture. — **guide done early, PR #15** (the video analysis itself stays in V2)

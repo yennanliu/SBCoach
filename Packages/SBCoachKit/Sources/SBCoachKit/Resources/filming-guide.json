@@ -1,0 +1,52 @@
+{
+  "setup": {
+    "en": [
+      "Use a second phone, or ask a friend: your own phone is busy measuring the board.",
+      "Put the camera at hip height, 5–8 m from your line, on something steady.",
+      "Film two angles: from the front (you ride toward the camera) and from the side (you ride past it).",
+      "Record at 60 fps or in slow motion, so you can pause on each edge change.",
+      "Film 3 runs of the same drill, then compare them with the checks below."
+    ],
+    "zh-TW": [
+      "用第二支手機，或請朋友幫忙：你自己的手機正在量板子。",
+      "鏡頭放在腰部高度、離路線 5–8 公尺，放在穩固的地方。",
+      "拍兩個角度：正面（朝鏡頭滑過來）和側面（從鏡頭前滑過）。",
+      "用 60 fps 或慢動作錄，才能在每次換刃時暫停來看。",
+      "同一個練習錄 3 趟，再對照下面的檢查項目。"
+    ]
+  },
+  "front": [
+    {
+      "title": { "en": "Eyes", "zh-TW": "視線" },
+      "good": { "en": "Head up, looking where the next turn ends.", "zh-TW": "抬頭，看下一個轉彎的出口。" },
+      "fix": { "en": "If you look down at the board, pick a point ahead and keep your eyes on it.", "zh-TW": "如果一直看板子，就在前方找一個點，眼睛盯著它。" }
+    },
+    {
+      "title": { "en": "Shoulders", "zh-TW": "肩膀" },
+      "good": { "en": "Shoulders turn a little before the board, then stay quiet.", "zh-TW": "肩膀比板子早一點轉，之後保持穩定。" },
+      "fix": { "en": "If they swing a lot, turn with your knees and hips instead.", "zh-TW": "如果肩膀甩很大，改用膝蓋和髖部轉。" }
+    },
+    {
+      "title": { "en": "Hands", "zh-TW": "雙手" },
+      "good": { "en": "Hands relaxed and in front, about hip height.", "zh-TW": "雙手放鬆在身體前方，約腰部高度。" },
+      "fix": { "en": "If your arms wave to catch your balance, bend your knees more and slow down.", "zh-TW": "如果手臂亂揮來保持平衡，膝蓋再彎一點、速度放慢。" }
+    }
+  ],
+  "side": [
+    {
+      "title": { "en": "Knees", "zh-TW": "膝蓋" },
+      "good": { "en": "Knees bent the whole run, never locked straight.", "zh-TW": "整趟膝蓋都彎著，從不打直。" },
+      "fix": { "en": "If your legs straighten, sink lower into every turn.", "zh-TW": "如果腿打直了，每個轉彎都再壓低一點。" }
+    },
+    {
+      "title": { "en": "Hips", "zh-TW": "髖部" },
+      "good": { "en": "Hips over the board, not behind it, on both edges.", "zh-TW": "前後刃轉彎時，髖部都在板子上方，不是在後面。" },
+      "fix": { "en": "If you sit back on the toe-side turn, push your hips forward over your toes.", "zh-TW": "如果前刃轉彎時往後坐，把髖部往前推到腳尖上方。" }
+    },
+    {
+      "title": { "en": "Up and down", "zh-TW": "起伏" },
+      "good": { "en": "You rise a little during each edge change and sink during the turn.", "zh-TW": "每次換刃時稍微站高，轉彎時下沉。" },
+      "fix": { "en": "If your height never changes, count \"up – down\" out loud as you ride.", "zh-TW": "如果高度都沒變，滑的時候大聲數「起—壓」。" }
+    }
+  ]
+}

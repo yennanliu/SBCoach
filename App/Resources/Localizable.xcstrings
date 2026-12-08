@@ -201,6 +201,16 @@
         }
       }
     },
+    "Film yourself" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄影自我檢查"
+          }
+        }
+      }
+    },
     "Find videos on YouTube" : {
       "localizations" : {
         "zh-Hant" : {
@@ -247,6 +257,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "從滑板到雪地"
+          }
+        }
+      }
+    },
+    "From the front" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正面"
+          }
+        }
+      }
+    },
+    "From the side" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "側面"
           }
         }
       }
@@ -497,6 +527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感測器資料不足，請再試一次。"
+          }
+        }
+      }
+    },
+    "Not sure? Film yourself" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不確定？錄影看看"
           }
         }
       }
@@ -807,6 +847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感測器檢查會顯示即時立刃角度，並可錄製原始感測器資料。"
+          }
+        }
+      }
+    },
+    "Set up the camera" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "架設鏡頭"
           }
         }
       }

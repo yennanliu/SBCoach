@@ -111,4 +111,16 @@ final class LessonTests: XCTestCase {
             app.navigationBars.buttons.firstMatch.tap()
         }
     }
+
+    /// Filming guide: how to film a run and what to look for (plan F3).
+    func testFilmingGuide() {
+        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        onboard(app)
+        let row = app.button(containing: "Film yourself")
+        app.scroll(to: row)
+        row.tap()
+        XCTAssertTrue(app.navigationBars["Film yourself"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Knees"].exists || app.text(ignoringCase: "From the front").exists)
+        screenshot("filming guide")
+    }
 }

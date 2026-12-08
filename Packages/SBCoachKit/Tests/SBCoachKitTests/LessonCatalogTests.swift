@@ -55,6 +55,17 @@ import Testing
         }
     }
 
+    @Test func filmingGuideIsFullyTranslated() {
+        let guide = FilmingGuide.bundled
+        #expect(!guide.setup.en.isEmpty && guide.setup.en.count == guide.setup.zhTW.count)
+        #expect(!guide.front.isEmpty && !guide.side.isEmpty)
+        for check in guide.front + guide.side {
+            for text in [check.title, check.good, check.fix] {
+                #expect(!text.en.isEmpty && !text.zhTW.isEmpty)
+            }
+        }
+    }
+
     @Test func searchURLEncodesQuery() {
         let url = catalog.lesson(id: "B4")!.searchURL(.zhTW).absoluteString
         #expect(url.hasPrefix("https://www.youtube.com/results?search_query="))
