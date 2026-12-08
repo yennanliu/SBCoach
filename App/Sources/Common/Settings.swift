@@ -31,7 +31,7 @@ struct ProfileForm: View {
                 Text("Regular skateboard").tag(BoardType.regular)
             }
         } footer: {
-            Text("A surfskate feels more like a snowboard. Both work.")
+            Text("A surfskate, or a longboard with carving trucks, feels most like a snowboard. A regular skateboard works too: loosen the trucks a little so it leans more easily.")
         }
 
         Section {

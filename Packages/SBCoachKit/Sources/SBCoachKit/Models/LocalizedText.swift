@@ -56,6 +56,9 @@ public struct LocalizedList: Codable, Equatable, Hashable, Sendable {
 
     public var current: [String] { self[.preferred()] }
 
+    /// No items in any language.
+    public static let empty = LocalizedList(en: [], zhTW: [])
+
     enum CodingKeys: String, CodingKey {
         case en
         case zhTW = "zh-TW"

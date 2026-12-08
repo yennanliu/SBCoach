@@ -21,6 +21,7 @@ import Testing
         }
         #expect(lesson.steps.en.count == lesson.steps.zhTW.count, "\(lesson.id) steps differ between languages")
         #expect(lesson.commonMistakes.en.count == lesson.commonMistakes.zhTW.count)
+        #expect(lesson.tips.en.count == lesson.tips.zhTW.count, "\(lesson.id) tips differ between languages")
     }
 
     @Test func drillsMatchThePlan() {
@@ -31,6 +32,22 @@ import Testing
         #expect(kinds["B5"] == .cTurn)
         #expect(kinds["B6"] == .sTurn)
         #expect(catalog.lesson(id: "B6")?.drill?.reps == 4)
+    }
+
+    @Test func sTurnLessonsTeachFeetStillAndCommonMistakes() {
+        for id in ["B1", "B3", "B6"] {
+            #expect(catalog.lesson(id: id)?.tips.en.isEmpty == false, "\(id) should have tips")
+        }
+        #expect(catalog.lesson(id: "A0")?.tips == .empty, "lessons without tips decode to empty")
+        #expect((catalog.lesson(id: "B6")?.commonMistakes.en.count ?? 0) >= 6)
+    }
+
+    @Test func snowGuideIsFullyTranslated() {
+        let guide = SnowGuide.bundled
+        for list in [guide.transfers, guide.doesNotTransfer, guide.firstDayOnSnow] {
+            #expect(!list.en.isEmpty)
+            #expect(list.en.count == list.zhTW.count)
+        }
     }
 
     @Test func searchURLEncodesQuery() {
