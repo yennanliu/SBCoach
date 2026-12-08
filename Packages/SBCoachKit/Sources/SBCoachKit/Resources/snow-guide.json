@@ -1,0 +1,46 @@
+{
+  "transfers": {
+    "en": [
+      "Stance: knees bent, weight centered over the board.",
+      "Eyes on the exit of the turn; the upper body leads the turn.",
+      "Weight shift between toes and heels.",
+      "The rhythm of an edge change: press, rise, change edge, press.",
+      "The feel of toe-side and heel-side pressure."
+    ],
+    "zh-TW": [
+      "站姿：膝蓋彎曲、重心在板子中間。",
+      "視線看轉彎出口，上半身帶動轉彎。",
+      "腳尖與腳跟之間的重心轉移。",
+      "換刃的節奏：壓、起、換刃、再壓。",
+      "前刃、後刃施力的感覺。"
+    ]
+  },
+  "doesNotTransfer": {
+    "en": [
+      "Skidding: wheels grip, a snowboard slides. Don't try to skid a skateboard.",
+      "Slowing down by skidding the board across the slope.",
+      "Bindings: on snow your feet are strapped in and your ankles can lever the board.",
+      "Real edge grip: how a sharp edge bites into hard or icy snow."
+    ],
+    "zh-TW": [
+      "搓雪：輪子會抓地，雪板會滑。不要在滑板上試著搓。",
+      "靠把板子橫過來搓雪減速。",
+      "固定器：雪上雙腳被固定住，可以用腳踝帶動板子。",
+      "真正的咬雪感：板刃切進硬雪或冰面的感覺。"
+    ]
+  },
+  "firstDayOnSnow": {
+    "en": [
+      "Start on a green (easy) run, at low speed.",
+      "Do a few runs of wide, slow S-turns to find your skateboard rhythm again.",
+      "Then add skidding to control your speed: you couldn't practice it on the skateboard.",
+      "Make the turns bigger and faster only when the rhythm feels easy."
+    ],
+    "zh-TW": [
+      "先在綠線（初級道）低速滑。",
+      "做幾趟大而慢的 S 型轉彎，把滑板上練的節奏找回來。",
+      "再加入搓雪來控制速度，這是滑板上練不到的。",
+      "節奏穩了，再把轉彎放大、加快。"
+    ]
+  }
+}

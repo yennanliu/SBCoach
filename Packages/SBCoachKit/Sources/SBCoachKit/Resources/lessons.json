@@ -8,14 +8,14 @@
       "en": [
         "Wear a helmet, wrist guards and knee pads every time.",
         "Pick a flat, smooth, empty area: an empty parking lot, a basketball court, a quiet park path.",
-        "Check the ground for pebbles, cracks and wet spots.",
+        "Before every session, scan your line for pebbles, cracks, leaves and wet spots.",
         "Practice falling on grass: bend your knees, go low, and roll onto your side or backside.",
         "Never look at your phone while riding. The app talks to you."
       ],
       "zh-TW": [
         "每次都戴安全帽、護腕、護膝。",
         "選平坦、光滑、空曠的地方：空停車場、籃球場、人少的公園步道。",
-        "檢查地面有沒有小石頭、裂縫、積水。",
+        "每次練習前，先掃視路線上有沒有小石頭、裂縫、落葉和水漬。",
         "在草地上練習跌倒：屈膝、降低重心，往側邊或臀部方向順勢滾。",
         "滑行中絕對不要看手機，App 會用語音提醒你。"
       ]
@@ -221,6 +221,16 @@
       "en": ["Bending at the waist instead of the knees.", "Arms waving around."],
       "zh-TW": ["彎腰而不是屈膝。", "手臂亂揮。"]
     },
+    "tips": {
+      "en": [
+        "Keep your feet still for the whole run, as if you were strapped in. Moving them trains a habit you can't use on snow.",
+        "Angle your front foot about 15–20° toward the nose, like a snowboard binding."
+      ],
+      "zh-TW": [
+        "整趟練習都不要移動腳的位置，就像有固定器一樣。移動腳會養成雪上用不到的習慣。",
+        "前腳稍微朝板頭轉約 15–20°，接近雪板固定器的角度。"
+      ]
+    },
     "searchQuery": { "en": "snowboard basic stance dryland", "zh-TW": "單板 基本站姿 陸上" }
   },
   {
@@ -275,6 +285,10 @@
     "commonMistakes": {
       "en": ["Edge fades back to flat.", "Too much tilt, turning too sharply."],
       "zh-TW": ["刃慢慢消失、回到平板。", "傾斜太多，轉太急。"]
+    },
+    "tips": {
+      "en": ["Feet stay where they are: steer with ankles, knees and hips, not by stepping."],
+      "zh-TW": ["腳不要移動：用腳踝、膝蓋和髖部控制方向，不要靠踩腳步。"]
     },
     "searchQuery": { "en": "snowboard traverse drill surfskate", "zh-TW": "單板 橫滑 陸上 練習" },
     "drill": { "kind": "edgeHold", "seconds": 3, "bothEdges": false },
@@ -360,8 +374,34 @@
       ]
     },
     "commonMistakes": {
-      "en": ["One side much stronger than the other.", "Uneven rhythm: one long turn, one short."],
-      "zh-TW": ["一邊比另一邊強很多。", "節奏不穩：一個轉彎長、一個短。"]
+      "en": [
+        "One side much stronger than the other.",
+        "Uneven rhythm: one long turn, one short.",
+        "Upper body turns first and the legs lag behind.",
+        "Back foot kicks the board around instead of tilting it.",
+        "Sitting back on the toe-side turn.",
+        "Stopping or going flat for a moment between turns."
+      ],
+      "zh-TW": [
+        "一邊比另一邊強很多。",
+        "節奏不穩：一個轉彎長、一個短。",
+        "上半身先轉，下半身跟不上。",
+        "後腳把板子甩過去，而不是讓板子傾斜轉彎。",
+        "前刃轉彎時往後坐。",
+        "轉彎之間停頓，或板子平放了一下。"
+      ]
+    },
+    "tips": {
+      "en": [
+        "Look at where the next turn ends, not at the board.",
+        "Lead with your eyes and front shoulder, but don't twist the shoulders hard: turn with ankles, knees and hips.",
+        "Keep your feet still, as if you were strapped in."
+      ],
+      "zh-TW": [
+        "眼睛看下一個轉彎的出口，不要看板子。",
+        "用視線和前肩帶動，但不要用力扭肩：靠腳踝、膝蓋和髖部轉彎。",
+        "腳不要移動，就像有固定器一樣。"
+      ]
     },
     "searchQuery": { "en": "snowboard linked turns surfskate dryland", "zh-TW": "單板 S 彎 連續轉彎 陸上訓練" },
     "drill": { "kind": "sTurn", "reps": 4 },

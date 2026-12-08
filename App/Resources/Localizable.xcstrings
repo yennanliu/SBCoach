@@ -21,12 +21,12 @@
         }
       }
     },
-    "A surfskate feels more like a snowboard. Both work." : {
+    "A surfskate, or a longboard with carving trucks, feels most like a snowboard. A regular skateboard works too: loosen the trucks a little so it leans more easily." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "衝浪滑板的感覺更像滑雪單板，兩種都可以。"
+            "value" : "衝浪滑板，或裝了 carving 輪架的長板，感覺最像滑雪單板。一般滑板也可以：把輪架稍微調鬆，比較容易壓板。"
           }
         }
       }
@@ -181,6 +181,16 @@
         }
       }
     },
+    "First day on snow" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上雪第一天"
+          }
+        }
+      }
+    },
     "Flat" : {
       "localizations" : {
         "zh-Hant" : {
@@ -197,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "改進重點"
+          }
+        }
+      }
+    },
+    "From skateboard to snow" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從滑板到雪地"
           }
         }
       }
@@ -437,6 +457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不確定嗎？A1 課程可以幫你找出來。"
+          }
+        }
+      }
+    },
+    "Only on snow" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只能在雪上練"
           }
         }
       }
@@ -861,6 +891,16 @@
         }
       }
     },
+    "The skateboard trains your body and rhythm. Edges, skidding and speed control still need time on snow." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑板練的是身體和節奏。板刃、搓雪和控速，還是要在雪上練。"
+          }
+        }
+      }
+    },
     "The toe lean was too small. Lean a bit more." : {
       "localizations" : {
         "zh-Hant" : {
@@ -881,12 +921,32 @@
         }
       }
     },
+    "Tips" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小提醒"
+          }
+        }
+      }
+    },
     "Toe edge" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "前刃"
+          }
+        }
+      }
+    },
+    "Trains on a skateboard" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑板練得到"
           }
         }
       }
@@ -987,6 +1047,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歡迎使用 SBCoach"
+          }
+        }
+      }
+    },
+    "What transfers to snow" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "哪些能用到雪上"
           }
         }
       }

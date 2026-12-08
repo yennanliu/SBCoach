@@ -44,4 +44,28 @@ final class LessonTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS %@", "YouTube")).firstMatch.exists)
         screenshot("zh-lesson")
     }
+
+    /// S-turn plan P1: tips on the snowboard lessons and the skateboard-to-snow guide.
+    func testSnowGuideAndTips() {
+        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        onboard(app)
+
+        let guide = app.button(containing: "What transfers to snow")
+        app.scroll(to: guide)
+        guide.tap()
+        XCTAssertTrue(app.navigationBars["From skateboard to snow"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.text(ignoringCase: "Only on snow").exists)
+        screenshot("snow guide")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        let sTurn = app.button(containing: "S-turn")
+        app.scroll(to: sTurn)
+        sTurn.tap()
+        let mistake = app.staticTexts["Sitting back on the toe-side turn."]
+        app.scroll(to: mistake)
+        XCTAssertTrue(mistake.exists, "B6 lists the new common mistakes")
+        let tip = app.staticTexts["Keep your feet still, as if you were strapped in."]
+        app.scroll(to: tip)
+        XCTAssertTrue(tip.exists, "B6 shows its tips")
+    }
 }

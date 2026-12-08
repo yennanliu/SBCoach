@@ -11,6 +11,13 @@ struct LessonListView: View {
         List {
             ForEach(Lesson.Track.allCases, id: \.self) { track in
                 Section(track.title) {
+                    if track == .snowboard {
+                        NavigationLink {
+                            SnowGuideView()
+                        } label: {
+                            Label("What transfers to snow", systemImage: "snowflake")
+                        }
+                    }
                     ForEach(catalog.lessons(in: track)) { lesson in
                         let unlocked = progress.isUnlocked(lesson) || DebugOptions.unlockAll
                         NavigationLink(value: lesson) {

@@ -40,8 +40,25 @@ struct LessonDetailView: View {
                 }
             }
 
+            if !lesson.tips.current.isEmpty {
+                Section("Tips") {
+                    ForEach(lesson.tips.current, id: \.self) { tip in
+                        Label(tip, systemImage: "lightbulb")
+                    }
+                }
+            }
+
             Section {
                 practice
+            }
+
+            if lesson.track == .snowboard {
+                if lesson.id == LessonCatalog.bundled.lessons(in: .snowboard).last?.id, progress.isPassed(lesson) {
+                    FirstDayOnSnowSection()
+                }
+                Section {
+                    NavigationLink("From skateboard to snow") { SnowGuideView() }
+                }
             }
         }
         .navigationTitle(lesson.title.current)

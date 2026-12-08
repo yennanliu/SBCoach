@@ -31,7 +31,9 @@ All three guides teach the same progression and the same limits. V1 already cove
 | **What does not transfer**: skidding, speed control by skidding, binding leverage, real edge grip | ✅ | ✅ | ✅ | Partly (design doc §2, not shown in the app) |
 | On snow: start on a green run, low speed, add skidding separately | ✅ | | ✅ | ❌ |
 | Board type matters a lot (street board / longboard / surfskate) | | ✅ | ✅ | Surfskate + regular profiles; **no longboard** |
-| Safety: gear, check the ground for stones, leaves, cracks and water | ✅ | ✅ | ✅ | A0 (ground check missing) |
+| Safety: gear, check the ground for stones, leaves, cracks and water | ✅ | ✅ | ✅ | A0 checks pebbles, cracks and wet spots (no leaves, not "before every session") |
+
+The "Already in V1?" column describes the app before this plan. What has been built since is marked in §4.
 
 **Takeaway:** the core drill path (B2 → B4 → B5 → B6) matches what the guides recommend. The gaps are in **variety** (radius, figure 8, tic-tac), **structure** (a weekly plan), **self-review** (checklist, filming) and **expectations** (what transfers to snow, and what to do on day one on snow).
 
@@ -90,7 +92,7 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
 
 ## 4. Suggested order
 
-1. **P1 content** (about 2 days): one PR that changes `lessons.json` and the localized strings, with UI tests for the new cards.
+1. **P1 content** (about 2 days): one PR that changes `lessons.json` and the localized strings, with UI tests for the new cards. — **done, PR #11**
 2. **B9 Radius ladder + F4 Longboard profile** (about 1 week): highest value from the guides, and it reuses existing metrics. Collect 10 recordings per board type first.
 3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session.
 4. **B10 Figure 8, A7 Tic-tac** (about 1 week).

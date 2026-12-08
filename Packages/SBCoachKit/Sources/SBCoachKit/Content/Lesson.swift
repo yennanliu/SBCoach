@@ -15,6 +15,8 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
     public let summary: LocalizedText
     public let steps: LocalizedList
     public let commonMistakes: LocalizedList
+    /// Extra coaching cues, shown under the steps. Often empty.
+    public let tips: LocalizedList
     /// Curated videos. May be empty: the app then offers a YouTube search with `searchQuery`.
     public let videos: [Video]
     public let searchQuery: LocalizedText
@@ -27,7 +29,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
 
     public init(
         id: String, track: Track, title: LocalizedText, summary: LocalizedText,
-        steps: LocalizedList, commonMistakes: LocalizedList, videos: [Video] = [],
+        steps: LocalizedList, commonMistakes: LocalizedList, tips: LocalizedList = .empty, videos: [Video] = [],
         searchQuery: LocalizedText, drill: DrillSpec? = nil,
         recommendedMounts: [MountMode] = MountMode.allCases, isOptional: Bool = false
     ) {
@@ -37,6 +39,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
         self.summary = summary
         self.steps = steps
         self.commonMistakes = commonMistakes
+        self.tips = tips
         self.videos = videos
         self.searchQuery = searchQuery
         self.drill = drill
@@ -45,7 +48,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, track, title, summary, steps, commonMistakes, videos, searchQuery, drill, recommendedMounts, isOptional
+        case id, track, title, summary, steps, commonMistakes, tips, videos, searchQuery, drill, recommendedMounts, isOptional
     }
 
     public init(from decoder: Decoder) throws {
@@ -56,6 +59,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
         summary = try c.decode(LocalizedText.self, forKey: .summary)
         steps = try c.decode(LocalizedList.self, forKey: .steps)
         commonMistakes = try c.decode(LocalizedList.self, forKey: .commonMistakes)
+        tips = try c.decodeIfPresent(LocalizedList.self, forKey: .tips) ?? .empty
         videos = try c.decodeIfPresent([Video].self, forKey: .videos) ?? []
         searchQuery = try c.decode(LocalizedText.self, forKey: .searchQuery)
         drill = try c.decodeIfPresent(DrillSpec.self, forKey: .drill)
