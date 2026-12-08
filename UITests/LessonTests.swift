@@ -89,6 +89,7 @@ final class LessonTests: XCTestCase {
         onboard(app)
         app.buttons["Weekly plan"].tap()
         XCTAssertTrue(app.staticTexts["This week: 0 of 3 sessions"].waitForExistence(timeout: 5))
+        screenshot("weekly plan")
         let sTurns = app.button(containing: "Linked S-turns")
         app.scroll(to: sTurns)
         sTurns.tap()
