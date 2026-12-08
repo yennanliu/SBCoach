@@ -147,7 +147,10 @@ public enum DrillEvaluator {
     /// Turns that get tighter: split all turns, in order, into wide, medium and tight thirds.
     /// Each third's average turn must be at most `ladderStep` of the one before, with a steady rhythm inside.
     static func radiusLadder(_ ride: RideAnalysis, reps: Int) -> DrillResult {
-        let turns = ride.segments.filter { $0.edge != .flat && abs($0.headingChange) >= ride.profile.sTurnMinHeadingDeg }
+        // Only closed turns: while recording, the last segment is still open and its duration is cut short,
+        // which would make the final third look tighter than it is.
+        let closed = ride.segments.last?.edge == .flat ? ride.segments : Array(ride.segments.dropLast())
+        let turns = closed.filter { $0.edge != .flat && abs($0.headingChange) >= ride.profile.sTurnMinHeadingDeg }
         let sets = thirds(turns)
         let means = sets.map { set in set.isEmpty ? 0 : set.map(\.duration).reduce(0, +) / Double(set.count) }
         let rhythm = sets.map { coefficientOfVariation($0.map(\.duration)) }.max() ?? 0
@@ -159,7 +162,7 @@ public enum DrillEvaluator {
         let rhythmScore = 1 - clamp((rhythm - ladderMaxCV) / ladderMaxCV)
         let passed = turns.count >= reps && steps.allSatisfy { $0 <= ladderStep } && rhythm <= ladderMaxCV
 
-        let tip: Tip = countScore < 1 ? .rideLonger : ladderScore < 1 ? .tighterTurns : .steadyRhythm
+        let tip: Tip = countScore < 1 ? .rideLonger : ladderScore < 1 ? .tighterTurns : .evenWithinSets
         return DrillResult(
             score: 0.4 * countScore + 0.4 * ladderScore + 0.2 * rhythmScore, passed: passed,
             metrics: [Metric(Name.turns, Double(turns.count), unit: "×", target: Double(reps)),
