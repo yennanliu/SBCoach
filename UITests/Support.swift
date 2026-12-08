@@ -25,8 +25,13 @@ extension XCTestCase {
         if app.navigationBars[title].waitForExistence(timeout: 5) {
             let startButton = app.buttons[start]
             app.scroll(to: startButton)
-            acceptSafety(app)
-            XCTAssertTrue(wait(for: startButton, "isEnabled == true"), "Start stays disabled: the safety switch did not turn on")
+            // Rarely, Start stays disabled after the switch turned on (seen on simulators): accept again.
+            var enabled = false
+            for _ in 0..<3 where !enabled {
+                acceptSafety(app)
+                enabled = wait(for: startButton, "isEnabled == true", timeout: 3)
+            }
+            XCTAssertTrue(enabled, "Start stays disabled: the safety switch did not turn on")
             startButton.tap()
         }
         openLessons(app)

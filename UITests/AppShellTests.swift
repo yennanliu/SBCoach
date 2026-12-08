@@ -59,4 +59,24 @@ final class AppShellTests: XCTestCase {
         app.button(containing: "What transfers to snow").tap()
         XCTAssertTrue(app.navigationBars.element.waitForExistence(timeout: 3))
     }
+
+    func testDrillDemoOnLessonAndPractice() {
+        let app = launch(["-resetData", "YES"])
+        onboard(app)
+        let sTurn = app.button(containing: "B6")
+        app.scroll(to: sTurn)
+        sTurn.tap()
+        XCTAssertTrue(app.staticTexts["How it looks"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.otherElements["drillDemo"].exists)
+        screenshot("demo on lesson")
+
+        let practice = app.button(containing: "Practice")
+        app.scroll(to: practice)
+        practice.tap()
+        app.buttons["Start calibration"].tap()
+        // The demo also shows on the ready screen, after calibration.
+        XCTAssertTrue(app.buttons["Go"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.otherElements["drillDemo"].exists)
+        screenshot("demo on practice")
+    }
 }

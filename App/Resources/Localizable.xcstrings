@@ -161,6 +161,16 @@
         }
       }
     },
+    "Demo animation" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示範動畫"
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "zh-Hant" : {
@@ -271,6 +281,26 @@
         }
       }
     },
+    "From above" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "俯視"
+          }
+        }
+      }
+    },
+    "From behind" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後視"
+          }
+        }
+      }
+    },
     "From skateboard to snow" : {
       "localizations" : {
         "zh-Hant" : {
@@ -351,6 +381,16 @@
         }
       }
     },
+    "Heel" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "腳跟"
+          }
+        }
+      }
+    },
     "Heel edge" : {
       "localizations" : {
         "zh-Hant" : {
@@ -387,6 +427,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感覺如何？"
+          }
+        }
+      }
+    },
+    "How it looks" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "示範動畫"
           }
         }
       }
@@ -1177,6 +1227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小提醒"
+          }
+        }
+      }
+    },
+    "Toe" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "腳尖"
           }
         }
       }
