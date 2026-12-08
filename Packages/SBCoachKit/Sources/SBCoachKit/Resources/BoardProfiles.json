@@ -19,6 +19,16 @@
     "sTurnMinHeadingDeg": 30,
     "debounceSec": 0.15
   },
+  "longboard": {
+    "edgeEnterDeg": 5,
+    "edgeExitDeg": 2.5,
+    "targetPeakDeg": 10,
+    "edgeChangeMinSec": 0.2,
+    "edgeChangeMaxSec": 0.9,
+    "cTurnMinHeadingDeg": 75,
+    "sTurnMinHeadingDeg": 35,
+    "debounceSec": 0.15
+  },
   "pocket": {
     "angleMultiplier": 0.8,
     "debounceSec": 0.2

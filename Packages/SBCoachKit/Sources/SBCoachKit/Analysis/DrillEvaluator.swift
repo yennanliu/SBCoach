@@ -11,6 +11,7 @@ public enum DrillEvaluator {
         case .cTurn: cTurn(ride, reps: drill.reps ?? 1)
         case .sTurn: sTurn(ride, reps: drill.reps ?? 4)
         case .pivot: pivot(ride)
+        case .radiusLadder: radiusLadder(ride, reps: drill.reps ?? 9)
         }
     }
 
@@ -143,7 +144,51 @@ public enum DrillEvaluator {
                            metrics: [Metric(Name.pivot, best, unit: "°", target: target)], tip: .turnShoulders)
     }
 
+    /// Turns that get tighter: split all turns, in order, into wide, medium and tight thirds.
+    /// Each third's average turn must be at most `ladderStep` of the one before, with a steady rhythm inside.
+    static func radiusLadder(_ ride: RideAnalysis, reps: Int) -> DrillResult {
+        let turns = ride.segments.filter { $0.edge != .flat && abs($0.headingChange) >= ride.profile.sTurnMinHeadingDeg }
+        let sets = thirds(turns)
+        let means = sets.map { set in set.isEmpty ? 0 : set.map(\.duration).reduce(0, +) / Double(set.count) }
+        let rhythm = sets.map { coefficientOfVariation($0.map(\.duration)) }.max() ?? 0
+        // How much each third shortened the turns: 1 = no change, 0.85 = 15 % shorter.
+        let steps = [1, 2].map { i in means[i - 1] > 0 && means[i] > 0 ? means[i] / means[i - 1] : 1 }
+
+        let countScore = min(Double(turns.count) / Double(reps), 1)
+        let ladderScore = steps.map { clamp((1 - $0) / (1 - ladderStep)) }.reduce(0, +) / 2
+        let rhythmScore = 1 - clamp((rhythm - ladderMaxCV) / ladderMaxCV)
+        let passed = turns.count >= reps && steps.allSatisfy { $0 <= ladderStep } && rhythm <= ladderMaxCV
+
+        let tip: Tip = countScore < 1 ? .rideLonger : ladderScore < 1 ? .tighterTurns : .steadyRhythm
+        return DrillResult(
+            score: 0.4 * countScore + 0.4 * ladderScore + 0.2 * rhythmScore, passed: passed,
+            metrics: [Metric(Name.turns, Double(turns.count), unit: "×", target: Double(reps)),
+                      Metric(Name.wideTurn, means[0], unit: "s"),
+                      Metric(Name.mediumTurn, means[1], unit: "s"),
+                      Metric(Name.tightTurn, means[2], unit: "s"),
+                      Metric(Name.rhythm, rhythm * 100, unit: "%", target: ladderMaxCV * 100)],
+            tip: tip)
+    }
+
+    /// Each third of a radius ladder must have turns at most this long, relative to the third before.
+    static let ladderStep = 0.85
+    /// Most rhythm variation allowed inside one third.
+    static let ladderMaxCV = 0.3
+
     // MARK: - Helpers
+    /// Splits `items` into three consecutive groups of (nearly) equal size; the earlier groups get any extra.
+    static func thirds<T>(_ items: [T]) -> [[T]] {
+        let base = items.count / 3, extra = items.count % 3
+        var groups: [[T]] = []
+        var start = 0
+        for i in 0..<3 {
+            let size = base + (i < extra ? 1 : 0)
+            groups.append(Array(items[start..<start + size]))
+            start += size
+        }
+        return groups
+    }
+
 
     /// The longest run of turns on alternating edges, each joined by an edge change.
     static func longestLinkedChain(_ ride: RideAnalysis) -> [EdgeSegment] {
@@ -208,5 +253,8 @@ public enum DrillEvaluator {
         static let linkedTurns = LocalizedText(en: "Linked turns", zhTW: "連續轉彎數")
         static let rhythm = LocalizedText(en: "Rhythm variation", zhTW: "節奏變異")
         static let pivot = LocalizedText(en: "Fastest pivot (1 s)", zhTW: "最快轉向（1 秒內）")
+        static let wideTurn = LocalizedText(en: "Wide turns (average)", zhTW: "大彎（平均）")
+        static let mediumTurn = LocalizedText(en: "Medium turns (average)", zhTW: "中彎（平均）")
+        static let tightTurn = LocalizedText(en: "Tight turns (average)", zhTW: "小彎（平均）")
     }
 }

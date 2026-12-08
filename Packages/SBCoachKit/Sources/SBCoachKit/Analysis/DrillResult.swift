@@ -42,7 +42,7 @@ public struct Metric: Equatable, Sendable {
 /// Coaching tips. Each run shows exactly one.
 public enum Tip: String, CaseIterable, Sendable {
     case greatJob, keepLevel, moreToe, moreHeel, holdEdgeLonger, deeperEdge,
-         smootherEdgeChange, quickerEdgeChange, linkTurns, steadyRhythm, turnShoulders, rideLonger
+         smootherEdgeChange, quickerEdgeChange, linkTurns, steadyRhythm, turnShoulders, rideLonger, tighterTurns
 
     public var text: LocalizedText {
         switch self {
@@ -81,6 +81,9 @@ public enum Tip: String, CaseIterable, Sendable {
         case .rideLonger:
             LocalizedText(en: "Keep going a bit longer so there's enough to measure.",
                           zhTW: "多滑一下，才有足夠的資料可以分析。")
+        case .tighterTurns:
+            LocalizedText(en: "Make each set of turns shorter than the last: start wide and slow, finish tight and quick.",
+                          zhTW: "每一組轉彎都要比前一組短：先大而慢，最後小而快。")
         }
     }
 }

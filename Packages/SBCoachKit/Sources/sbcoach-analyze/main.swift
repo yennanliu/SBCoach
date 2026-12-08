@@ -1,7 +1,7 @@
 import Foundation
 import SBCoachKit
 
-// Usage: swift run sbcoach-analyze <recording.csv> [--lesson B4] [--board surfskate|regular] [--mount board|pocket]
+// Usage: swift run sbcoach-analyze <recording.csv> [--lesson B4] [--board surfskate|regular|longboard] [--mount board|pocket]
 // Prints the edge segments, edge changes and the drill result, to tune BoardProfiles.json on real rides.
 
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -15,7 +15,7 @@ let lessonId = option("--lesson", default: "B4")
 let board = BoardType(rawValue: option("--board", default: "surfskate")) ?? .surfskate
 let mount = MountMode(rawValue: option("--mount", default: "board")) ?? .board
 guard let path = arguments.first else {
-    print("usage: sbcoach-analyze <recording.csv> [--lesson B4] [--board surfskate|regular] [--mount board|pocket]")
+    print("usage: sbcoach-analyze <recording.csv> [--lesson B4] [--board surfskate|regular|longboard] [--mount board|pocket]")
     exit(2)
 }
 

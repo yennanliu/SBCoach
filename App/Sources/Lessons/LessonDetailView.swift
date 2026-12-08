@@ -53,7 +53,7 @@ struct LessonDetailView: View {
             }
 
             if lesson.track == .snowboard {
-                if lesson.id == LessonCatalog.bundled.lessons(in: .snowboard).last?.id, progress.isPassed(lesson) {
+                if lesson.drill?.kind == .sTurn, progress.isPassed(lesson) {
                     FirstDayOnSnowSection()
                 }
                 Section {

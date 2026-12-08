@@ -29,6 +29,7 @@ public struct BoardProfiles: Codable, Sendable {
 
     public var surfskate: BoardProfile
     public var regular: BoardProfile
+    public var longboard: BoardProfile
     public var pocket: PocketAdjustment
 
     public static let bundled: BoardProfiles = {
@@ -40,7 +41,11 @@ public struct BoardProfiles: Codable, Sendable {
     }()
 
     public func profile(board: BoardType, mount: MountMode) -> BoardProfile {
-        var profile = board == .surfskate ? surfskate : regular
+        var profile = switch board {
+        case .surfskate: surfskate
+        case .regular: regular
+        case .longboard: longboard
+        }
         if mount == .pocket {
             let m = pocket.angleMultiplier
             profile.edgeEnterDeg *= m

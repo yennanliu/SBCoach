@@ -31,6 +31,9 @@ extension DrillSpec {
         case .pivot:
             return LocalizedText(en: "Pivot 45° or more in under 1 second.",
                                  zhTW: "1 秒內轉向 45° 以上。")
+        case .radiusLadder:
+            return LocalizedText(en: "Link \(n) turns: a third wide and slow, a third medium, a third tight and quick.",
+                                 zhTW: "連續 \(n) 個轉彎：前三分之一大而慢、中間三分之一中等、最後三分之一小而快。")
         }
     }
 }

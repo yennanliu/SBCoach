@@ -117,6 +117,9 @@ public struct DrillSpec: Codable, Hashable, Sendable {
         case sTurn
         /// Quick pivot (kick turn): heading change of 45° within 1 s.
         case pivot
+        /// `reps` turns that get tighter: the ride splits into wide, medium and tight thirds,
+        /// each with shorter turns than the one before and a steady rhythm inside.
+        case radiusLadder
     }
 
     public let kind: Kind

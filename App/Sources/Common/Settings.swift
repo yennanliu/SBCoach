@@ -29,6 +29,7 @@ struct ProfileForm: View {
             Picker("Board", selection: $board) {
                 Text("Surfskate").tag(BoardType.surfskate)
                 Text("Regular skateboard").tag(BoardType.regular)
+                Text("Longboard").tag(BoardType.longboard)
             }
         } footer: {
             Text("A surfskate, or a longboard with carving trucks, feels most like a snowboard. A regular skateboard works too: loosen the trucks a little so it leans more easily.")

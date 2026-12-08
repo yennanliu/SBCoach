@@ -5,9 +5,9 @@ public enum Stance: String, Codable, CaseIterable, Sendable {
     case regular, goofy
 }
 
-/// Board types get different thresholds (a surfskate tilts more than a regular board).
+/// Board types get different thresholds (a surfskate tilts more than a regular board; a longboard is in between).
 public enum BoardType: String, Codable, CaseIterable, Sendable {
-    case surfskate, regular
+    case surfskate, regular, longboard
 }
 
 /// Where the phone is during practice.

@@ -58,7 +58,7 @@ The edge state machine already gives turn duration, peak edge angle, heading cha
 
 | # | Drill | Source | Pass criteria (draft, tune with recordings) |
 |---|---|---|---|
-| B9 | **Radius ladder** (wide → medium → tight) | #8 step 5, #9 table | 3 sets of ≥ 3 linked turns. Mean turn duration drops from set to set (each set ≤ 85 % of the one before). Rhythm CV ≤ 30 % inside each set |
+| B9 | **Radius ladder** (wide → medium → tight) | #8 step 5, #9 table | ≥ 9 turns, split in order into wide, medium and tight thirds (the rider may pause between sets or ride straight through). Each third's mean turn duration ≤ 85 % of the one before. Rhythm CV ≤ 30 % inside each third. **Done in step 2** |
 | B10 | **Figure 8** | #8 step 4 | Cumulative heading ≥ +300° on one edge pair and ≤ −300° on the other within one run. Heel/toe peak ratio 0.7–1.3 |
 | A7 | **Tic-tac** (flat ground) | #9 stage 2 | ≥ 10 yaw swings of ≥ 20° each, with a steady swing period (CV ≤ 30 %). Kick-turn style lift detection is not needed |
 | B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 8 linked turns in a row, with no push or foot-down event in between (see §3, risk R2) |
