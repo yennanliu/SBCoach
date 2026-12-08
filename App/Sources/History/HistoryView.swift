@@ -64,6 +64,10 @@ private struct AttemptRow: View {
                 Text(attempt.date, format: .dateTime.month().day().hour().minute())
                 Text(attempt.score.map { "\($0) / 100" } ?? String(localized: "Marked as done"))
                     .font(.caption).foregroundStyle(.secondary)
+                if let answers = attempt.selfCheck {
+                    Text("Self-check \(answers.count) of \(SelfCheckItem.allCases.count)")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
             }
             Spacer()
             if let name = attempt.csvFileName,

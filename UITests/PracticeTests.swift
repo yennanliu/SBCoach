@@ -34,8 +34,19 @@ final class PracticeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Linked turns"].exists)
         screenshot("S-turn results")
 
+        // Self-check: the phone agrees the arcs were even; the rider adds one answer of their own.
+        let knees = app.switches["My knees stayed bent and soft."]
+        app.scroll(to: knees)
+        knees.switches.firstMatch.tap()
+        XCTAssertTrue(wait(for: knees, "value == \"1\""), "the self-check answer should stick")
+        let phone = app.staticTexts["Phone: yes"]
+        app.scroll(to: phone)
+        XCTAssertTrue(phone.exists, "the phone judges even arcs on S-turns")
+        screenshot("self-check")
+
         app.tabBars.buttons["History"].tap()
         XCTAssertTrue(app.text(ignoringCase: "Best 100").waitForExistence(timeout: 5), "the run should be in History")
+        XCTAssertTrue(app.staticTexts["Self-check 1 of 8"].exists, "the self-check is saved with the run")
     }
 
     func testBalanceDrillFailsWithATip() {

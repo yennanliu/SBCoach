@@ -60,6 +60,10 @@ struct ResultsView: View {
                 PathChart(ride: outcome.ride).frame(height: 220)
             }
 
+            if lesson.track == .snowboard {
+                SelfCheckSection(record: outcome.record, result: result)
+            }
+
             Section {
                 Button("Try again", action: onTryAgain)
                 Button("Done") { dismiss() }

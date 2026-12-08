@@ -82,4 +82,17 @@ final class LessonTests: XCTestCase {
         XCTAssertTrue(goal.exists, "B9 shows its drill goal")
         XCTAssertTrue(app.button(containing: "Practice").exists)
     }
+
+    /// S-turn plan step 3: the weekly plan counts this week's sessions and links to the lessons.
+    func testWeeklyPlan() {
+        let app = launch(["-resetData", "YES", "-unlockAll", "YES"])
+        onboard(app)
+        app.buttons["Weekly plan"].tap()
+        XCTAssertTrue(app.staticTexts["This week: 0 of 3 sessions"].waitForExistence(timeout: 5))
+        screenshot("weekly plan")
+        let sTurns = app.button(containing: "Linked S-turns")
+        app.scroll(to: sTurns)
+        sTurns.tap()
+        XCTAssertTrue(app.navigationBars["S-turn"].waitForExistence(timeout: 5), "a block opens its lesson")
+    }
 }
