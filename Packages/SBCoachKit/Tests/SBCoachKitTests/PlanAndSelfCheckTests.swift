@@ -22,6 +22,16 @@ import Testing
         }
     }
 
+    @Test func remindersOnMondayWednesdayFriday() {
+        let reminders = plan.reminders(minutesAfterMidnight: 18 * 60 + 30)
+        #expect(reminders.map(\.weekday) == [2, 4, 6])
+        #expect(reminders.allSatisfy { $0.hour == 18 && $0.minute == 30 })
+        #expect(Set(reminders.map(\.id)).count == 3, "ids must be unique so each reminder replaces its own")
+        #expect(reminders[0].body.en == "Day 1 · Balance & weight shift · 35 min")
+        #expect(reminders[0].body.zhTW.hasPrefix("Day 1 · 平衡與重心轉移"))
+        #expect(plan.reminders(minutesAfterMidnight: 9999).first?.hour == 23, "out-of-range times are clamped")
+    }
+
     @Test func countsPracticeDaysInTheCurrentWeek() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!

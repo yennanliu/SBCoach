@@ -123,4 +123,21 @@ final class LessonTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Knees"].exists || app.text(ignoringCase: "From the front").exists)
         screenshot("filming guide")
     }
+
+    /// Weekly plan reminders: turning them on asks for notification permission and shows the time picker.
+    func testPracticeReminders() {
+        let app = launch(["-resetData", "YES"])
+        onboard(app)
+        app.buttons["Weekly plan"].tap()
+        let toggle = app.switches["Remind me to practice"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.switches.firstMatch.tap()
+        // First time on this simulator: the system asks for permission.
+        let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]
+        if allow.waitForExistence(timeout: 5) { allow.tap() }
+        XCTAssertTrue(wait(for: toggle, "value == \"1\"", timeout: 5), "reminders stay on once allowed")
+        XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 3), "the time picker appears")
+        screenshot("reminders")
+        toggle.switches.firstMatch.tap()  // leave the simulator without scheduled reminders
+    }
 }
