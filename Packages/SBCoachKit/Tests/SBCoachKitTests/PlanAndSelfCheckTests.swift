@@ -55,6 +55,13 @@ import Testing
         #expect(SelfCheckItem.variedRadius.phoneVerdict(lopsided) == nil, "an S-turn run doesn't measure turn sizes")
     }
 
+    @Test func aPassedSTurnRunAlwaysCountsAsLinked() throws {
+        // The app stops a run as soon as it passes, so a pass may have exactly the required 4 turns.
+        let result = DrillEvaluator.evaluate(DrillSpec(kind: .sTurn, reps: 4), try analyze(sTurns(count: 4, seconds: [2])))
+        #expect(result.passed)
+        #expect(SelfCheckItem.linkedTurns.phoneVerdict(result) == true)
+    }
+
     @Test func phoneCannotJudgeBodyPosition() throws {
         let result = DrillEvaluator.evaluate(DrillSpec(kind: .sTurn, reps: 4), try analyze(sTurns(count: 6, seconds: [2])))
         for item in [SelfCheckItem.kneesSoft, .turnByWeight, .noFootDown, .quietShoulders, .eyesAhead] {
