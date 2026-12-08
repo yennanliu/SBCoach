@@ -33,6 +33,8 @@ All three guides teach the same progression and the same limits. V1 already cove
 | Board type matters a lot (street board / longboard / surfskate) | | ✅ | ✅ | Surfskate + regular profiles; **no longboard** |
 | Safety: gear, check the ground for stones, leaves, cracks and water | ✅ | ✅ | ✅ | A0 checks pebbles, cracks and wet spots (no leaves, not "before every session") |
 
+The "Already in V1?" column describes the app before this plan. What has been built since is marked in §4.
+
 **Takeaway:** the core drill path (B2 → B4 → B5 → B6) matches what the guides recommend. The gaps are in **variety** (radius, figure 8, tic-tac), **structure** (a weekly plan), **self-review** (checklist, filming) and **expectations** (what transfers to snow, and what to do on day one on snow).
 
 ---
