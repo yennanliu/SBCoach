@@ -1,7 +1,7 @@
 import XCTest
 
 extension XCTestCase {
-    /// Launches the app in a given language, with extra launch arguments (e.g. `-unlockAll YES`).
+    /// Launches the app in a given language, with extra launch arguments (e.g. `-mount board`).
     @discardableResult
     func launch(language: String = "en", _ arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()

@@ -471,16 +471,6 @@
         }
       }
     },
-    "Locked" : {
-      "localizations" : {
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已鎖定"
-          }
-        }
-      }
-    },
     "Longboard" : {
       "localizations" : {
         "zh-Hant" : {
@@ -527,6 +517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 YouTube 上看更多"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一課"
           }
         }
       }

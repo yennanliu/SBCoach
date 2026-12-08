@@ -27,7 +27,7 @@ final class PracticeTests: XCTestCase {
     }
 
     func testSTurnsPassEarlyAndShowInHistory() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         practice(app, lesson: "S-turn", timeout: 60)
         XCTAssertTrue(app.staticTexts["Passed"].exists, "scripted S-turns should pass B6")
@@ -50,7 +50,7 @@ final class PracticeTests: XCTestCase {
     }
 
     func testBalanceDrillFailsWithATip() {
-        let app = launch(["-resetData", "YES", "-unlockAll", "YES", "-mount", "board"])
+        let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         practice(app, lesson: "Standing balance", timeout: 70)
         XCTAssertTrue(app.staticTexts["Keep practicing"].exists, "S-turns are not standing still")
