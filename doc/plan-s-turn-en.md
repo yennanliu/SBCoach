@@ -90,9 +90,9 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
 
 ## 4. Suggested order
 
-1. **P1 content** (about 2 days): one PR that changes `lessons.json` and the localized strings, with UI tests for the new cards.
-2. **B9 Radius ladder + F4 Longboard profile** (about 1 week): highest value from the guides, and it reuses existing metrics. Collect 10 recordings per board type first.
-3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session.
+1. **P1 content** (about 2 days): one PR that changes `lessons.json` and the localized strings, with UI tests for the new cards. — **done, PR #11**
+2. **B9 Radius ladder + F4 Longboard profile** (about 1 week): highest value from the guides, and it reuses existing metrics. Collect 10 recordings per board type first. — **done, PR #12**
+3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session. — **done, PR #13** (local reminders not yet)
 4. **B10 Figure 8, A7 Tic-tac** (about 1 week).
 5. **B6+ no foot down**: only after the R2 spike shows that detection works.
 6. **F3 Filming guide**: together with V2 video posture.

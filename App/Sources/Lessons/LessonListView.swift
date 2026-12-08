@@ -9,6 +9,13 @@ struct LessonListView: View {
     var body: some View {
         let progress = LessonProgress(catalog: catalog, attempts: attempts.map(\.outcome))
         List {
+            Section {
+                NavigationLink {
+                    WeeklyPlanView()
+                } label: {
+                    Label("Weekly plan", systemImage: "calendar")
+                }
+            }
             ForEach(Lesson.Track.allCases, id: \.self) { track in
                 Section(track.title) {
                     if track == .snowboard {

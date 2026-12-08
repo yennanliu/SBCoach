@@ -128,11 +128,12 @@ struct PracticeView: View {
         let result = DrillEvaluator.evaluate(drill, ride)
         let file = try? SessionFiles.save(raw, calibration: calibration, label: lesson.id)
 
-        context.insert(AttemptRecord(lessonId: lesson.id, passed: result.passed, score: result.score,
-                                     board: board, mount: mount, csvFileName: file))
+        let record = AttemptRecord(lessonId: lesson.id, passed: result.passed, score: result.score,
+                                   board: board, mount: mount, csvFileName: file)
+        context.insert(record)
         try? context.save()  // don't rely on autosave: the app may be closed right after a run
         Speaker.shared.say(result.passed ? Prompt.passed : result.tip.text)
-        stage = .result(PracticeOutcome(ride: ride, result: result), calibration)
+        stage = .result(PracticeOutcome(ride: ride, result: result, record: record), calibration)
     }
 }
 
@@ -140,4 +141,6 @@ struct PracticeView: View {
 struct PracticeOutcome {
     let ride: RideAnalysis
     let result: DrillResult
+    /// The saved attempt, so the self-check answers can be stored with it.
+    let record: AttemptRecord
 }

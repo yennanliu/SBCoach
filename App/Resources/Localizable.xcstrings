@@ -21,6 +21,26 @@
         }
       }
     },
+    "%lld min" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 分鐘"
+          }
+        }
+      }
+    },
+    "A session is any day you practice. Rest a day between sessions." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有練習的那一天就算一次。兩次之間休息一天。"
+          }
+        }
+      }
+    },
     "A surfskate, or a longboard with carving trucks, feels most like a snowboard. A regular skateboard works too: loosen the trucks a little so it leans more easily." : {
       "localizations" : {
         "zh-Hant" : {
@@ -47,6 +67,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關於與隱私"
+          }
+        }
+      }
+    },
+    "Answer for this run. The phone can only judge a few of these; the rest only you can tell." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依這一趟回答。手機只能判斷其中幾項，其他的只有你自己知道。"
           }
         }
       }
@@ -277,6 +307,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紀錄"
+          }
+        }
+      }
+    },
+    "How did it feel?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感覺如何？"
           }
         }
       }
@@ -561,6 +601,26 @@
         }
       }
     },
+    "Phone: not yet" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機：還沒"
+          }
+        }
+      }
+    },
+    "Phone: yes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機：是"
+          }
+        }
+      }
+    },
     "Pick your board type in Settings: each has its own thresholds. On a regular skateboard, slightly looser trucks make leaning and turning easier." : {
       "localizations" : {
         "zh-Hant" : {
@@ -721,6 +781,16 @@
         }
       }
     },
+    "Self-check %lld of %lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自我檢查 %1$lld／%2$lld"
+          }
+        }
+      }
+    },
     "Sensor check" : {
       "localizations" : {
         "zh-Hant" : {
@@ -777,6 +847,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "滑板可能造成受傷。請務必配戴安全帽、護腕與護膝。在遠離車輛與行人的平坦空曠場地低速練習。滑行中絕對不要看手機。"
+          }
+        }
+      }
+    },
+    "Skip skateboard tricks: carving, S-turns and weight shift train your snowboard turns best." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不用練滑板招式：carving、S 轉和重心轉移，最能練到單板轉彎。"
           }
         }
       }
@@ -931,6 +1011,16 @@
         }
       }
     },
+    "This week: %lld of %lld sessions" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本週：%1$lld／%2$lld 次"
+          }
+        }
+      }
+    },
     "Tips" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1051,6 +1141,16 @@
         }
       }
     },
+    "Weekly plan" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週計畫"
+          }
+        }
+      }
+    },
     "Welcome to SBCoach" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1077,6 +1177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手機要放在哪裡？"
+          }
+        }
+      }
+    },
+    "Where your time goes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間分配"
           }
         }
       }
