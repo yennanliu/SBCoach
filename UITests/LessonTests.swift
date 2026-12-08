@@ -36,20 +36,12 @@ final class LessonTests: XCTestCase {
 
     func testLessonDetailInTraditionalChinese() {
         let app = launch(language: "zh-Hant", ["-resetData", "YES"])
-        onboardChinese(app)
+        onboard(app, title: "歡迎使用 SBCoach", start: "開始")
         let a0 = app.button(containing: "安全與裝備")
         XCTAssertTrue(a0.waitForExistence(timeout: 5))
         a0.tap()
         XCTAssertTrue(app.staticTexts["步驟"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS %@", "YouTube")).firstMatch.exists)
         screenshot("zh-lesson")
-    }
-
-    private func onboardChinese(_ app: XCUIApplication) {
-        guard app.navigationBars["歡迎使用 SBCoach"].waitForExistence(timeout: 5) else { return }
-        let safety = app.switches.firstMatch
-        app.scroll(to: app.buttons["開始"])
-        if safety.exists, safety.value as? String == "0" { safety.switches.firstMatch.tap() }
-        app.buttons["開始"].tap()
     }
 }

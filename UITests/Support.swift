@@ -20,12 +20,30 @@ extension XCTestCase {
     }
 
     /// Completes onboarding if it is showing (accepting the safety notice when there is one).
-    func onboard(_ app: XCUIApplication) {
-        guard app.navigationBars["Welcome to SBCoach"].waitForExistence(timeout: 5) else { return }
-        let safety = app.switches.firstMatch
-        app.scroll(to: app.buttons["Start"])
-        if safety.exists, safety.value as? String == "0" { safety.switches.firstMatch.tap() }
-        app.buttons["Start"].tap()
+    func onboard(_ app: XCUIApplication, title: String = "Welcome to SBCoach", start: String = "Start") {
+        guard app.navigationBars[title].waitForExistence(timeout: 5) else { return }
+        let startButton = app.buttons[start]
+        app.scroll(to: startButton)
+        acceptSafety(app)
+        XCTAssertTrue(wait(for: startButton, "isEnabled == true"), "Start stays disabled: the safety switch did not turn on")
+        startButton.tap()
+    }
+
+    /// Turns the safety switch on. On a slow CI simulator a single tap is sometimes dropped,
+    /// so tap the inner switch, check that its value really changed, and retry.
+    func acceptSafety(_ app: XCUIApplication) {
+        let row = app.switches.firstMatch
+        guard row.exists else { return }
+        for _ in 0..<3 where row.value as? String == "0" {
+            row.switches.firstMatch.tap()
+            _ = wait(for: row, "value == \"1\"", timeout: 2)
+        }
+    }
+
+    /// Waits until `element` matches `predicate`; returns whether it did.
+    func wait(for element: XCUIElement, _ predicate: String, timeout: TimeInterval = 5) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: predicate), object: element)
+        return XCTWaiter().wait(for: [expectation], timeout: timeout) == .completed
     }
 }
 
