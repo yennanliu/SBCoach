@@ -23,6 +23,11 @@ struct SelfCheckSection: View {
                     }
                 }
             }
+            NavigationLink {
+                FilmingGuideView()
+            } label: {
+                Label("Not sure? Film yourself", systemImage: "video")
+            }
         } header: {
             Text("How did it feel?")
         } footer: {

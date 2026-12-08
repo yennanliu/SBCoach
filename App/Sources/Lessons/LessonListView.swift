@@ -24,6 +24,11 @@ struct LessonListView: View {
                         } label: {
                             Label("What transfers to snow", systemImage: "snowflake")
                         }
+                        NavigationLink {
+                            FilmingGuideView()
+                        } label: {
+                            Label("Film yourself", systemImage: "video")
+                        }
                     }
                     ForEach(catalog.lessons(in: track)) { lesson in
                         let unlocked = progress.isUnlocked(lesson) || DebugOptions.unlockAll
