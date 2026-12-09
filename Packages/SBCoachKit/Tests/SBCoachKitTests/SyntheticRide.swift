@@ -11,14 +11,22 @@ struct SyntheticRide {
     var rate = 100.0
     var noiseDeg = 0.0
 
-    func samples(duration: Double, roll: (Double) -> Double, yawRate: (Double) -> Double = { _ in 0 }) -> [RawSample] {
+    /// `along`: acceleration along the board in g (pushes), `across`: sideways (the pull of a turn).
+    /// With neither, the samples carry no acceleration, like recordings made before it was saved.
+    func samples(duration: Double, roll: (Double) -> Double, yawRate: (Double) -> Double = { _ in 0 },
+                 along: ((Double) -> Double)? = nil, across: ((Double) -> Double)? = nil) -> [RawSample] {
         var generator = SeededGenerator(seed: 7)
         return (0..<Int(duration * rate)).map { i in
             let t = Double(i) / rate
             let noise = noiseDeg == 0 ? 0 : Double.random(in: -noiseDeg...noiseDeg, using: &generator)
             let g = level.rotated(around: axis, degrees: roll(t) + noise)
             let up = g.normalized * -1
-            return RawSample(t: t, gravity: g, rotationRate: up * (yawRate(t) * .pi / 180))
+            var acceleration: Vector3?
+            if along != nil || across != nil {
+                let side = axis.cross(up).normalized
+                acceleration = axis * (along?(t) ?? 0) + side * (across?(t) ?? 0)
+            }
+            return RawSample(t: t, gravity: g, rotationRate: up * (yawRate(t) * .pi / 180), userAcceleration: acceleration)
         }
     }
 

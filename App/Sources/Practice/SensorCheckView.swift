@@ -8,6 +8,7 @@ struct SensorCheckView: View {
     @State private var isRecording = false
     @State private var savedFile: URL?
     @State private var saveError: String?
+    @State private var runKind = RunKind.free
     @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
     @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
 
@@ -26,19 +27,16 @@ struct SensorCheckView: View {
     }
 
     private func live(_ calibration: Calibration) -> some View {
-        let sample = session.latest
-        return List {
+        List {
+            // Only LiveReadings reads the 100 Hz samples, so only it redraws on every sample.
+            // Redrawing the whole list that often made taps on the controls below get lost.
+            LiveReadings(session: session)
             Section {
-                EdgeGauge(roll: sample?.roll ?? 0, edge: session.edge)
-                    .frame(height: 160)
-                    .listRowInsets(EdgeInsets())
-            }
-            Section {
-                LabeledContent("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
-                LabeledContent("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
-                LabeledContent("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
-            }
-            Section {
+                Picker("This run", selection: $runKind) {
+                    ForEach(RunKind.allCases, id: \.self) { Text($0.title) }
+                }
+                .pickerStyle(.segmented)
+                .disabled(isRecording)
                 Button(isRecording ? "Stop and save CSV" : "Record") { toggleRecording(calibration) }
                 if let savedFile {
                     ShareLink(item: savedFile) { Label(savedFile.lastPathComponent, systemImage: "square.and.arrow.up") }
@@ -47,7 +45,12 @@ struct SensorCheckView: View {
                     Text(saveError).foregroundStyle(.red)
                 }
             } footer: {
-                Text("Recordings are saved on this device only. Share them to tune thresholds.")
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Recordings are saved on this device only. Share them to tune thresholds.")
+                    if runKind != .free {
+                        Text("Phone on the board. Ride for 20–30 s. With pushes: push or put a foot down a few times. No pushes: keep both feet on the board. These runs test whether the app can tell when you push.")
+                    }
+                }
             }
             Section {
                 Button("Recalibrate") {
@@ -65,7 +68,7 @@ struct SensorCheckView: View {
             let (raw, _) = session.stop()
             isRecording = false
             do {
-                savedFile = SessionFiles.url(for: try SessionFiles.save(raw, calibration: calibration, label: "sensor-check"))
+                savedFile = SessionFiles.url(for: try SessionFiles.save(raw, calibration: calibration, label: runKind.rawValue))
             } catch {
                 saveError = error.localizedDescription
             }
@@ -75,6 +78,41 @@ struct SensorCheckView: View {
             session.start(calibration: calibration, profile: profile)
             isRecording = true
             savedFile = nil
+        }
+    }
+}
+
+/// The live gauge and numbers: the only part of Sensor check that changes with every sample.
+private struct LiveReadings: View {
+    let session: RideSession
+
+    var body: some View {
+        let sample = session.latest
+        Section {
+            EdgeGauge(roll: sample?.roll ?? 0, edge: session.edge)
+                .frame(height: 160)
+                .listRowInsets(EdgeInsets())
+        }
+        Section {
+            LabeledContent("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
+            LabeledContent("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
+            LabeledContent("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
+        }
+    }
+}
+
+/// What a sensor-check recording is for. The raw value ends the file name, so labelled runs
+/// can be analysed together (`sbcoach-analyze --pushes`, S-turn plan risk R2).
+enum RunKind: String, CaseIterable {
+    case free = "sensor-check"
+    case withPushes = "pushes"
+    case noPushes = "no-pushes"
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .free: "Free ride"
+        case .withPushes: "With pushes"
+        case .noPushes: "No pushes"
         }
     }
 }

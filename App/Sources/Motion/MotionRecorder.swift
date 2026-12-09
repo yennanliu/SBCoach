@@ -42,7 +42,8 @@ final class MotionRecorder {
             record(RawSample(
                 t: motion.timestamp - t0,
                 gravity: Vector3(motion.gravity.x, motion.gravity.y, motion.gravity.z),
-                rotationRate: Vector3(motion.rotationRate.x, motion.rotationRate.y, motion.rotationRate.z)
+                rotationRate: Vector3(motion.rotationRate.x, motion.rotationRate.y, motion.rotationRate.z),
+                userAcceleration: Vector3(motion.userAcceleration.x, motion.userAcceleration.y, motion.userAcceleration.z)
             ))
         }
     }
