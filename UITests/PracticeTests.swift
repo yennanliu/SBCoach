@@ -31,7 +31,7 @@ final class PracticeTests: XCTestCase {
     func testNoFootDownGraduation() {
         let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
-        practice(app, lesson: "S-turn, no foot down", timeout: 80)
+        practice(app, lesson: "B11", timeout: 80)
         XCTAssertTrue(app.staticTexts["Passed"].exists, "8 linked turns without pushing should pass B11")
         // The last of the details. Not `scroll(to:)`: it swipes until hittable and can push the row off screen.
         let pushes = app.staticTexts["Pushes / foot down, 0×"]
@@ -46,7 +46,7 @@ final class PracticeTests: XCTestCase {
     func testSTurnsPassEarlyAndShowInHistory() {
         let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
-        practice(app, lesson: "S-turn", timeout: 60)
+        practice(app, lesson: "B6", timeout: 60)  // not "S-turn": B11 is "S-turn, no foot down"
         XCTAssertTrue(app.staticTexts["Passed"].exists, "scripted S-turns should pass B6")
         XCTAssertTrue(app.staticTexts["Linked turns"].exists)
         screenshot("S-turn results")
