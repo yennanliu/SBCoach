@@ -113,7 +113,7 @@ struct PracticeView: View {
             // Every 2 s, check whether the drill is already passed.
             checks += 1
             if checks % 4 == 0,
-               DrillEvaluator.evaluate(drill, RideAnalysis(samples: session.boardSamples, profile: profile)).passed {
+               DrillEvaluator.evaluate(drill, liveRide(calibration: calibration, profile: profile)).passed {
                 break
             }
         }
@@ -121,10 +121,22 @@ struct PracticeView: View {
         finish(calibration: calibration, profile: profile)
     }
 
+    /// The ride, with pushes only when the drill needs them (B11) and the phone is on the board.
+    private func analysis(raw: [RawSample], samples: [BoardSample], calibration: Calibration, profile: BoardProfile) -> RideAnalysis {
+        let pushes = drill.noFootDown == true && mount == .board
+            ? PushDetector.events(raw, calibration: calibration, profile: profile) : nil
+        return RideAnalysis(samples: samples, profile: profile, pushes: pushes)
+    }
+
+    /// The ride so far, while recording.
+    private func liveRide(calibration: Calibration, profile: BoardProfile) -> RideAnalysis {
+        analysis(raw: session.recorder.samples, samples: session.boardSamples, calibration: calibration, profile: profile)
+    }
+
     @MainActor
     private func finish(calibration: Calibration, profile: BoardProfile) {
         let (raw, samples) = session.stop()
-        let ride = RideAnalysis(samples: samples, profile: profile)
+        let ride = analysis(raw: raw, samples: samples, calibration: calibration, profile: profile)
         let result = DrillEvaluator.evaluate(drill, ride)
         let file = try? SessionFiles.save(raw, calibration: calibration, label: lesson.id)
 

@@ -68,7 +68,7 @@ final class LessonTests: XCTestCase {
         screenshot("snow guide")
         app.navigationBars.buttons.firstMatch.tap()
 
-        let sTurn = app.button(containing: "S-turn")
+        let sTurn = app.button(containing: "B6")  // not "S-turn": B11 is "S-turn, no foot down"
         app.scroll(to: sTurn)
         sTurn.tap()
         let mistake = app.staticTexts["Sitting back on the toe-side turn."]

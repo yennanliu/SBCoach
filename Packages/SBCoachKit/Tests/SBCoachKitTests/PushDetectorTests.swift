@@ -88,3 +88,12 @@ private func detect(roll: @escaping (Double) -> Double = { _ in 0 }, yawRate: @e
     let old = try SampleCSV.decode("t,gx,gy,gz,rx,ry,rz\n0,0,0,-1,0,0,0\n")
     #expect(old.count == 1 && old[0].userAcceleration == nil)
 }
+
+@Test func aCrackUnderTheWheelsIsNotAPush() throws {
+    // A 0.06 s jolt, strong enough to cross the threshold after filtering, but far too short for a push.
+    let ride = SyntheticRide()
+    let samples = ride.samples(duration: 6, roll: { _ in 0 }, along: { t in t >= 3 && t < 3.06 ? -0.8 : 0 })
+    let events = try #require(PushDetector.events(samples, calibration: try ride.calibration(),
+                                                  profile: BoardProfiles.bundled.profile(board: .surfskate, mount: .board)))
+    #expect(events.isEmpty)
+}

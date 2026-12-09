@@ -12,7 +12,9 @@ struct Piece {
 }
 
 /// Runs a scripted ride through the full pipeline: synthetic sensors → calibration → processing → analysis.
-func analyze(_ pieces: [Piece], board: BoardType = .surfskate, mount: MountMode = .board, noise: Double = 0.5) throws -> RideAnalysis {
+/// With `along` (acceleration along the board, in g) the samples carry acceleration, and pushes are detected.
+func analyze(_ pieces: [Piece], board: BoardType = .surfskate, mount: MountMode = .board, noise: Double = 0.5,
+             along: ((Double) -> Double)? = nil) throws -> RideAnalysis {
     var ride = SyntheticRide()
     ride.noiseDeg = noise
     let starts = pieces.indices.map { i in pieces[..<i].map(\.duration).reduce(0, +) }
@@ -23,9 +25,10 @@ func analyze(_ pieces: [Piece], board: BoardType = .surfskate, mount: MountMode 
         let k = p.ramp > 0 ? min((t - starts[i]) / p.ramp, 1) : 1
         return previous + (p.roll - previous) * k
     }
-    let samples = ride.samples(duration: pieces.map(\.duration).reduce(0, +), roll: roll, yawRate: { pieces[piece(at: $0)].yaw })
-    let processed = MotionProcessor.process(samples, calibration: try SyntheticRide().calibration())
-    return RideAnalysis(samples: processed, profile: BoardProfiles.bundled.profile(board: board, mount: mount))
+    let samples = ride.samples(duration: pieces.map(\.duration).reduce(0, +), roll: roll,
+                               yawRate: { pieces[piece(at: $0)].yaw }, along: along)
+    return RideAnalysis(raw: samples, calibration: try SyntheticRide().calibration(),
+                        profile: BoardProfiles.bundled.profile(board: board, mount: mount), mount: mount)
 }
 
 /// Alternating heel/toe turns: `count` turns of `seconds` each, with `peak` degrees and `yaw` °/s.
@@ -323,4 +326,59 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
     let result = DrillEvaluator.evaluate(DrillSpec(kind: .edgeChange, reps: 6), try analyze(pieces))
     #expect(!result.passed)
     #expect(result.tip == .rideLonger)
+}
+
+/// B11 (S-turn, no foot down): 10 linked turns with a short flat moment after the fifth,
+/// where the rider may push. Turns start at 1 s and last 2 s; the flat moment is 11–11.9 s.
+@Suite struct NoFootDownTests {
+    let drill = DrillSpec(kind: .sTurn, reps: 8, noFootDown: true)
+    var pieces: [Piece] {
+        sTurns(count: 5, seconds: [2]).dropLast() + [Piece(duration: 0.9, roll: 0)]
+            + Array(sTurns(count: 6, seconds: [2]).dropFirst(2))  // continue on the toe edge
+    }
+
+    /// A 0.4 s push of 0.3 g starting at `start`.
+    func push(at start: Double) -> (Double) -> Double {
+        { t in t >= start && t < start + 0.4 ? 0.3 * sin((t - start) / 0.4 * .pi) : 0 }
+    }
+
+    @Test func tenTurnsWithoutPushingPass() throws {
+        let ride = try analyze(pieces, along: { _ in 0 })
+        #expect(ride.pushes == [])
+        let result = DrillEvaluator.evaluate(drill, ride)
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics.last?.value == 0, "no pushes counted")
+    }
+
+    @Test func aPushInTheMiddleBreaksTheChain() throws {
+        let ride = try analyze(pieces, along: push(at: 11.4))
+        #expect(ride.pushes?.count == 1)
+        let result = DrillEvaluator.evaluate(drill, ride)
+        #expect(!result.passed)
+        #expect(result.metrics[0].value == 5, "two chains of 5")
+        #expect(result.metrics.last?.value == 1)
+        #expect(result.tip == .feetOnBoard)
+        // Plain B6 doesn't care about pushes.
+        #expect(DrillEvaluator.evaluate(DrillSpec(kind: .sTurn, reps: 8), ride).passed)
+    }
+
+    @Test func pushingOffBeforeTheFirstTurnIsFine() throws {
+        var start = pieces
+        start[0].duration = 2  // push off during the flat start, then turn
+        let ride = try analyze(start, along: push(at: 0.3))
+        #expect(ride.pushes?.count == 1)
+        let result = DrillEvaluator.evaluate(drill, ride)
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+        #expect(result.metrics.last?.value == 0, "the push before the first turn doesn't count")
+    }
+
+    @Test func withoutAccelerationItFallsBackToLinkedTurns() throws {
+        // Older recordings, or the phone in a pocket: pushes can't be known, so only the chain counts.
+        for ride in [try analyze(pieces), try analyze(pieces, mount: .pocket, along: push(at: 11.4))] {
+            #expect(ride.pushes == nil)
+            let result = DrillEvaluator.evaluate(drill, ride)
+            #expect(result.passed, "\(result.metrics.map(\.formatted))")
+            #expect(!result.metrics.contains { $0.name == DrillEvaluator.Name.footDowns })
+        }
+    }
 }

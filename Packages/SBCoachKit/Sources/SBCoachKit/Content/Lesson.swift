@@ -113,7 +113,7 @@ public struct DrillSpec: Codable, Hashable, Sendable {
         case edgeChange
         /// `reps` complete turns on one edge.
         case cTurn
-        /// `reps` linked turns with steady rhythm.
+        /// `reps` linked turns with steady rhythm. With `noFootDown`, a push or a foot down breaks the chain.
         case sTurn
         /// Quick pivot (kick turn): heading change of 45° within 1 s.
         case pivot
@@ -131,12 +131,17 @@ public struct DrillSpec: Codable, Hashable, Sendable {
     public let seconds: Double?
     public let toleranceDeg: Double?
     public let bothEdges: Bool?
+    /// S-turns only: the linked turns must come without a push or a foot down in between
+    /// (detected from acceleration, board mount only; see `PushDetector`).
+    public let noFootDown: Bool?
 
-    public init(kind: Kind, reps: Int? = nil, seconds: Double? = nil, toleranceDeg: Double? = nil, bothEdges: Bool? = nil) {
+    public init(kind: Kind, reps: Int? = nil, seconds: Double? = nil, toleranceDeg: Double? = nil,
+                bothEdges: Bool? = nil, noFootDown: Bool? = nil) {
         self.kind = kind
         self.reps = reps
         self.seconds = seconds
         self.toleranceDeg = toleranceDeg
         self.bothEdges = bothEdges
+        self.noFootDown = noFootDown
     }
 }

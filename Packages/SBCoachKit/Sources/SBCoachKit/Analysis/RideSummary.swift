@@ -6,6 +6,7 @@ extension DrillSpec {
         switch kind {
         case .steady: (seconds ?? 5) + 10
         case .edgeHold, .cTurn, .pivot: 20
+        case .sTurn where (reps ?? 4) > 6: 60  // long chains (B11) need more time
         case .rocking, .edgeChange, .sTurn, .figure8: 45
         case .ticTac: 30
         case .radiusLadder: 60

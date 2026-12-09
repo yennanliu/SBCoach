@@ -63,7 +63,7 @@ The edge state machine already gives turn duration, peak edge angle, heading cha
 | B9 | **Radius ladder** (wide → medium → tight) | #8 step 5, #9 table | ≥ 9 turns, split in order into wide, medium and tight thirds (the rider may pause between sets or ride straight through). Each third's mean turn duration ≤ 85 % of the one before. Rhythm CV ≤ 30 % inside each third. **Done in step 2** |
 | B10 | **Figure 8** | #8 step 4 | Within one run, the heading rises by ≥ 300° somewhere and drops by ≥ 300° somewhere (a full loop each way). Heel/toe peak ratio 0.7–1.3. Loops are shown as bigger/smaller, since left/right depends on stance. **Done in step 4** |
 | A7 | **Tic-tac** (flat ground) | #9 stage 2 | ≥ 10 yaw swings of ≥ 20° each (heading turning points, 20° zigzag filter; only confirmed turning points count), with a steady beat (CV ≤ 30 %). **Done in step 4** |
-| B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 8 linked turns in a row, with no push or foot-down event in between (see §3, risk R2) |
+| B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 8 linked turns in a row, with no push or foot-down event in between (see §3, risk R2). **Done in step 5, as lesson B11** |
 
 New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` gets an optional `noFootDown` flag.
 
@@ -106,4 +106,12 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
      - Record about 10 runs of each label for each board type.
      - If at least 90 % of "With pushes" runs show a push and at least 90 % of "No pushes" runs show none, build B6+ on the detector.
      - If not, B6+ counts linked turns only, and "no foot down" stays a self-check item (F2).
+   - **5c. B6+ as lesson B11** — **done, PR #20**, from a dry run on **simulated** recordings:
+     - Dry run: 60 generated rides (surfskate, longboard and street board; 10 "With pushes" and 10 "No pushes" each) with S-turns, wheel vibration, cracks and pumping.
+       - The first run found every push but flagged one crack on a surfskate as a push. Pushes now must last at least 0.2 s (a leg stroke; a crack is a jolt of a few hundredths of a second).
+       - After that change: 100 % on both labels for all three boards, also on a fresh set of 60 rides.
+     - B11 "S-turn, no foot down": 8 linked turns, and a push or foot down after the first turn breaks the chain (pushing off at the start is fine). Not optional: it is the graduation drill (R5). Day 3 of the weekly plan uses it.
+     - Without acceleration (older recordings) or with the phone in a pocket, pushes can't be known: B11 then counts linked turns only.
+     - The self-check item "I didn't put a foot down" now shows the phone's answer after a B11 run.
+     - **Still to do with real rides:** record the labelled runs in Sensor check and run `sbcoach-analyze --pushes`. If a board type falls below 90 %, tune `PushDetector` (threshold 0.15 g, minimum 0.2 s).
 6. **F3 Filming guide**: together with V2 video posture. — **guide done early, PR #15** (the video analysis itself stays in V2)

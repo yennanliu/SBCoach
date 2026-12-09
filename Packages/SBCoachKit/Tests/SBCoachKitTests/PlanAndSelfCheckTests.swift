@@ -72,6 +72,21 @@ import Testing
         #expect(SelfCheckItem.linkedTurns.phoneVerdict(result) == true)
     }
 
+    @Test func phoneJudgesFootDownOnlyOnB11() throws {
+        let b11 = DrillSpec(kind: .sTurn, reps: 8, noFootDown: true)
+        let pushAt5s = { (t: Double) in t >= 5.4 && t < 5.8 ? 0.3 * sin((t - 5.4) / 0.4 * .pi) : 0 }
+        let clean = DrillEvaluator.evaluate(b11, try analyze(sTurns(count: 10, seconds: [2]), along: { _ in 0 }))
+        #expect(SelfCheckItem.noFootDown.phoneVerdict(clean) == true)
+        // A push while the board is flat, between the second and third turn.
+        var pieces = Array(sTurns(count: 2, seconds: [2]).dropLast()) + [Piece(duration: 1, roll: 0)]
+        pieces += Array(sTurns(count: 9, seconds: [2]).dropFirst(1))
+        let pushed = DrillEvaluator.evaluate(b11, try analyze(pieces, along: pushAt5s))
+        #expect(SelfCheckItem.noFootDown.phoneVerdict(pushed) == false)
+        // Without acceleration the phone doesn't know.
+        let unknown = DrillEvaluator.evaluate(b11, try analyze(sTurns(count: 10, seconds: [2])))
+        #expect(SelfCheckItem.noFootDown.phoneVerdict(unknown) == nil)
+    }
+
     @Test func phoneCannotJudgeBodyPosition() throws {
         let result = DrillEvaluator.evaluate(DrillSpec(kind: .sTurn, reps: 4), try analyze(sTurns(count: 6, seconds: [2])))
         for item in [SelfCheckItem.kneesSoft, .turnByWeight, .noFootDown, .quietShoulders, .eyesAhead] {

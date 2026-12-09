@@ -76,7 +76,7 @@ public struct TrainingPlan: Sendable {
                 Block(minutes: 5, text: LocalizedText(en: "Warm up: easy glides", zhTW: "暖身：輕鬆滑行"), lessonId: nil),
                 Block(minutes: 10, text: LocalizedText(en: "Wide carving", zhTW: "大弧線 carving"), lessonId: "B5"),
                 Block(minutes: 10, text: LocalizedText(en: "Different turn sizes", zhTW: "不同轉彎半徑"), lessonId: "B9"),
-                Block(minutes: 10, text: LocalizedText(en: "Linked S-turns", zhTW: "連續 S 轉"), lessonId: "B6"),
+                Block(minutes: 10, text: LocalizedText(en: "Linked S-turns, no foot down", zhTW: "連續 S 轉，不踩地"), lessonId: "B11"),
             ]),
         ],
         timeSplit: [

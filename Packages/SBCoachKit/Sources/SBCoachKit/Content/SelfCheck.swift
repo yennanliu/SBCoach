@@ -41,7 +41,11 @@ public enum SelfCheckItem: String, CaseIterable, Codable, Sendable {
         case .variedRadius:
             guard let wide = value(Name.wideTurn), let tight = value(Name.tightTurn), wide > 0, tight > 0 else { return nil }
             return tight <= wide * DrillEvaluator.ladderStep * DrillEvaluator.ladderStep
-        case .kneesSoft, .turnByWeight, .noFootDown, .quietShoulders, .eyesAhead:
+        case .noFootDown:
+            // Only B11 measures pushes, and only with the phone on the board.
+            guard let pushes = value(Name.footDowns) else { return nil }
+            return pushes == 0
+        case .kneesSoft, .turnByWeight, .quietShoulders, .eyesAhead:
             return nil
         }
     }

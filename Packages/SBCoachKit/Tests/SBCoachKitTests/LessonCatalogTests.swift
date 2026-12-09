@@ -6,9 +6,9 @@ import Testing
     let catalog = LessonCatalog.bundled
 
     @Test func containsThePlannedLessonsInOrder() {
-        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B9", "B10"])
+        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B11", "B9", "B10"])
         #expect(catalog.lessons(in: .skateboard).count == 8)
-        #expect(catalog.lessons(in: .snowboard).count == 8)
+        #expect(catalog.lessons(in: .snowboard).count == 9)
     }
 
     @Test(arguments: LessonCatalog.bundled.lessons)
@@ -37,6 +37,9 @@ import Testing
         #expect(kinds["B10"] == .figure8)
         #expect(catalog.lesson(id: "A7")?.isOptional == true && catalog.lesson(id: "B10")?.isOptional == true)
         #expect(catalog.lesson(id: "B9")?.isOptional == true, "B9 is extra practice and never blocks")
+        let graduation = catalog.lesson(id: "B11")
+        #expect(graduation?.drill == DrillSpec(kind: .sTurn, reps: 8, noFootDown: true))
+        #expect(graduation?.isOptional == false, "B11 is the graduation drill (plan R5)")
     }
 
     @Test func sTurnLessonsTeachFeetStillAndCommonMistakes() {
@@ -80,7 +83,8 @@ import Testing
     @Test func nextLessonFollowsCatalogOrder() {
         #expect(catalog.next(after: "A6")?.id == "A7")
         #expect(catalog.next(after: "A7")?.id == "B1")
-        #expect(catalog.next(after: "B6")?.id == "B9")
+        #expect(catalog.next(after: "B6")?.id == "B11")
+        #expect(catalog.next(after: "B11")?.id == "B9")
         #expect(catalog.next(after: "B9")?.id == "B10")
         #expect(catalog.next(after: "B10") == nil)
     }

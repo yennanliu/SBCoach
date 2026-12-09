@@ -31,6 +31,7 @@ enum SimulatedMotion {
         }
         let level = Vector3(0, 0, -1)
         let gravity = level.rotated(around: Vector3(0, 1, 0), degrees: roll + 0.3 * sin(t * 37))
-        return RawSample(t: t, gravity: gravity, rotationRate: gravity.normalized * -(yawRate * .pi / 180))
+        // No pushes: the board rolls on by itself, so the push detector (B11) runs and finds none.
+        return RawSample(t: t, gravity: gravity, rotationRate: gravity.normalized * -(yawRate * .pi / 180), userAcceleration: .zero)
     }
 }
