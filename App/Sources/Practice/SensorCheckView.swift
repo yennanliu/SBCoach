@@ -27,18 +27,10 @@ struct SensorCheckView: View {
     }
 
     private func live(_ calibration: Calibration) -> some View {
-        let sample = session.latest
-        return List {
-            Section {
-                EdgeGauge(roll: sample?.roll ?? 0, edge: session.edge)
-                    .frame(height: 160)
-                    .listRowInsets(EdgeInsets())
-            }
-            Section {
-                LabeledContent("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
-                LabeledContent("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
-                LabeledContent("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
-            }
+        List {
+            // Only LiveReadings reads the 100 Hz samples, so only it redraws on every sample.
+            // Redrawing the whole list that often made taps on the controls below get lost.
+            LiveReadings(session: session)
             Section {
                 Picker("This run", selection: $runKind) {
                     ForEach(RunKind.allCases, id: \.self) { Text($0.title) }
@@ -86,6 +78,25 @@ struct SensorCheckView: View {
             session.start(calibration: calibration, profile: profile)
             isRecording = true
             savedFile = nil
+        }
+    }
+}
+
+/// The live gauge and numbers: the only part of Sensor check that changes with every sample.
+private struct LiveReadings: View {
+    let session: RideSession
+
+    var body: some View {
+        let sample = session.latest
+        Section {
+            EdgeGauge(roll: sample?.roll ?? 0, edge: session.edge)
+                .frame(height: 160)
+                .listRowInsets(EdgeInsets())
+        }
+        Section {
+            LabeledContent("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
+            LabeledContent("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
+            LabeledContent("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
         }
     }
 }

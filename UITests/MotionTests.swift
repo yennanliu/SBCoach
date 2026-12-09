@@ -37,6 +37,8 @@ final class MotionTests: XCTestCase {
         let option = app.buttons["With pushes"]
         XCTAssertTrue(option.waitForExistence(timeout: 3))
         option.tap()
+        let picked = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isSelected == true"), object: option)
+        XCTAssertEqual(XCTWaiter.wait(for: [picked], timeout: 3), .completed, "the label should be picked")
         app.buttons["Record"].tap()
         let stop = app.buttons["Stop and save CSV"]
         XCTAssertTrue(stop.waitForExistence(timeout: 3), "recording should start")
