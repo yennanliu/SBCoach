@@ -97,4 +97,13 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
 3. **F2 Self-check + F1 Weekly plan** (about 1 week): adds structure and starts collecting the rider's own view of each session. — **done, PR #13** (reminders: PR #16)
 4. **B10 Figure 8, A7 Tic-tac** (about 1 week). — **done, PR #14**
 5. **B6+ no foot down**: only after the R2 spike shows that detection works.
+   - **5a. R2 spike tools** — **done, PR #18**:
+     - Recordings now keep the acceleration (`ax,ay,az` columns); older files still load.
+     - An experimental `PushDetector` looks for bursts of acceleration along the board while it rides flat.
+     - Sensor check can label a run "With pushes" or "No pushes".
+     - `sbcoach-analyze --pushes <files>` shows how often each label is detected correctly.
+   - **5b. Record and decide**:
+     - Record about 10 runs of each label for each board type.
+     - If at least 90 % of "With pushes" runs show a push and at least 90 % of "No pushes" runs show none, build B6+ on the detector.
+     - If not, B6+ counts linked turns only, and "no foot down" stays a self-check item (F2).
 6. **F3 Filming guide**: together with V2 video posture. — **guide done early, PR #15** (the video analysis itself stays in V2)

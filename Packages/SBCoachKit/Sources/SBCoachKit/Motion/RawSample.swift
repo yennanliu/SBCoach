@@ -8,17 +8,23 @@ public struct RawSample: Codable, Equatable, Sendable {
     public var gravity: Vector3
     /// Rotation rate, in rad/s.
     public var rotationRate: Vector3
+    /// Acceleration the rider gives the phone, gravity removed, in g.
+    /// `nil` in recordings made before it was saved.
+    public var userAcceleration: Vector3?
 
-    public init(t: Double, gravity: Vector3, rotationRate: Vector3) {
+    public init(t: Double, gravity: Vector3, rotationRate: Vector3, userAcceleration: Vector3? = nil) {
         self.t = t
         self.gravity = gravity
         self.rotationRate = rotationRate
+        self.userAcceleration = userAcceleration
     }
 }
 
 /// Raw samples as CSV, for export and for test fixtures.
 public enum SampleCSV {
     public static let header = "t,gx,gy,gz,rx,ry,rz"
+    /// Header when the samples carry user acceleration. Older files have the 7 columns of `header` only.
+    public static let headerWithAcceleration = header + ",ax,ay,az"
 
     /// A recording: samples plus the calibration needed to read them.
     public struct Recording: Sendable {
@@ -36,10 +42,15 @@ public enum SampleCSV {
             let values = [c.level.x, c.level.y, c.level.z, c.rollAxis.x, c.rollAxis.y, c.rollAxis.z]
             lines.append(calibrationPrefix + values.map { String(format: "%.6f", $0) }.joined(separator: ","))
         }
-        lines.append(header)
+        let withAcceleration = samples.contains { $0.userAcceleration != nil }
+        lines.append(withAcceleration ? headerWithAcceleration : header)
         lines.reserveCapacity(samples.count + 1)
         for s in samples {
-            let values = [s.t, s.gravity.x, s.gravity.y, s.gravity.z, s.rotationRate.x, s.rotationRate.y, s.rotationRate.z]
+            var values = [s.t, s.gravity.x, s.gravity.y, s.gravity.z, s.rotationRate.x, s.rotationRate.y, s.rotationRate.z]
+            if withAcceleration {
+                let a = s.userAcceleration ?? .zero
+                values += [a.x, a.y, a.z]
+            }
             lines.append(values.map { String(format: "%.5f", $0) }.joined(separator: ","))
         }
         return lines.joined(separator: "\n") + "\n"
@@ -64,8 +75,9 @@ public enum SampleCSV {
             }
             if line.hasPrefix("t,") { return nil }
             let v = line.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
-            guard v.count == 7 else { throw DecodingError(line: index + 1) }
-            return RawSample(t: v[0], gravity: Vector3(v[1], v[2], v[3]), rotationRate: Vector3(v[4], v[5], v[6]))
+            guard v.count == 7 || v.count == 10 else { throw DecodingError(line: index + 1) }
+            return RawSample(t: v[0], gravity: Vector3(v[1], v[2], v[3]), rotationRate: Vector3(v[4], v[5], v[6]),
+                             userAcceleration: v.count == 10 ? Vector3(v[7], v[8], v[9]) : nil)
         }
         return Recording(samples: samples, calibration: calibration)
     }

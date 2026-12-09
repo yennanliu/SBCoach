@@ -281,6 +281,16 @@
         }
       }
     },
+    "Free ride" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由滑行"
+          }
+        }
+      }
+    },
     "From above" : {
       "localizations" : {
         "zh-Hant" : {
@@ -621,6 +631,16 @@
         }
       }
     },
+    "No pushes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不推地"
+          }
+        }
+      }
+    },
     "No sessions yet" : {
       "localizations" : {
         "zh-Hant" : {
@@ -737,6 +757,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近 3 次中通過 %lld 次（需要 %lld 次）"
+          }
+        }
+      }
+    },
+    "Phone on the board. Ride for 20–30 s. With pushes: push or put a foot down a few times. No pushes: keep both feet on the board. These runs test whether the app can tell when you push." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機放在板子上，滑 20–30 秒。有推地：推地或踩地幾次。不推地：兩腳都留在板子上。這些錄製用來測試 App 能否分辨你何時推地。"
           }
         }
       }
@@ -1201,6 +1231,16 @@
         }
       }
     },
+    "This run" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這次錄製"
+          }
+        }
+      }
+    },
     "This week: %lld of %lld sessions" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1407,6 +1447,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "時間分配"
+          }
+        }
+      }
+    },
+    "With pushes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有推地"
           }
         }
       }

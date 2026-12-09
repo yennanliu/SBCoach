@@ -32,5 +32,17 @@ final class MotionTests: XCTestCase {
         app.buttons["Stop and save CSV"].tap()
         let csv = app.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS %@", "sensor-check.csv")).firstMatch
         XCTAssertTrue(csv.waitForExistence(timeout: 3), "the saved CSV should be offered for sharing")
+
+        // A labelled run for the push-detection check: the label ends the file name.
+        let option = app.buttons["With pushes"]
+        XCTAssertTrue(option.waitForExistence(timeout: 3))
+        option.tap()
+        app.buttons["Record"].tap()
+        let stop = app.buttons["Stop and save CSV"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 3), "recording should start")
+        sleep(2)
+        stop.tap()
+        let labelled = app.descendants(matching: .any).containing(NSPredicate(format: "label CONTAINS %@", "_pushes.csv")).firstMatch
+        XCTAssertTrue(labelled.waitForExistence(timeout: 3), "the labelled CSV should be offered for sharing")
     }
 }
