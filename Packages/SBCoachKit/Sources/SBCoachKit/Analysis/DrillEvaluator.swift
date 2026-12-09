@@ -118,11 +118,11 @@ public enum DrillEvaluator {
         let countScore = min(Double(linked) / Double(reps), 1)
         let rhythmScore = linked < 2 ? 0 : 1 - clamp((cv - 0.25) / 0.25)
         let symmetryScore = ratio == 0 ? 0 : 1 - clamp((abs(log(ratio)) - log(1.3)) / 0.45)
-        let passed = linked >= reps && cv <= 0.25 && (0.7...1.3).contains(ratio)
-
         // Pushes after the first turn: the ones that split the ride (pushing off at the start is fine).
         let firstTurn = ride.turns(minHeading: ride.profile.sTurnMinHeadingDeg).first?.segment.start
         let midRide = pushes.map { list in list.filter { firstTurn != nil && $0.start > firstTurn! }.count }
+        // Any foot down after the first turn fails "no foot down", even one after the chain ends.
+        let passed = linked >= reps && cv <= 0.25 && (0.7...1.3).contains(ratio) && (midRide ?? 0) == 0
 
         let tip: Tip
         if countScore < 1 { tip = (midRide ?? 0) > 0 ? .feetOnBoard : .linkTurns }

@@ -30,7 +30,7 @@ public enum PushDetector {
     public static let cutoffHz = 3.0
     /// Two bursts closer than this are one push (the foot touching down, then pushing off).
     public static let mergeGapSec = 0.4
-    /// A push is a stroke of the leg, a third of a second or more. Shorter jolts are cracks and pebbles under the wheels.
+    /// A push is a stroke of the leg, a fifth of a second (0.2 s) or more. Shorter jolts are cracks and pebbles under the wheels.
     public static let minDurationSec = 0.2
 
     /// Pushes in the recording, or `nil` when it has no acceleration (recorded before it was saved).
