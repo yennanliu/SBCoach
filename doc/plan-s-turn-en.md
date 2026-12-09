@@ -106,7 +106,7 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
      - Record about 10 runs of each label for each board type.
      - If at least 90 % of "With pushes" runs show a push and at least 90 % of "No pushes" runs show none, build B6+ on the detector.
      - If not, B6+ counts linked turns only, and "no foot down" stays a self-check item (F2).
-   - **5c. B6+ as lesson B11** — **done, PR #19**, from a dry run on **simulated** recordings:
+   - **5c. B6+ as lesson B11** — **done, PR #20**, from a dry run on **simulated** recordings:
      - Dry run: 60 generated rides (surfskate, longboard and street board; 10 "With pushes" and 10 "No pushes" each) with S-turns, wheel vibration, cracks and pumping.
        - The first run found every push but flagged one crack on a surfskate as a push. Pushes now must last at least 0.2 s (a leg stroke; a crack is a jolt of a few hundredths of a second).
        - After that change: 100 % on both labels for all three boards, also on a fresh set of 60 rides.
