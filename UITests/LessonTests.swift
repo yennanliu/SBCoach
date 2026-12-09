@@ -142,7 +142,9 @@ final class LessonTests: XCTestCase {
         onboard(app)
         app.buttons["Weekly plan"].tap()
         let toggle = app.switches["Remind me to practice"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        _ = toggle.waitForExistence(timeout: 3)
+        app.scroll(to: toggle)  // below the fold on small phones, where the list has not created it yet
+        XCTAssertTrue(toggle.exists)
         toggle.switches.firstMatch.tap()
         // First time on this simulator: the system asks for permission.
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons["Allow"]

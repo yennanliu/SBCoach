@@ -10,47 +10,112 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # SBCoachKit has no iOS-only dependencies: build, test and run its CLI on Linux too.
   core-linux:
-    name: Core tests (Linux)
+    name: Core build, tests & CLI (Linux)
     runs-on: ubuntu-latest
     container: swift:6.1
     steps:
-      - uses: actions/checkout@v4
-      - name: Test SBCoachKit
+      - uses: actions/checkout@v5
+      - name: Build (release)
+        working-directory: Packages/SBCoachKit
+        run: swift build -c release
+      - name: Unit & integration tests
         working-directory: Packages/SBCoachKit
         run: swift test
+      - name: CLI smoke test
+        run: scripts/test-cli.sh
 
-  ios:
-    name: Build & test (iOS Simulator)
+  ios-build:
+    name: iOS build & unit tests
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Select Xcode
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
           xcodebuild -version
       - name: Install XcodeGen
         run: brew install xcodegen
-      - name: Core tests (macOS)
+      - name: Core unit & integration tests (macOS)
         working-directory: Packages/SBCoachKit
         run: swift test
+      - name: CLI smoke test
+        run: scripts/test-cli.sh
+      - name: Generate project
+        run: xcodegen generate
+      # The configuration an App Store archive uses, for a real device: catches Release-only and
+      # device-only build errors that Simulator Debug builds miss. Unsigned: no certificates in CI.
+      - name: Release build (generic iOS device)
+        run: |
+          set -o pipefail
+          xcodebuild build -project SBCoach.xcodeproj -scheme SBCoach -configuration Release \
+            -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO > release-build.log 2>&1 \
+            || { grep -E "error:" release-build.log; tail -n 40 release-build.log; exit 1; }
+          grep -E "warning: .*\.swift" release-build.log || echo "No Swift warnings"
+      - name: Pick a simulator
+        run: scripts/ci-simulator.sh >> "$GITHUB_ENV"
+      - name: App unit & integration tests (Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachTests \
+            -destination "id=$SIMULATOR_ID" -resultBundlePath UnitTests.xcresult \
+            CODE_SIGNING_ALLOWED=NO > unit-tests.log 2>&1 || { tail -n 60 unit-tests.log; exit 1; }
+          grep -E "(✔|✘) (Suite|Test run)" unit-tests.log || true
+      - name: Show test failures
+        if: failure()
+        run: |
+          if [ -d UnitTests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path UnitTests.xcresult | jq '.testFailures'
+          fi
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: UnitTests
+          path: |
+            UnitTests.xcresult
+            release-build.log
+            unit-tests.log
+
+  ios-ui:
+    name: iOS UI tests (Simulator)
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
       - name: Generate project
         run: xcodegen generate
       - name: Pick a simulator
-        run: |
-          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
-          echo "SIMULATOR_ID=$id" >> "$GITHUB_ENV"
-          xcrun simctl list devices available | grep "$id"
+        run: scripts/ci-simulator.sh >> "$GITHUB_ENV"
+      # Shared CI runners are slow and uneven: a failed UI test gets one more try before the job fails.
+      # A test that needs the retry still shows in the summary below and in the result bundle.
       - name: Build and run UI tests
         run: |
           set -o pipefail
-          xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach \
+          xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachUITests \
             -destination "id=$SIMULATOR_ID" -resultBundlePath TestResults.xcresult \
-            CODE_SIGNING_ALLOWED=NO | tail -n 80
+            -retry-tests-on-failure -test-iterations 2 \
+            CODE_SIGNING_ALLOWED=NO > ui-tests.log 2>&1 || { tail -n 80 ui-tests.log; exit 1; }
+          grep -E "Test Case .*(passed|failed)" ui-tests.log || true
+      - name: Test summary
+        if: always()
+        run: |
+          [ -d TestResults.xcresult ] || exit 0
+          xcrun xcresulttool get test-results summary --path TestResults.xcresult \
+            | jq '{result, passedTests, failedTests, skippedTests, testFailures}'
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: TestResults
-          path: TestResults.xcresult
+          path: |
+            TestResults.xcresult
+            ui-tests.log

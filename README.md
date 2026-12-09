@@ -6,6 +6,7 @@ Snowboard Coach: learn skateboard basics, then train snowboard fundamentals (edg
 - V1 plan: [EN](doc/plan-v1-en.md) · [繁中](doc/plan-v1-zh-tw.md)
 - S-turn improvement plan: [EN](doc/plan-s-turn-en.md) · [繁中](doc/plan-s-turn-zh-tw.md)
 - TestFlight checklist: [EN / 繁中](doc/testflight-checklist.md)
+- Shipping on iOS (developer account, signing, TestFlight, App Store, CI): [EN](doc/ios-onboarding.md)
 
 ## What V1 does
 
@@ -18,10 +19,12 @@ Snowboard Coach: learn skateboard basics, then train snowboard fundamentals (edg
 
 ```
 App/                    iOS app (SwiftUI): views, CoreMotion, speech, storage
-doc/                    design doc, V1 plan, TestFlight checklist
+AppTests/               app unit and integration tests (Simulator)
+UITests/                UI tests (Simulator)
+doc/                    design doc, plans, TestFlight checklist, iOS onboarding
 Packages/SBCoachKit/    Platform-independent core: lessons, signal processing, analysis
 project.yml             XcodeGen spec for SBCoach.xcodeproj (not committed)
-scripts/make-icon.swift  draws the app icon
+scripts/                app icon, CLI smoke test, CI helpers
 ```
 
 All the logic lives in `SBCoachKit`, which has no iOS-only dependencies, so it builds and tests anywhere Swift runs. The app is a thin layer on top.
@@ -32,8 +35,13 @@ Requirements: Xcode 16+ (Swift 6 toolchain, iOS 17+ SDK) and [XcodeGen](https://
 
 ```sh
 make open          # generate SBCoach.xcodeproj and open it in Xcode
-make test          # run SBCoachKit unit tests (Command Line Tools are enough)
-make test-docker   # run the same tests on Linux in Docker
+make test          # SBCoachKit unit and integration tests (Command Line Tools are enough)
+make test-docker   # the same tests on Linux in Docker
+make test-cli      # smoke test of the sbcoach-analyze tool
+make unit-test     # app unit and integration tests on a Simulator (SIM="iPhone 17")
+make ui-test       # UI tests on a Simulator
+make build-release # unsigned Release build for a device
+make ci            # everything CI runs except the UI tests
 ```
 
 ### Tuning thresholds on real rides

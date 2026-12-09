@@ -40,5 +40,9 @@ ctx.fillPath()
 
 NSGraphicsContext.current = nil
 let out = URL(fileURLWithPath: CommandLine.arguments[1])
-try! rep.representation(using: .png, properties: [:])!.write(to: out)
+// App Store Connect rejects an app icon with an alpha channel (ITMS-90717): flatten it onto an opaque bitmap.
+let opaque = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+opaque.draw(rep.cgImage!, in: CGRect(x: 0, y: 0, width: s, height: s))
+try! NSBitmapImageRep(cgImage: opaque.makeImage()!).representation(using: .png, properties: [:])!.write(to: out)
 print("wrote \(out.path)")
