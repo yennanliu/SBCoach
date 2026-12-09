@@ -127,4 +127,4 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
      - Week 3: continuous S-turns and figure 8. Success: 10 S-turns, no foot down, smooth both ways, no balance loss.
      - Week 4: flexion and extension, look ahead, quiet upper body.
      - Each exercise links to the lessons that train it. New optional lessons B12–B14 cover week 4. These have no phone check yet.
-   - B11 now asks for 10 linked turns, the week-3 target. Any foot down after the first turn fails it, even one after the chain ends.
+   - B11 now asks for 10 linked turns, the week-3 target.
