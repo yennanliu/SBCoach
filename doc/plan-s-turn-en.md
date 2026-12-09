@@ -63,7 +63,7 @@ The edge state machine already gives turn duration, peak edge angle, heading cha
 | B9 | **Radius ladder** (wide → medium → tight) | #8 step 5, #9 table | ≥ 9 turns, split in order into wide, medium and tight thirds (the rider may pause between sets or ride straight through). Each third's mean turn duration ≤ 85 % of the one before. Rhythm CV ≤ 30 % inside each third. **Done in step 2** |
 | B10 | **Figure 8** | #8 step 4 | Within one run, the heading rises by ≥ 300° somewhere and drops by ≥ 300° somewhere (a full loop each way). Heel/toe peak ratio 0.7–1.3. Loops are shown as bigger/smaller, since left/right depends on stance. **Done in step 4** |
 | A7 | **Tic-tac** (flat ground) | #9 stage 2 | ≥ 10 yaw swings of ≥ 20° each (heading turning points, 20° zigzag filter; only confirmed turning points count), with a steady beat (CV ≤ 30 %). **Done in step 4** |
-| B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 8 linked turns in a row, with no push or foot-down event in between (see §3, risk R2). **Done in step 5, as lesson B11** |
+| B6+ | **S-turn, no foot down** | #8 checklist | B6 rules plus 10 linked turns (8 before step 7) in a row, with no push or foot-down event in between (see §3, risk R2). **Done in step 5, as lesson B11** |
 
 New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` gets an optional `noFootDown` flag.
 
@@ -110,8 +110,21 @@ New `DrillSpec.kind` values: `.radiusLadder`, `.figure8`, `.ticTac`. `.sTurn` ge
      - Dry run: 60 generated rides (surfskate, longboard and street board; 10 "With pushes" and 10 "No pushes" each) with S-turns, wheel vibration, cracks and pumping.
        - The first run found every push but flagged one crack on a surfskate as a push. Pushes now must last at least 0.2 s (a leg stroke; a crack is a jolt of a few hundredths of a second).
        - After that change: 100 % on both labels for all three boards, also on a fresh set of 60 rides.
-     - B11 "S-turn, no foot down": 8 linked turns, and a push or foot down after the first turn breaks the chain (pushing off at the start is fine). Not optional: it is the graduation drill (R5). Day 3 of the weekly plan uses it.
+     - B11 "S-turn, no foot down": 8 linked turns (10 since step 7), and a push or foot down after the first turn breaks the chain (pushing off at the start is fine). Not optional: it is the graduation drill (R5). Day 3 of the weekly plan uses it.
      - Without acceleration (older recordings) or with the phone in a pocket, pushes can't be known: B11 then counts linked turns only.
      - The self-check item "I didn't put a foot down" now shows the phone's answer after a B11 run.
      - **Still to do with real rides:** record the labelled runs in Sensor check and run `sbcoach-analyze --pushes`. If a board type falls below 90 %, tune `PushDetector` (threshold 0.15 g, minimum 0.2 s).
 6. **F3 Filming guide**: together with V2 video posture. — **guide done early, PR #15** (the video analysis itself stays in V2)
+7. **Demos, basic stance and the 4-week program** — **this PR**:
+   - **Demo animation**: the rider is drawn on the board. From above, you see the feet on the deck, the shoulder line and where the eyes look. From behind, the knees bend and the back foot steps down to push or brake. Each drill's animation is split into steps with a tip for each, and the step playing now is highlighted. A "How to stand" diagram shows the trucks and bolts, which foot goes where (mirrored for goofy) and shoulder width, with a warning not to stand on the nose.
+   - **A demo on every lesson step**: an icon for gear and safety steps, the foot diagram for foot placement, and a small rider animation for the rest.
+   - **B1 is now "Basic stance"**. The front foot goes over the front truck's bolts, the back foot just in front of the back truck, about shoulder width apart, knees soft, weight between the feet.
+     - **What the phone checks**: the board stays level (weight centred heel to toe, at most 2° off) and steady (at most 1.5° of wobble) for 10 s.
+     - **What it can't check**: where the feet are. The app says so and points to the diagram.
+   - **4-week program** on the weekly plan, from the coach's outline:
+     - Week 1: stance and weight shift.
+     - Week 2: carving on one edge, and symmetry.
+     - Week 3: continuous S-turns and figure 8. Success: 10 S-turns, no foot down, smooth both ways, no balance loss.
+     - Week 4: flexion and extension, look ahead, quiet upper body.
+     - Each exercise links to the lessons that train it. New optional lessons B12–B14 cover week 4. These have no phone check yet.
+   - B11 now asks for 10 linked turns, the week-3 target.

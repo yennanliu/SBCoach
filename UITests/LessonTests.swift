@@ -90,7 +90,9 @@ final class LessonTests: XCTestCase {
         let goal = app.staticTexts["Link 9 turns: a third wide and slow, a third medium, a third tight and quick."]
         app.scroll(to: goal)
         XCTAssertTrue(goal.exists, "B9 shows its drill goal")
-        XCTAssertTrue(app.button(containing: "Practice").exists)
+        let practice = app.button(containing: "Practice")
+        app.scroll(to: practice)  // the list loads rows lazily: it may be just below the screen
+        XCTAssertTrue(practice.exists)
     }
 
     /// S-turn plan step 3: the weekly plan counts this week's sessions and links to the lessons.
@@ -149,5 +151,52 @@ final class LessonTests: XCTestCase {
         XCTAssertTrue(app.datePickers.firstMatch.waitForExistence(timeout: 3), "the time picker appears")
         screenshot("reminders")
         toggle.switches.firstMatch.tap()  // leave the simulator without scheduled reminders
+    }
+}
+
+/// Demos on every step, the basic-stance guide and the 4-week program.
+final class DemoAndProgramTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    func testBasicStanceGuideAndStepDemos() {
+        let app = launch(["-resetData", "YES", "-mount", "board"])
+        onboard(app)
+        let b1 = app.button(containing: "Basic stance")
+        app.scroll(to: b1)
+        b1.tap()
+        XCTAssertTrue(app.otherElements["drillDemo"].waitForExistence(timeout: 5))
+        // The animation's steps with a tip each, under the animation.
+        XCTAssertTrue(app.staticTexts["Feet in place"].exists, "the demo lists its steps")
+        let guide = app.buttons["How to stand"]
+        app.scroll(to: guide)
+        guide.tap()
+        let warning = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Not on the nose")).firstMatch
+        XCTAssertTrue(warning.waitForExistence(timeout: 3), "the guide warns against standing on the nose")
+        screenshot("how to stand")
+        // Every step has its own demo.
+        let step = app.descendants(matching: .any)["step-4"]
+        app.scroll(to: step)
+        XCTAssertTrue(step.exists)
+        screenshot("step demos")
+    }
+
+    func testFourWeekProgram() {
+        let app = launch(["-resetData", "YES"])
+        onboard(app)
+        app.buttons["Weekly plan"].tap()
+        let week3 = app.buttons["programWeek-3"]
+        app.scroll(to: week3)
+        XCTAssertTrue(week3.exists)
+        week3.tap()
+        let criterion = app.staticTexts["10 linked S-turns in a row."]
+        app.scroll(to: criterion)
+        XCTAssertTrue(criterion.exists, "week 3 lists its success criteria")
+        screenshot("program week 3")
+        let lesson = app.button(containing: "B11")
+        for _ in 0..<6 where !lesson.isHittable { app.swipeDown(velocity: .slow) }
+        lesson.tap()
+        XCTAssertTrue(app.navigationBars["S-turn, no foot down"].waitForExistence(timeout: 5), "an exercise opens its lesson")
     }
 }

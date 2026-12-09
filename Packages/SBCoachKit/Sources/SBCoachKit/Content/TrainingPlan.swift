@@ -61,7 +61,7 @@ public struct TrainingPlan: Sendable {
     public static let weekly = TrainingPlan(
         sessions: [
             Session(id: 1, title: LocalizedText(en: "Day 1 · Balance & weight shift", zhTW: "Day 1 · 平衡與重心轉移"), blocks: [
-                Block(minutes: 5, text: LocalizedText(en: "Snowboard stance", zhTW: "單板站姿"), lessonId: "B1"),
+                Block(minutes: 5, text: LocalizedText(en: "Basic stance", zhTW: "基本站姿"), lessonId: "B1"),
                 Block(minutes: 10, text: LocalizedText(en: "Heel ↔ toe weight shift", zhTW: "前後刃重心轉移"), lessonId: "B2"),
                 Block(minutes: 10, text: LocalizedText(en: "Glide on one edge", zhTW: "單刃滑行"), lessonId: "B3"),
                 Block(minutes: 10, text: LocalizedText(en: "Slow carving", zhTW: "低速 carving"), lessonId: "B5"),

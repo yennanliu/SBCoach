@@ -6,9 +6,9 @@ import Testing
     let catalog = LessonCatalog.bundled
 
     @Test func containsThePlannedLessonsInOrder() {
-        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B11", "B9", "B10"])
+        #expect(catalog.lessons.map(\.id) == ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B11", "B9", "B10", "B12", "B13", "B14"])
         #expect(catalog.lessons(in: .skateboard).count == 8)
-        #expect(catalog.lessons(in: .snowboard).count == 9)
+        #expect(catalog.lessons(in: .snowboard).count == 12)
     }
 
     @Test(arguments: LessonCatalog.bundled.lessons)
@@ -38,8 +38,12 @@ import Testing
         #expect(catalog.lesson(id: "A7")?.isOptional == true && catalog.lesson(id: "B10")?.isOptional == true)
         #expect(catalog.lesson(id: "B9")?.isOptional == true, "B9 is extra practice and never blocks")
         let graduation = catalog.lesson(id: "B11")
-        #expect(graduation?.drill == DrillSpec(kind: .sTurn, reps: 8, noFootDown: true))
+        #expect(graduation?.drill == DrillSpec(kind: .sTurn, reps: 10, noFootDown: true))
         #expect(graduation?.isOptional == false, "B11 is the graduation drill (plan R5)")
+        #expect(catalog.lesson(id: "B1")?.drill == DrillSpec(kind: .stance, seconds: 10), "the basic stance is checked by the phone")
+        for id in ["B12", "B13", "B14"] {
+            #expect(catalog.lesson(id: id)?.isOptional == true, "\(id): week 4 extras never block")
+        }
     }
 
     @Test func sTurnLessonsTeachFeetStillAndCommonMistakes() {
@@ -86,7 +90,8 @@ import Testing
         #expect(catalog.next(after: "B6")?.id == "B11")
         #expect(catalog.next(after: "B11")?.id == "B9")
         #expect(catalog.next(after: "B9")?.id == "B10")
-        #expect(catalog.next(after: "B10") == nil)
+        #expect(catalog.next(after: "B10")?.id == "B12")
+        #expect(catalog.next(after: "B14") == nil)
     }
 }
 
@@ -143,4 +148,48 @@ import Testing
     #expect(catalog.lesson(id: "A2")?.drill?.goal.en == "Keep the board level (within ±3°) for 20 s.")
     #expect(catalog.lesson(id: "B4")?.drill?.goal.zhTW == "完成 6 次平順的換刃。")
     #expect(catalog.lesson(id: "B5")?.drill?.goal.en == "Make a complete turn (90°+) on one edge.")
+}
+
+/// Every step has its own animation, and the 4-week program points at real lessons.
+@Suite struct StepDemoAndProgramTests {
+    let catalog = LessonCatalog.bundled
+
+    @Test func everyStepHasADemo() {
+        for lesson in catalog.lessons {
+            #expect(lesson.stepDemos.count == lesson.steps.en.count, "\(lesson.id)")
+            #expect(lesson.steps.en.count == lesson.steps.zhTW.count, "\(lesson.id)")
+        }
+    }
+
+    @Test(arguments: StepDemo.allCases)
+    func everyStepDemoAnimates(step: StepDemo) {
+        let demo = DrillDemo(step: step)
+        #expect(demo.frames.count == Int(demo.duration * DrillDemo.rate))
+        #expect(demo.phases.isEmpty, "step demos are captioned by the step itself")
+    }
+
+    @Test func iconStepsAreTheNonMovingOnes() {
+        let icons = StepDemo.allCases.filter { $0.symbol != nil }
+        #expect(Set(icons) == [.gear, .flatGround, .scanGround, .fall, .noPhone, .findStance, .marks])
+    }
+
+    @Test func programHasFourWeeksOfRealLessons() {
+        let program = FourWeekProgram.bundled
+        #expect(program.weeks.map(\.number) == [1, 2, 3, 4])
+        for week in program.weeks {
+            #expect(!week.exercises.isEmpty)
+            #expect(week.success.en.count == week.success.zhTW.count)
+            for exercise in week.exercises {
+                #expect(exercise.steps.en.count == exercise.steps.zhTW.count, "week \(week.number): \(exercise.title.en)")
+                #expect(!exercise.title.zhTW.isEmpty && (exercise.note.map { !$0.zhTW.isEmpty } ?? true))
+                for id in exercise.lessonIds {
+                    #expect(catalog.lesson(id: id) != nil, "week \(week.number) links to \(id)")
+                }
+            }
+        }
+        #expect(program.weeks[2].success.en.count == 4, "week 3 has its success criteria")
+        #expect(program.lessonIds(week: 4) == ["B12", "B13", "B14"])
+        #expect(program.lessonIds(week: 2) == ["B3", "B5", "B10"], "no repeats")
+        #expect(program.lessonIds(week: 3) == ["B6", "B11", "B9", "B10"], "week 3 ends with the no-foot-down graduation")
+    }
 }

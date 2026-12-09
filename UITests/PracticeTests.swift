@@ -32,7 +32,7 @@ final class PracticeTests: XCTestCase {
         let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         practice(app, lesson: "B11", timeout: 80)
-        XCTAssertTrue(app.staticTexts["Passed"].exists, "8 linked turns without pushing should pass B11")
+        XCTAssertTrue(app.staticTexts["Passed"].exists, "10 linked turns without pushing should pass B11")
         // The last of the details. Not `scroll(to:)`: it swipes until hittable and can push the row off screen.
         let pushes = app.staticTexts["Pushes / foot down, 0×"]
         for _ in 0..<4 where !pushes.exists { app.swipeUp() }
@@ -73,5 +73,17 @@ final class PracticeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Keep practicing"].exists, "S-turns are not standing still")
         XCTAssertTrue(app.staticTexts["Bend your knees a little and keep your weight centered over the board."].exists)
         screenshot("balance results")
+    }
+
+    /// Basic stance (B1): the phone checks the board stays level and steady. Simulated S-turns are neither.
+    func testBasicStanceDrill() {
+        let app = launch(["-resetData", "YES", "-mount", "board"])
+        onboard(app)
+        practice(app, lesson: "Basic stance", timeout: 40)
+        XCTAssertTrue(app.staticTexts["Keep practicing"].exists, "S-turns are not a still, level stance")
+        let balance = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Off centre, heel")).firstMatch
+        for _ in 0..<4 where !balance.exists { app.swipeUp() }
+        XCTAssertTrue(balance.exists, "B1 shows how far off centre the weight was")
+        screenshot("stance results")
     }
 }

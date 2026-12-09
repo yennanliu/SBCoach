@@ -14,6 +14,8 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
     public let title: LocalizedText
     public let summary: LocalizedText
     public let steps: LocalizedList
+    /// One small animation per step (same order as `steps`). Empty if the lesson has none.
+    public let stepDemos: [StepDemo]
     public let commonMistakes: LocalizedList
     /// Extra coaching cues, shown under the steps. Often empty.
     public let tips: LocalizedList
@@ -29,7 +31,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
 
     public init(
         id: String, track: Track, title: LocalizedText, summary: LocalizedText,
-        steps: LocalizedList, commonMistakes: LocalizedList, tips: LocalizedList = .empty, videos: [Video] = [],
+        steps: LocalizedList, stepDemos: [StepDemo] = [], commonMistakes: LocalizedList, tips: LocalizedList = .empty, videos: [Video] = [],
         searchQuery: LocalizedText, drill: DrillSpec? = nil,
         recommendedMounts: [MountMode] = MountMode.allCases, isOptional: Bool = false
     ) {
@@ -38,6 +40,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
         self.title = title
         self.summary = summary
         self.steps = steps
+        self.stepDemos = stepDemos
         self.commonMistakes = commonMistakes
         self.tips = tips
         self.videos = videos
@@ -48,7 +51,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, track, title, summary, steps, commonMistakes, tips, videos, searchQuery, drill, recommendedMounts, isOptional
+        case id, track, title, summary, steps, stepDemos, commonMistakes, tips, videos, searchQuery, drill, recommendedMounts, isOptional
     }
 
     public init(from decoder: Decoder) throws {
@@ -58,6 +61,7 @@ public struct Lesson: Codable, Identifiable, Hashable, Sendable {
         title = try c.decode(LocalizedText.self, forKey: .title)
         summary = try c.decode(LocalizedText.self, forKey: .summary)
         steps = try c.decode(LocalizedList.self, forKey: .steps)
+        stepDemos = try c.decodeIfPresent([StepDemo].self, forKey: .stepDemos) ?? []
         commonMistakes = try c.decode(LocalizedList.self, forKey: .commonMistakes)
         tips = try c.decodeIfPresent(LocalizedList.self, forKey: .tips) ?? .empty
         videos = try c.decodeIfPresent([Video].self, forKey: .videos) ?? []
@@ -105,6 +109,9 @@ public struct DrillSpec: Codable, Hashable, Sendable {
     public enum Kind: String, Codable, CaseIterable, Sendable {
         /// Keep the board level (|roll| ≤ toleranceDeg) for `seconds`.
         case steady
+        /// Stand on the board in the basic stance for `seconds`: weight centred heel to toe (average edge angle
+        /// within ±2°) and steady (little wobble).
+        case stance
         /// Hold an edge for `seconds`; on both edges if `bothEdges`.
         case edgeHold
         /// Rock heel ↔ toe `reps` times.

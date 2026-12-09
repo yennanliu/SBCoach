@@ -4,7 +4,7 @@ extension DrillSpec {
     /// How long a practice run records at most. The app stops earlier once the drill is passed.
     public var recordingSeconds: Double {
         switch kind {
-        case .steady: (seconds ?? 5) + 10
+        case .steady, .stance: (seconds ?? 5) + 10
         case .edgeHold, .cTurn, .pivot: 20
         case .sTurn where (reps ?? 4) > 6: 60  // long chains (B11) need more time
         case .rocking, .edgeChange, .sTurn, .figure8: 45

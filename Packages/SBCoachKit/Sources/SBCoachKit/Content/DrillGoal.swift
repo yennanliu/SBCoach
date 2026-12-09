@@ -10,6 +10,9 @@ extension DrillSpec {
         case .steady:
             return LocalizedText(en: "Keep the board level (within ±\(tol)°) for \(s) s.",
                                  zhTW: "板子保持水平（±\(tol)° 內）\(s) 秒。")
+        case .stance:
+            return LocalizedText(en: "Stand in the basic stance for \(s) s: board level (weight centred heel to toe) and steady.",
+                                 zhTW: "以基本站姿站 \(s) 秒：板子水平（重心在前後刃中間）且穩定。")
         case .edgeHold where bothEdges == true:
             return LocalizedText(en: "Hold the toe edge, then the heel edge, for at least \(s) s each.",
                                  zhTW: "前刃、後刃各維持至少 \(s) 秒。")

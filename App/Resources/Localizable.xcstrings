@@ -31,6 +31,16 @@
         }
       }
     },
+    "4-week program" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 週課程"
+          }
+        }
+      }
+    },
     "A session is any day you practice. Rest a day between sessions." : {
       "localizations" : {
         "zh-Hant" : {
@@ -77,6 +87,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "依這一趟回答。手機只能判斷其中幾項，其他的只有你自己知道。"
+          }
+        }
+      }
+    },
+    "Back foot (left)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後腳（左）"
+          }
+        }
+      }
+    },
+    "Back foot (right)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後腳（右）"
           }
         }
       }
@@ -341,6 +371,26 @@
         }
       }
     },
+    "Front foot (left)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前腳（左）"
+          }
+        }
+      }
+    },
+    "Front foot (right)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前腳（右）"
+          }
+        }
+      }
+    },
     "Get on the board" : {
       "localizations" : {
         "zh-Hant" : {
@@ -447,6 +497,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "示範動畫"
+          }
+        }
+      }
+    },
+    "How to stand" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怎麼站"
           }
         }
       }
@@ -621,6 +681,16 @@
         }
       }
     },
+    "Move on when you meet a week's success criteria. Each session above fits inside any week." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "達到該週的成功標準再進下一週。上面的每次練習都可以放進任何一週。"
+          }
+        }
+      }
+    },
     "Next" : {
       "localizations" : {
         "zh-Hant" : {
@@ -647,6 +717,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "還沒有練習紀錄"
+          }
+        }
+      }
+    },
+    "Nose" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "板頭"
           }
         }
       }
@@ -1061,6 +1141,16 @@
         }
       }
     },
+    "Shoulder width" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "約肩寬"
+          }
+        }
+      }
+    },
     "Skateboarding can cause injuries. Always wear a helmet, wrist guards and knee pads. Practice on a flat, empty area away from cars and people, at low speed. Never look at your phone while riding." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1171,6 +1261,16 @@
         }
       }
     },
+    "Success criteria" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成功標準"
+          }
+        }
+      }
+    },
     "Surfskate" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1191,12 +1291,32 @@
         }
       }
     },
+    "Tail" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "板尾"
+          }
+        }
+      }
+    },
     "Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after %lld seconds, or as soon as you pass." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "點「開始」後放好手機，聽到「開始」再出發。滑行會在 %lld 秒後自動結束，或一過關就結束。"
+          }
+        }
+      }
+    },
+    "The phone checks that your weight is centred and steady. It can't see your feet, so check where they are with this picture." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手機會檢查重心是否置中、穩定，但看不到你的腳，請對照這張圖確認腳的位置。"
           }
         }
       }
@@ -1397,6 +1517,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連上網路後即可觀看影片。下方的步驟離線也能使用。"
+          }
+        }
+      }
+    },
+    "W%lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld週"
+          }
+        }
+      }
+    },
+    "Week %lld: %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 週：%@"
           }
         }
       }
