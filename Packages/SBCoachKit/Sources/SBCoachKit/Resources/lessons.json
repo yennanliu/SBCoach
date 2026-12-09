@@ -441,6 +441,51 @@
     "recommendedMounts": ["board"]
   },
   {
+    "id": "B11",
+    "track": "snowboard",
+    "title": { "en": "S-turn, no foot down", "zh-TW": "S 字轉：不踩地" },
+    "summary": { "en": "The graduation drill: 8 linked turns in a row, with both feet on the board the whole time.", "zh-TW": "畢業練習：連續 8 個轉彎，兩腳全程留在板子上。" },
+    "steps": {
+      "en": [
+        "Push off, then put your back foot on the board before the first turn.",
+        "Link heel-side and toe-side turns, as in B6.",
+        "Keep both feet on the board until you've made 8 turns. Keep your speed with the turns: press down a little as you sink into each one.",
+        "If you slow down too much, stop and start a new run instead of pushing."
+      ],
+      "zh-TW": [
+        "推地出發，在第一個轉彎前把後腳放回板子上。",
+        "像 B6 一樣，串連後刃與前刃轉彎。",
+        "完成 8 個轉彎之前，兩腳都留在板子上。用轉彎維持速度：每次下沉進入轉彎時稍微往下壓。",
+        "如果速度太慢，就停下來重新開始一趟，不要推地。"
+      ]
+    },
+    "commonMistakes": {
+      "en": [
+        "Putting a foot down to catch your balance between turns.",
+        "Pushing in the middle because the turns lost too much speed: turns too long, or the board skidding.",
+        "Going flat for a long moment between turns."
+      ],
+      "zh-TW": [
+        "轉彎之間踩地來保持平衡。",
+        "轉彎掉速太多（轉彎太長或板子打滑），只好中途推地。",
+        "轉彎之間板子平放太久。"
+      ]
+    },
+    "tips": {
+      "en": [
+        "Pick a long, smooth path or a very gentle slope, so the turns alone keep you rolling.",
+        "Keep your feet still, as if you were strapped in."
+      ],
+      "zh-TW": [
+        "選一段長而平順的路，或很緩的坡，只靠轉彎就能持續滑行。",
+        "腳不要移動，就像有固定器一樣。"
+      ]
+    },
+    "searchQuery": { "en": "surfskate linked turns without pushing", "zh-TW": "衝浪滑板 連續轉彎 不推地" },
+    "drill": { "kind": "sTurn", "reps": 8, "noFootDown": true },
+    "recommendedMounts": ["board"]
+  },
+  {
     "id": "B9",
     "track": "snowboard",
     "title": { "en": "Radius ladder", "zh-TW": "半徑階梯" },

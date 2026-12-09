@@ -9,7 +9,7 @@ public enum DrillEvaluator {
         case .rocking: rocking(ride, reps: drill.reps ?? 10)
         case .edgeChange: edgeChange(ride, reps: drill.reps ?? 6)
         case .cTurn: cTurn(ride, reps: drill.reps ?? 1)
-        case .sTurn: sTurn(ride, reps: drill.reps ?? 4)
+        case .sTurn: sTurn(ride, reps: drill.reps ?? 4, noFootDown: drill.noFootDown ?? false)
         case .pivot: pivot(ride)
         case .radiusLadder: radiusLadder(ride, reps: drill.reps ?? 9)
         case .figure8: figure8(ride)
@@ -105,8 +105,10 @@ public enum DrillEvaluator {
     }
 
     /// Linked turns: count, rhythm (variation of turn durations) and heel/toe symmetry.
-    static func sTurn(_ ride: RideAnalysis, reps: Int) -> DrillResult {
-        let chain = longestLinkedChain(ride)
+    /// With `noFootDown`, a push or foot down between two turns breaks the chain (when pushes can be known).
+    static func sTurn(_ ride: RideAnalysis, reps: Int, noFootDown: Bool = false) -> DrillResult {
+        let pushes = noFootDown ? ride.pushes : nil
+        let chain = longestLinkedChain(ride, breaks: pushes?.map(\.start) ?? [])
         let linked = chain.count
         let durations = chain.map(\.duration)
         let cv = coefficientOfVariation(durations)
@@ -118,17 +120,22 @@ public enum DrillEvaluator {
         let symmetryScore = ratio == 0 ? 0 : 1 - clamp((abs(log(ratio)) - log(1.3)) / 0.45)
         let passed = linked >= reps && cv <= 0.25 && (0.7...1.3).contains(ratio)
 
+        // Pushes after the first turn: the ones that split the ride (pushing off at the start is fine).
+        let firstTurn = ride.turns(minHeading: ride.profile.sTurnMinHeadingDeg).first?.segment.start
+        let midRide = pushes.map { list in list.filter { firstTurn != nil && $0.start > firstTurn! }.count }
+
         let tip: Tip
-        if countScore < 1 { tip = .linkTurns }
+        if countScore < 1 { tip = (midRide ?? 0) > 0 ? .feetOnBoard : .linkTurns }
         else if symmetryScore < rhythmScore { tip = weakerSideTip(toe: toe, heel: heel) ?? .steadyRhythm }
         else { tip = .steadyRhythm }
 
+        var metrics = [Metric(Name.linkedTurns, Double(linked), unit: "×", target: Double(reps)),
+                       Metric(Name.rhythm, cv * 100, unit: "%", target: 25),
+                       Metric(Name.toePeak, toe, unit: "°"), Metric(Name.heelPeak, heel, unit: "°")]
+        if let midRide { metrics.append(Metric(Name.footDowns, Double(midRide), unit: "×")) }
         return DrillResult(
             score: 0.5 * countScore + 0.25 * rhythmScore + 0.25 * symmetryScore, passed: passed,
-            metrics: [Metric(Name.linkedTurns, Double(linked), unit: "×", target: Double(reps)),
-                      Metric(Name.rhythm, cv * 100, unit: "%", target: 25),
-                      Metric(Name.toePeak, toe, unit: "°"), Metric(Name.heelPeak, heel, unit: "°")],
-            tip: tip)
+            metrics: metrics, tip: tip)
     }
 
     /// Biggest heading change within any 1-second window.
@@ -287,7 +294,8 @@ public enum DrillEvaluator {
 
 
     /// The longest run of turns on alternating edges, each joined by an edge change.
-    static func longestLinkedChain(_ ride: RideAnalysis) -> [EdgeSegment] {
+    /// A time in `breaks` (a push or foot down) between two turns starts a new run.
+    static func longestLinkedChain(_ ride: RideAnalysis, breaks: [Double] = []) -> [EdgeSegment] {
         let minHeading = ride.profile.sTurnMinHeadingDeg
         var best: [EdgeSegment] = []
         var current: [EdgeSegment] = []
@@ -295,7 +303,8 @@ public enum DrillEvaluator {
         for segment in ride.segments {
             if segment.edge == .flat { flatGap += segment.duration; continue }
             let isTurn = abs(segment.headingChange) >= minHeading
-            if isTurn, let last = current.last, last.edge != segment.edge, flatGap <= RideAnalysis.maxFlatGapSec {
+            if isTurn, let last = current.last, last.edge != segment.edge, flatGap <= RideAnalysis.maxFlatGapSec,
+               !breaks.contains(where: { $0 > last.start && $0 <= segment.start }) {
                 current.append(segment)
             } else {
                 current = isTurn ? [segment] : []
@@ -356,5 +365,6 @@ public enum DrillEvaluator {
         static let smallerLoop = LocalizedText(en: "Smaller loop", zhTW: "較小的一圈")
         static let swings = LocalizedText(en: "Nose swings", zhTW: "板頭擺動次數")
         static let swingSize = LocalizedText(en: "Average swing", zhTW: "平均擺動角度")
+        static let footDowns = LocalizedText(en: "Pushes / foot down", zhTW: "推地／踩地次數")
     }
 }

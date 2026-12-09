@@ -57,7 +57,7 @@ struct Failure: Error, CustomStringConvertible {
 
 func analyze(_ path: String) throws {
     let (samples, calibration) = try load(path)
-    let ride = RideAnalysis(samples: MotionProcessor.process(samples, calibration: calibration), profile: profile)
+    let ride = RideAnalysis(raw: samples, calibration: calibration, profile: profile, mount: mount)
 
     print("\(samples.count) samples, \(f(ride.duration))s · \(board.rawValue) · \(mount.rawValue)")
     print("\nSegments:")
@@ -86,7 +86,7 @@ func analyze(_ path: String) throws {
 }
 
 /// Per file: pushes found. Then, for labelled files: how often a "pushes" run had at least one push found,
-/// and how often a "no-pushes" run had none. Both should be close to 100 % before B6+ relies on it.
+/// and how often a "no-pushes" run had none. Both should be at least 90 %: B11 (S-turn, no foot down) relies on it.
 func pushReport(_ paths: [String]) {
     var withPushes: [Int] = [], noPushes: [Int] = []
     for path in paths {

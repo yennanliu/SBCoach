@@ -25,6 +25,9 @@ extension DrillSpec {
         case .cTurn:
             return LocalizedText(en: "Make \(n == 1 ? "a complete turn" : "\(n) complete turns") (90°+) on one edge.",
                                  zhTW: "在同一刃上完成 \(n) 個完整轉彎（90° 以上）。")
+        case .sTurn where noFootDown == true:
+            return LocalizedText(en: "Link \(n) turns in a row with a steady rhythm, without pushing or putting a foot down.",
+                                 zhTW: "以穩定節奏連續完成 \(n) 個轉彎，中間不推地、不踩地。")
         case .sTurn:
             return LocalizedText(en: "Link \(n) turns with a steady rhythm.",
                                  zhTW: "以穩定節奏連續完成 \(n) 個轉彎。")

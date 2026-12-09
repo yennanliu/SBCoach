@@ -42,12 +42,22 @@ public struct RideAnalysis: Sendable {
     public let profile: BoardProfile
     public let segments: [EdgeSegment]
     public let edgeChanges: [EdgeChange]
+    /// Pushes and foot-downs, or `nil` when they can't be known: no acceleration in the recording,
+    /// or the phone in a pocket (it then moves with the body, not the board).
+    public let pushes: [PushEvent]?
 
-    public init(samples: [BoardSample], profile: BoardProfile) {
+    public init(samples: [BoardSample], profile: BoardProfile, pushes: [PushEvent]? = nil) {
         self.samples = samples
         self.profile = profile
         self.segments = Self.segments(samples, profile: profile)
         self.edgeChanges = Self.edgeChanges(segments, samples: samples, profile: profile)
+        self.pushes = pushes
+    }
+
+    /// Analyses a raw recording: board samples, and pushes when the phone is on the board.
+    public init(raw: [RawSample], calibration: Calibration, profile: BoardProfile, mount: MountMode) {
+        self.init(samples: MotionProcessor.process(raw, calibration: calibration), profile: profile,
+                  pushes: mount == .board ? PushDetector.events(raw, calibration: calibration, profile: profile) : nil)
     }
 
     public var duration: Double { (samples.last?.t ?? 0) - (samples.first?.t ?? 0) }

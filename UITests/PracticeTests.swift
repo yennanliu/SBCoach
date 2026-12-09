@@ -26,6 +26,23 @@ final class PracticeTests: XCTestCase {
         XCTAssertTrue(verdict.waitForExistence(timeout: timeout), "results should appear")
     }
 
+    /// S-turn plan step 5: the graduation drill counts pushes. The simulated ride never pushes, so it passes
+    /// and the phone answers the "no foot down" self-check item.
+    func testNoFootDownGraduation() {
+        let app = launch(["-resetData", "YES", "-mount", "board"])
+        onboard(app)
+        practice(app, lesson: "S-turn, no foot down", timeout: 80)
+        XCTAssertTrue(app.staticTexts["Passed"].exists, "8 linked turns without pushing should pass B11")
+        // The last of the details. Not `scroll(to:)`: it swipes until hittable and can push the row off screen.
+        let pushes = app.staticTexts["Pushes / foot down, 0×"]
+        for _ in 0..<4 where !pushes.exists { app.swipeUp() }
+        XCTAssertTrue(pushes.exists, "B11 shows the pushes it counted")
+        let item = app.switches["I didn't put a foot down to keep my balance."]
+        app.scroll(to: item)
+        XCTAssertTrue(item.exists)
+        screenshot("no foot down results")
+    }
+
     func testSTurnsPassEarlyAndShowInHistory() {
         let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
