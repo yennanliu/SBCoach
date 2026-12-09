@@ -52,7 +52,10 @@ public enum PushDetector {
         for sample in samples {
             let dt = lastT.map { min(max(sample.t - $0, 0), 0.1) } ?? 0
             lastT = sample.t
-            let along = abs(filter((sample.userAcceleration ?? .zero).dot(calibration.rollAxis), dt: dt))
+            // No time has passed on the first sample, so the filter would pass it through unfiltered
+            // and a vibration spike there would look like a push: start from rest instead.
+            let raw = dt > 0 ? (sample.userAcceleration ?? .zero).dot(calibration.rollAxis) : 0
+            let along = abs(filter(raw, dt: dt))
             let roll = rollFilter(calibration.roll(gravity: sample.gravity), dt: dt)
             let flat = abs(roll) < profile.edgeEnterDeg
 

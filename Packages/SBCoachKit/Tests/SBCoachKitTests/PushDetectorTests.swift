@@ -57,6 +57,12 @@ private func detect(roll: @escaping (Double) -> Double = { _ in 0 }, yawRate: @e
         #expect(events.isEmpty)
     }
 
+    @Test func vibrationAtTheVeryStartIsNotAPush() throws {
+        // The first sample is already at the vibration's peak: the filter must not pass it through.
+        let events = try #require(try detect(along: { t in 0.25 * cos(t * 2 * .pi * 25) }))
+        #expect(events.isEmpty)
+    }
+
     @Test func pushesInQuickSuccessionMerge() throws {
         // Foot touches down, then pushes off: two bursts 0.15 s apart are one event.
         let events = try #require(try detect(along: pushes(at: [2, 2.55])))

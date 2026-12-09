@@ -28,7 +28,12 @@ func flag(_ name: String) -> Bool {
 let pushStudy = flag("--pushes")
 let lessonId = option("--lesson", default: "B4")
 let board = BoardType(rawValue: option("--board", default: "surfskate")) ?? .surfskate
-let mount = pushStudy ? .board : MountMode(rawValue: option("--mount", default: "board")) ?? .board
+let requestedMount = MountMode(rawValue: option("--mount", default: "board")) ?? .board
+// Push detection reads the board's own movement: the check always uses board-mount recordings.
+if pushStudy && requestedMount != .board {
+    print("note: --pushes works on board-mount recordings only; ignoring --mount \(requestedMount.rawValue)")
+}
+let mount = pushStudy ? .board : requestedMount
 guard !arguments.isEmpty else {
     print(usage)
     exit(2)
@@ -64,7 +69,9 @@ func analyze(_ path: String) throws {
         print("  \(f(c.time, 2))s \(c.from.rawValue)→\(c.to.rawValue)  transition \(f(c.transitionSec, 2))s  \(c.isSmooth ? "smooth" : "-")")
     }
     print("\nPushes (experimental, board mount only):")
-    if let events = PushDetector.events(samples, calibration: calibration, profile: profile) {
+    if mount != .board {
+        print("  skipped: in a pocket the phone moves with the body, not the board")
+    } else if let events = PushDetector.events(samples, calibration: calibration, profile: profile) {
         if events.isEmpty { print("  none") }
         for e in events { print("  \(f(e.start, 2))–\(f(e.end, 2))s  peak \(f(e.peakG, 2)) g") }
     } else {
