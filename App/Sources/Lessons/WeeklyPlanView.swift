@@ -22,6 +22,8 @@ struct WeeklyPlanView: View {
                 Text("A session is any day you practice. Rest a day between sessions.")
             }
 
+            ProgramSection()
+
             RemindersSection()
 
             ForEach(plan.sessions) { session in

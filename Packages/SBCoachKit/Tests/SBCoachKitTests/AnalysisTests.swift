@@ -382,3 +382,46 @@ func sTurns(count: Int, seconds: [Double], heel: Double = -13, toe: Double = 13,
         }
     }
 }
+
+/// B1 basic stance: 10 s level and steady.
+@Suite struct StanceTests {
+    let drill = DrillSpec(kind: .stance, seconds: 10)
+
+    @Test func levelAndSteadyPasses() throws {
+        let result = DrillEvaluator.evaluate(drill, try analyze([Piece(duration: 14, roll: 0.5)], noise: 0.5))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+    }
+
+    @Test func weightOnTheToesFails() throws {
+        let result = DrillEvaluator.evaluate(drill, try analyze([Piece(duration: 14, roll: 4)]))
+        #expect(!result.passed)
+        #expect(result.tip == .weightOffToes)
+        #expect(abs(result.metrics[0].value - 4) < 0.5)
+    }
+
+    @Test func weightOnTheHeelsFails() throws {
+        let result = DrillEvaluator.evaluate(drill, try analyze([Piece(duration: 14, roll: -4)]))
+        #expect(result.tip == .weightOffHeels)
+    }
+
+    @Test func wobblingFails() throws {
+        // Rocking ±4° every second: centred on average, but not steady.
+        let pieces = (0..<14).map { Piece(duration: 1, roll: $0 % 2 == 0 ? 4 : -4, ramp: 0.5) }
+        let result = DrillEvaluator.evaluate(drill, try analyze(pieces))
+        #expect(!result.passed)
+        #expect(result.tip == .keepLevel)
+        #expect(result.metrics[1].value > DrillEvaluator.stanceMaxWobbleDeg)
+    }
+
+    @Test func aGoodStretchInTheMiddleCounts() throws {
+        // Settling in for 3 s on the toes, then 10.5 s centred.
+        let result = DrillEvaluator.evaluate(drill, try analyze([Piece(duration: 3, roll: 5), Piece(duration: 10.5, roll: 0)]))
+        #expect(result.passed, "\(result.metrics.map(\.formatted))")
+    }
+
+    @Test func tooShortAsksForMore() throws {
+        let result = DrillEvaluator.evaluate(drill, try analyze([Piece(duration: 6, roll: 0)]))
+        #expect(!result.passed)
+        #expect(result.tip == .rideLonger)
+    }
+}

@@ -60,3 +60,41 @@ func everyDrillHasADemo(kind: DrillSpec.Kind) {
         #expect(abs(headings.max()! + headings.min()!) < 5, "\(kind): \(headings.min()!)…\(headings.max()!)")
     }
 }
+
+@Test(arguments: DrillSpec.Kind.allCases)
+func phasesCoverTheWholeLoop(kind: DrillSpec.Kind) {
+    let demo = DrillDemo(kind: kind)
+    #expect(!demo.phases.isEmpty)
+    #expect(demo.phases.first?.start == 0)
+    #expect(abs((demo.phases.last?.end ?? 0) - demo.duration) < 1e-9)
+    for (a, b) in zip(demo.phases, demo.phases.dropFirst()) {
+        #expect(abs(a.end - b.start) < 1e-9, "\(kind): phases must follow each other")
+    }
+    for phase in demo.phases {
+        #expect(!phase.title.zhTW.isEmpty && !phase.tip.zhTW.isEmpty && !phase.tip.en.isEmpty)
+    }
+    #expect(demo.phase(at: demo.duration + 0.01)?.index == 0, "phases loop with the animation")
+}
+
+@Test func riderBendsTheKneesAndLooksIntoTurns() {
+    let demo = DrillDemo(kind: .sTurn)
+    #expect(demo.frames.allSatisfy { $0.body.crouch > 0.2 }, "never standing up straight")
+    // At the deepest part of each turn the eyes look into it…
+    let peak = demo.frames.map { abs($0.roll) }.max()!
+    for frame in demo.frames where abs(frame.roll) > 0.9 * peak {
+        #expect(frame.body.look * frame.roll > 0, "at \(frame.t)")
+    }
+    // …and they move on to the next turn before the board does: the eyes switch sides first.
+    func firstSwitch(_ values: [Double]) -> Int? { values.indices.dropLast().first { values[$0] * values[$0 + 1] < 0 } }
+    let eyes = firstSwitch(demo.frames.map(\.body.look)), board = firstSwitch(demo.frames.map(\.roll))
+    #expect(eyes != nil && board != nil && eyes! < board!)
+    #expect(DrillDemo(step: .quietUpperBody).frames.allSatisfy { $0.body.twist == 0 })
+    #expect(DrillDemo(step: .push).frames.contains { $0.body.backFootDown == 1 })
+}
+
+@Test func stanceDemoStandsStillAndBendsTheKnees() {
+    let demo = DrillDemo(kind: .stance)
+    #expect(demo.staysInPlace)
+    #expect(demo.frames.first!.body.crouch < demo.frames.last!.body.crouch)
+    #expect(demo.frames.allSatisfy { abs($0.roll) < 1 }, "the board stays level")
+}

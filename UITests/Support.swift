@@ -68,11 +68,11 @@ extension XCUIApplication {
         buttons.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
-    /// Swipes up until `element` is hittable (at most 12 swipes).
+    /// Swipes up until `element` is hittable (at most 20 swipes).
     /// Slow swipes: a fast one can fling a row that was just below the screen past the top on small phones.
     func scroll(to element: XCUIElement) {
         var swipes = 0
-        while !element.isHittable && swipes < 12 {
+        while !element.isHittable && swipes < 20 {
             swipeUp(velocity: .slow)
             swipes += 1
         }

@@ -54,7 +54,7 @@ struct PracticeView: View {
     private func ready(_ calibration: Calibration) -> some View {
         VStack(spacing: 24) {
             Spacer()
-            DrillDemoView(kind: drill.kind)
+            DrillDemoView(kind: drill.kind, detailed: false)
             Text(drill.goal.current).font(.title3.bold()).multilineTextAlignment(.center)
             Text("Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after \(Int(drill.recordingSeconds)) seconds, or as soon as you pass.")
                 .foregroundStyle(.secondary)

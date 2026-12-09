@@ -20,6 +20,7 @@
         "滑行中絕對不要看手機，App 會用語音提醒你。"
       ]
     },
+    "stepDemos": ["gear", "flatGround", "scanGround", "fall", "noPhone"],
     "commonMistakes": {
       "en": ["Catching a fall with straight arms (wrist injuries).", "Riding near cars, slopes or people."],
       "zh-TW": ["用伸直的手撐地（容易傷手腕）。", "在車輛、斜坡或行人附近練習。"]
@@ -47,6 +48,7 @@
         "如果你已經有滑雪單板的站姿，就用一樣的。"
       ]
     },
+    "stepDemos": ["findStance", "findStance", "findStance", "feet", "stance"],
     "commonMistakes": {
       "en": ["Switching stance between sessions.", "Choosing by handedness only."],
       "zh-TW": ["每次練習換不同站姿。", "只依慣用手來決定。"]
@@ -74,6 +76,7 @@
         "眼睛看前方，不要看腳，保持不動。"
       ]
     },
+    "stepDemos": ["stance", "feet", "feet", "stance", "lookAhead"],
     "commonMistakes": {
       "en": ["Straight, locked knees.", "Feet too close together.", "Looking down."],
       "zh-TW": ["膝蓋打直鎖死。", "雙腳太靠近。", "低頭看腳。"]
@@ -102,6 +105,7 @@
         "板子保持水平，直線滑行。"
       ]
     },
+    "stepDemos": ["feet", "push", "push", "stance", "glide"],
     "commonMistakes": {
       "en": ["Pushing with the front foot (\"mongo\").", "Leaning back while gliding."],
       "zh-TW": ["用前腳蹬地（mongo）。", "滑行時身體往後仰。"]
@@ -131,6 +135,7 @@
         "低速時也可以後腳先下板，順勢跑幾步停下。"
       ]
     },
+    "stepDemos": ["glide", "stance", "brake", "brake", "brake"],
     "commonMistakes": {
       "en": ["Stamping the foot down hard.", "Putting weight on the braking foot."],
       "zh-TW": ["腳用力跺地。", "把重心放在煞車的腳上。"]
@@ -158,6 +163,7 @@
         "每次傾斜至少維持一秒。"
       ]
     },
+    "stepDemos": ["glide", "toeTurn", "heelTurn", "lookAhead", "toeTurn"],
     "commonMistakes": {
       "en": ["Leaning only the upper body while the board stays flat.", "Heel turns much weaker than toe turns."],
       "zh-TW": ["只有上半身傾斜，板子還是平的。", "後刃轉彎比前刃弱很多。"]
@@ -187,6 +193,7 @@
         "先小角度練習，再在慢速滑行中轉大一點。"
       ]
     },
+    "stepDemos": ["stance", "pivot", "pivot", "pivot", "pivot"],
     "commonMistakes": {
       "en": ["Pressing the tail too hard and falling backward.", "Turning only the legs, not the shoulders."],
       "zh-TW": ["板尾壓太用力，往後跌。", "只轉腳，肩膀沒轉。"]
@@ -217,6 +224,7 @@
         "身體放低、放鬆。擺動小一點沒關係，節奏平均比擺得大更重要。"
       ]
     },
+    "stepDemos": ["feet", "pivot", "ticTac", "ticTac", "stance"],
     "commonMistakes": {
       "en": ["Lifting the nose too high and falling back.", "Swinging only the arms while the hips stay still."],
       "zh-TW": ["板頭抬太高，往後倒。", "只甩手臂，髖部沒有跟著轉。"]
@@ -232,27 +240,30 @@
   {
     "id": "B1",
     "track": "snowboard",
-    "title": { "en": "Snowboard stance", "zh-TW": "單板站姿" },
-    "summary": { "en": "Set up your body the way you will ride on snow.", "zh-TW": "用滑雪時的身體姿勢站上板子。" },
+    "title": { "en": "Basic stance", "zh-TW": "基本站姿" },
+    "summary": { "en": "Where your feet go and how to stand, the way you will ride on snow. The phone checks your heel/toe balance.", "zh-TW": "腳放哪裡、怎麼站，就像在雪上一樣。手機會檢查你的前後刃平衡。" },
     "steps": {
       "en": [
-        "Feet a bit wider than shoulder width, like your bindings.",
-        "Bend ankles and knees. Hips over your feet, not behind them.",
-        "Upper body tall and relaxed, shoulders in line with the board.",
-        "Hands relaxed in front of you, at about hip height.",
-        "Eyes forward, over your front shoulder."
+        "Front foot (left if you ride regular): near the front truck, over its four bolts or up to 2 cm behind them. Not on the nose: it dips and the front wheels can lock.",
+        "Back foot (right if you ride regular): just in front of the back truck.",
+        "Feet about shoulder width apart, like your bindings. Front foot angled 15–20° toward the nose.",
+        "Knees and ankles slightly bent. Hips over your feet, not behind them.",
+        "Weight between your feet, centred heel to toe. Upper body tall and relaxed, hands at hip height.",
+        "Eyes forward, over your front shoulder. With the phone under the board, hold it for 10 seconds: the app checks that the board stays level and steady."
       ],
       "zh-TW": [
-        "雙腳比肩稍寬，像固定器的位置。",
-        "腳踝和膝蓋彎曲，髖部在雙腳正上方，不要往後坐。",
-        "上半身挺直放鬆，肩膀與板子平行。",
-        "雙手放鬆放在身體前方，大約髖部高度。",
-        "視線從前肩往前看。"
+        "前腳（regular 是左腳）：前輪架上方附近，踩在四顆橋釘上方或往後最多 2 公分。不要踩在板頭：板頭會下壓，前輪可能卡住。",
+        "後腳（regular 是右腳）：後輪架前方附近。",
+        "雙腳約與肩同寬，像固定器的位置。前腳朝板頭方向轉 15–20°。",
+        "膝蓋和腳踝微彎。髖部在雙腳正上方，不要往後坐。",
+        "重心保持在雙腳之間，前後刃之間保持中間。上半身挺直放鬆，雙手約在髖部高度。",
+        "視線從前肩往前看。手機放在板子下方，維持 10 秒：App 會檢查板子是否保持水平又穩定。"
       ]
     },
+    "stepDemos": ["feet", "feet", "feet", "stance", "stance", "lookAhead"],
     "commonMistakes": {
-      "en": ["Bending at the waist instead of the knees.", "Arms waving around."],
-      "zh-TW": ["彎腰而不是屈膝。", "手臂亂揮。"]
+      "en": ["Front foot on the nose instead of over the truck.", "Bending at the waist instead of the knees.", "Weight on the toes or heels instead of in the middle.", "Arms waving around."],
+      "zh-TW": ["前腳踩在板頭，而不是輪架上方。", "彎腰而不是屈膝。", "重心偏在腳尖或腳跟，而不是中間。", "手臂亂揮。"]
     },
     "tips": {
       "en": [
@@ -264,7 +275,9 @@
         "前腳稍微朝板頭轉約 15–20°，接近雪板固定器的角度。"
       ]
     },
-    "searchQuery": { "en": "snowboard basic stance dryland", "zh-TW": "單板 基本站姿 陸上" }
+    "searchQuery": { "en": "snowboard basic stance dryland", "zh-TW": "單板 基本站姿 陸上" },
+    "drill": { "kind": "stance", "seconds": 10 },
+    "recommendedMounts": ["board"]
   },
   {
     "id": "B2",
@@ -287,6 +300,7 @@
         "保持緩慢、平均的節奏：每邊約 2 秒。"
       ]
     },
+    "stepDemos": ["stance", "toePress", "heelPress", "rock", "rock"],
     "commonMistakes": {
       "en": ["Heel side much smaller than toe side.", "Rushing and wobbling."],
       "zh-TW": ["後刃傾斜幅度比前刃小很多。", "太急，板子晃動。"]
@@ -315,6 +329,7 @@
         "看你要去的方向，不要看板子。"
       ]
     },
+    "stepDemos": ["push", "heelTurn", "heelTurn", "toeTurn", "lookAhead"],
     "commonMistakes": {
       "en": ["Edge fades back to flat.", "Too much tilt, turning too sharply."],
       "zh-TW": ["刃慢慢消失、回到平板。", "傾斜太多，轉太急。"]
@@ -348,6 +363,7 @@
         "再從前刃換回後刃。"
       ]
     },
+    "stepDemos": ["heelTurn", "edgeChange", "edgeChange", "edgeChange", "edgeChange"],
     "commonMistakes": {
       "en": ["Snapping from edge to edge (too fast).", "Staying flat too long between edges.", "Wobbling through the middle."],
       "zh-TW": ["刃換得太急、太猛。", "換刃中間停在平板太久。", "中段晃動。"]
@@ -377,6 +393,7 @@
         "板子轉到橫向（約 90° 以上）時結束。"
       ]
     },
+    "stepDemos": ["glide", "lookAhead", "toeTurn", "flexExtend", "toeTurn"],
     "commonMistakes": {
       "en": ["Releasing the edge halfway.", "Turning with the arms instead of the edge."],
       "zh-TW": ["轉到一半就放掉刃。", "用手臂甩，而不是用刃轉。"]
@@ -406,6 +423,7 @@
         "心裡數節奏（「起—壓—起—壓」），讓左右兩邊一樣。"
       ]
     },
+    "stepDemos": ["heelTurn", "edgeChange", "toeTurn", "edgeChange", "sTurn"],
     "commonMistakes": {
       "en": [
         "One side much stronger than the other.",
@@ -444,21 +462,22 @@
     "id": "B11",
     "track": "snowboard",
     "title": { "en": "S-turn, no foot down", "zh-TW": "S 字轉：不踩地" },
-    "summary": { "en": "The graduation drill: 8 linked turns in a row, with both feet on the board the whole time.", "zh-TW": "畢業練習：連續 8 個轉彎，兩腳全程留在板子上。" },
+    "summary": { "en": "The graduation drill: 10 linked turns in a row, with both feet on the board the whole time.", "zh-TW": "畢業練習：連續 10 個轉彎，兩腳全程留在板子上。" },
     "steps": {
       "en": [
         "Push off, then put your back foot on the board before the first turn.",
         "Link heel-side and toe-side turns, as in B6.",
-        "Keep both feet on the board until you've made 8 turns. Keep your speed with the turns: press down a little as you sink into each one.",
+        "Keep both feet on the board until you've made 10 turns. Keep your speed with the turns: press down a little as you sink into each one.",
         "If you slow down too much, stop and start a new run instead of pushing."
       ],
       "zh-TW": [
         "推地出發，在第一個轉彎前把後腳放回板子上。",
         "像 B6 一樣，串連後刃與前刃轉彎。",
-        "完成 8 個轉彎之前，兩腳都留在板子上。用轉彎維持速度：每次下沉進入轉彎時稍微往下壓。",
+        "完成 10 個轉彎之前，兩腳都留在板子上。用轉彎維持速度：每次下沉進入轉彎時稍微往下壓。",
         "如果速度太慢，就停下來重新開始一趟，不要推地。"
       ]
     },
+    "stepDemos": ["push", "sTurn", "sTurn", "brake"],
     "commonMistakes": {
       "en": [
         "Putting a foot down to catch your balance between turns.",
@@ -482,7 +501,7 @@
       ]
     },
     "searchQuery": { "en": "surfskate linked turns without pushing", "zh-TW": "衝浪滑板 連續轉彎 不推地" },
-    "drill": { "kind": "sTurn", "reps": 8, "noFootDown": true },
+    "drill": { "kind": "sTurn", "reps": 10, "noFootDown": true },
     "recommendedMounts": ["board"]
   },
   {
@@ -506,6 +525,7 @@
         "在平地或很緩的坡練。上雪後，這就是不靠搓雪控制速度的方法。"
       ]
     },
+    "stepDemos": ["ladder", "ladder", "ladder", "sTurn", "flatGround"],
     "commonMistakes": {
       "en": [
         "Making every turn the same size.",
@@ -548,6 +568,7 @@
         "兩圈的大小和速度盡量一樣。"
       ]
     },
+    "stepDemos": ["marks", "figure8", "edgeChange", "figure8", "figure8"],
     "commonMistakes": {
       "en": ["One loop much tighter than the other.", "Cutting the loop short before going all the way around.", "Stepping off to finish the loop."],
       "zh-TW": ["一圈比另一圈小很多。", "還沒繞完整一圈就切出來。", "下板走完剩下的一圈。"]
@@ -559,6 +580,97 @@
     "searchQuery": { "en": "surfskate figure 8 carving drill", "zh-TW": "陸沖板 8字 練習" },
     "drill": { "kind": "figure8" },
     "recommendedMounts": ["board"],
+    "isOptional": true
+  },
+  {
+    "id": "B12",
+    "track": "snowboard",
+    "title": { "en": "Flexion & extension", "zh-TW": "屈伸控制" },
+    "summary": { "en": "Control how your body bends and extends through a turn, like on a snowboard.", "zh-TW": "控制轉彎時身體的彎曲與伸展，就像在雪板上。" },
+    "steps": {
+      "en": [
+        "Before the turn, keep your knees slightly bent.",
+        "Through the turn, keep your body steady: bend a little deeper as you sink into it.",
+        "Don't stand up straight all of a sudden: rise only a little, to change edges.",
+        "Balance with your knees and hips, not your arms."
+      ],
+      "zh-TW": [
+        "轉彎前保持膝蓋微彎。",
+        "轉彎過程保持身體穩定：下沉進入轉彎時稍微彎深一點。",
+        "不要突然站直：只稍微站高來換刃。",
+        "透過膝蓋和髖部維持平衡，不是靠手臂。"
+      ]
+    },
+    "stepDemos": ["stance", "flexExtend", "edgeChange", "flexExtend"],
+    "commonMistakes": {
+      "en": ["Standing up straight between turns.", "Bending at the waist instead of the knees.", "Locking the knees through the turn."],
+      "zh-TW": ["轉彎之間突然站直。", "彎腰而不是屈膝。", "轉彎過程膝蓋打直鎖死。"]
+    },
+    "tips": {
+      "en": ["This trains body coordination. A skateboard can't fully copy the snowboard's up-and-down pressure technique."],
+      "zh-TW": ["這主要是在訓練身體協調，不代表滑板可以完整模擬雪板的上下壓板技術。"]
+    },
+    "searchQuery": { "en": "snowboard flexion extension turn drill", "zh-TW": "單板 屈伸 轉彎 練習" },
+    "isOptional": true
+  },
+  {
+    "id": "B13",
+    "track": "snowboard",
+    "title": { "en": "Look ahead", "zh-TW": "視線看前方" },
+    "summary": { "en": "Your eyes lead the turn: look where you're going, not at the board.", "zh-TW": "視線帶領轉彎：看你要去的方向，不是看板子。" },
+    "steps": {
+      "en": [
+        "Before each turn, look along the line you plan to take.",
+        "Keep your head steady: turn it with your eyes, don't bob it.",
+        "Don't keep looking at your feet: feel the board instead."
+      ],
+      "zh-TW": [
+        "每個轉彎前，先看向預計的路線。",
+        "頭部保持穩定：跟著視線轉，不要上下晃。",
+        "不要一直看自己的腳：用身體感覺板子。"
+      ]
+    },
+    "stepDemos": ["lookAhead", "lookAhead", "sTurn"],
+    "commonMistakes": {
+      "en": ["Looking down at the board.", "Turning the head only after the board has turned.", "Head bobbing up and down."],
+      "zh-TW": ["低頭看板子。", "板子轉了才轉頭。", "頭部上下晃動。"]
+    },
+    "tips": {
+      "en": ["On a snowboard, your eyes point where you're going, not at the board. Same on the skateboard."],
+      "zh-TW": ["雪板轉彎時，視線應該看向預計前進的方向，而不是看板子。滑板也一樣。"]
+    },
+    "searchQuery": { "en": "snowboard look where you want to go turns", "zh-TW": "單板 轉彎 視線" },
+    "isOptional": true
+  },
+  {
+    "id": "B14",
+    "track": "snowboard",
+    "title": { "en": "Quiet upper body", "zh-TW": "穩定上半身" },
+    "summary": { "en": "Upper body steady, lower body steering: the base of every snowboard turn.", "zh-TW": "上半身穩定、下半身控板：每個雪板轉彎的基礎。" },
+    "steps": {
+      "en": [
+        "Keep your shoulders and upper body from swinging too much.",
+        "Upper body steady: shoulders roughly in line with the board.",
+        "Lower body steers the board: ankles, knees and hips.",
+        "Let the arcs come naturally."
+      ],
+      "zh-TW": [
+        "練習讓肩膀與上半身不要過度晃動。",
+        "上半身穩定：肩膀大致與板子平行。",
+        "下半身控制板子：腳踝、膝蓋和髖部。",
+        "轉彎弧線自然。"
+      ]
+    },
+    "stepDemos": ["quietUpperBody", "quietUpperBody", "sTurn", "sTurn"],
+    "commonMistakes": {
+      "en": ["Twisting the shoulders hard to force the turn.", "Arms swinging to keep balance.", "Upper body turning while the legs stay still."],
+      "zh-TW": ["用力扭肩膀硬轉。", "揮動手臂保持平衡。", "上半身在轉、腳卻沒動。"]
+    },
+    "tips": {
+      "en": ["Film yourself from behind: your shoulders should stay calm while the board swings under you."],
+      "zh-TW": ["從後面錄影：板子在你腳下擺動時，肩膀應該保持平穩。"]
+    },
+    "searchQuery": { "en": "snowboard quiet upper body carving", "zh-TW": "單板 上半身 穩定 carving" },
     "isOptional": true
   }
 ]

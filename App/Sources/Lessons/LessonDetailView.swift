@@ -33,11 +33,19 @@ struct LessonDetailView: View {
 
             Section("Steps") {
                 ForEach(Array(lesson.steps.current.enumerated()), id: \.offset) { index, step in
-                    Label {
-                        Text(step)
-                    } icon: {
-                        Text("\(index + 1)").font(.callout.monospacedDigit().bold()).foregroundStyle(.tint)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label {
+                            Text(step)
+                        } icon: {
+                            Text("\(index + 1)").font(.callout.monospacedDigit().bold()).foregroundStyle(.tint)
+                        }
+                        if index < lesson.stepDemos.count {
+                            StepDemoView(step: lesson.stepDemos[index])
+                        }
                     }
+                    .padding(.vertical, 2)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("step-\(index + 1)")
                 }
             }
 

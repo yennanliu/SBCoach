@@ -5,6 +5,7 @@ public enum DrillEvaluator {
     public static func evaluate(_ drill: DrillSpec, _ ride: RideAnalysis) -> DrillResult {
         switch drill.kind {
         case .steady: steady(ride, seconds: drill.seconds ?? 5, tolerance: drill.toleranceDeg ?? 3)
+        case .stance: stance(ride, seconds: drill.seconds ?? 10)
         case .edgeHold: edgeHold(ride, seconds: drill.seconds ?? 1, bothEdges: drill.bothEdges ?? false)
         case .rocking: rocking(ride, reps: drill.reps ?? 10)
         case .edgeChange: edgeChange(ride, reps: drill.reps ?? 6)
@@ -52,6 +53,50 @@ public enum DrillEvaluator {
         let best = max(toe, heel)
         return DrillResult(score: best / seconds, passed: best >= seconds, metrics: metrics, tip: .holdEdgeLonger)
     }
+
+    /// The basic stance, held for `seconds`: the best stretch of that length, judged on how far the weight sits
+    /// off centre heel ↔ toe (average edge angle) and how much the board wobbles (its spread).
+    /// The phone can't see where the feet are on the deck: that part is the rider's to check.
+    static func stance(_ ride: RideAnalysis, seconds: Double) -> DrillResult {
+        let samples = ride.samples
+        // Prefix sums of roll and roll², so each window's mean and spread are O(1).
+        var sum = [0.0], squares = [0.0]
+        for s in samples {
+            sum.append(sum.last! + s.roll)
+            squares.append(squares.last! + s.roll * s.roll)
+        }
+        var best: (mean: Double, spread: Double, badness: Double)?
+        var end = 0
+        for start in samples.indices {
+            while end < samples.count && samples[end].t - samples[start].t < seconds { end += 1 }
+            guard end < samples.count else { break }
+            let n = Double(end - start + 1)
+            let mean = (sum[end + 1] - sum[start]) / n
+            let spread = max((squares[end + 1] - squares[start]) / n - mean * mean, 0).squareRoot()
+            // How far from passing: at most 1 means both limits are met.
+            let badness = max(abs(mean) / stanceMaxOffDeg, spread / stanceMaxWobbleDeg)
+            if badness < best?.badness ?? .infinity { best = (mean, spread, badness) }
+        }
+        guard let best else {
+            return DrillResult(score: 0, passed: false,
+                               metrics: [Metric(Name.balance, 0, unit: "°", target: stanceMaxOffDeg),
+                                         Metric(Name.wobble, 0, unit: "°", target: stanceMaxWobbleDeg)],
+                               tip: .rideLonger)
+        }
+        let passed = best.badness <= 1
+        let off = abs(best.mean) / stanceMaxOffDeg, shaky = best.spread / stanceMaxWobbleDeg
+        let tip: Tip = off > 1 && off >= shaky ? (best.mean > 0 ? .weightOffToes : .weightOffHeels) : .keepLevel
+        return DrillResult(
+            score: passed ? 1 : 1 / best.badness, passed: passed,
+            metrics: [Metric(Name.balance, abs(best.mean), unit: "°", target: stanceMaxOffDeg),
+                      Metric(Name.wobble, best.spread, unit: "°", target: stanceMaxWobbleDeg)],
+            tip: tip)
+    }
+
+    /// Average edge angle allowed in the basic stance: further than this, the weight sits on the toes or heels.
+    static let stanceMaxOffDeg = 2.0
+    /// Spread of the edge angle allowed in the basic stance.
+    static let stanceMaxWobbleDeg = 1.5
 
     /// Heel ↔ toe alternations.
     static func rocking(_ ride: RideAnalysis, reps: Int) -> DrillResult {
@@ -366,5 +411,7 @@ public enum DrillEvaluator {
         static let swings = LocalizedText(en: "Nose swings", zhTW: "板頭擺動次數")
         static let swingSize = LocalizedText(en: "Average swing", zhTW: "平均擺動角度")
         static let footDowns = LocalizedText(en: "Pushes / foot down", zhTW: "推地／踩地次數")
+        static let balance = LocalizedText(en: "Off centre, heel ↔ toe", zhTW: "前後刃偏離中間")
+        static let wobble = LocalizedText(en: "Wobble", zhTW: "晃動")
     }
 }

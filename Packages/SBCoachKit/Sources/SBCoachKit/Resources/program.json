@@ -1,0 +1,242 @@
+{
+  "weeks": [
+    {
+      "number": 1,
+      "title": { "en": "Stance & weight shifting", "zh-TW": "站姿與重心轉移" },
+      "focus": { "en": "Stand right on the board, then steer it with small heel and toe pressure.", "zh-TW": "在板子上站對位置，再用腳跟和腳尖的小幅施壓控制板子。" },
+      "exercises": [
+        {
+          "title": { "en": "A · Basic stance", "zh-TW": "練習 A：基本站姿" },
+          "steps": {
+            "en": [
+              "Front foot (left if you ride regular): near the front truck, over its bolts.",
+              "Back foot (right if you ride regular): just in front of the back truck.",
+              "Feet about shoulder width apart.",
+              "Knees slightly bent.",
+              "Weight between your feet."
+            ],
+            "zh-TW": [
+              "前腳（regular 是左腳）：前輪架上方附近，踩在橋釘上。",
+              "後腳（regular 是右腳）：後輪架前方附近。",
+              "雙腳：大約肩寬。",
+              "膝蓋：微彎。",
+              "重心：保持在雙腳之間。"
+            ]
+          },
+          "note": {
+            "en": "Front foot over the front truck's four bolts, or 1–2 cm behind them, so your weight sits near the truck's support. Heel or toe pressure then turns the truck directly and steadily. Standing too far forward on the nose pushes it down: the front wheels can suddenly lock and throw you forward.",
+            "zh-TW": "前腳放在前輪架的四顆橋釘（bolts）上方或後方約 1～2 公分處，確保重心落在輪架支撐點附近，這樣腳跟或腳尖施力時，轉向架才會有最直接、穩定的反應。如果踩到太前面的板頭（nose），容易造成板頭下壓、前輪突然卡死或整個人往前飛出去。"
+          },
+          "lessonIds": ["B1", "A2"]
+        },
+        {
+          "title": { "en": "B · Heel / toe weight shift", "zh-TW": "練習 B：腳跟／腳尖重心轉移" },
+          "steps": {
+            "en": [
+              "Rolling slowly, press gently toward your heels.",
+              "Feel the board start to turn.",
+              "Come back to neutral.",
+              "Then press gently toward your toes."
+            ],
+            "zh-TW": [
+              "在低速滑行時，慢慢向腳跟側施壓。",
+              "感受板子開始轉彎。",
+              "回到中立位置。",
+              "再慢慢向腳尖側施壓。"
+            ]
+          },
+          "note": {
+            "en": "Don't throw your whole upper body left and right: ankles, knees and hips move together.",
+            "zh-TW": "注意：不是整個上半身往左右倒，而是腳踝、膝蓋、髖部協調移動。"
+          },
+          "lessonIds": ["B2", "A5"]
+        }
+      ],
+      "success": { "en": [], "zh-TW": [] }
+    },
+    {
+      "number": 2,
+      "title": { "en": "Heel-side / toe-side carving", "zh-TW": "腳跟側／腳尖側 Carving" },
+      "focus": { "en": "One direction at a time, then check both sides are equally strong.", "zh-TW": "一次專注一個方向，再檢查左右兩邊是否一樣強。" },
+      "exercises": [
+        {
+          "title": { "en": "A · One-direction carving", "zh-TW": "練習 A：單方向 Carving" },
+          "steps": {
+            "en": [
+              "Focus on one direction first: carve on your heel side.",
+              "Hold the arc.",
+              "Slowly come back to neutral.",
+              "Repeat 5–10 times.",
+              "Then practice the toe side."
+            ],
+            "zh-TW": [
+              "先專注一個方向：向腳跟側 carving。",
+              "維持弧線。",
+              "慢慢回到中立。",
+              "重複 5–10 次。",
+              "接著練習腳尖側。"
+            ]
+          },
+          "note": null,
+          "lessonIds": ["B3", "B5"]
+        },
+        {
+          "title": { "en": "B · Left / right symmetry", "zh-TW": "練習 B：左右對稱性" },
+          "steps": {
+            "en": [
+              "Is turning left easier for you?",
+              "Is turning right easier?",
+              "Do you suddenly lose balance on one side?",
+              "Do you need big shoulder or arm movements to make up for it?"
+            ],
+            "zh-TW": [
+              "是否比較容易向左轉？",
+              "是否比較容易向右轉？",
+              "是否有一側會突然失去平衡？",
+              "是否需要用肩膀或手臂大幅度補償？"
+            ]
+          },
+          "note": {
+            "en": "The results screen shows your toe-edge and heel-edge angles: compare them to see which side is weaker.",
+            "zh-TW": "結果頁會顯示前刃和後刃角度：比較兩者，就知道哪一邊比較弱。"
+          },
+          "lessonIds": ["B5", "B10"]
+        }
+      ],
+      "success": { "en": [], "zh-TW": [] }
+    },
+    {
+      "number": 3,
+      "title": { "en": "Continuous S-turns", "zh-TW": "連續 S-turn" },
+      "focus": { "en": "Link the turns: no stopping between them.", "zh-TW": "把轉彎串起來：兩個轉彎之間不要停。" },
+      "exercises": [
+        {
+          "title": { "en": "A · Wide S-turn", "zh-TW": "練習 A：Wide S-turn" },
+          "steps": {
+            "en": [
+              "Carve to the left.",
+              "Gradually ease off the left-side pressure.",
+              "Pass through neutral.",
+              "Carve to the right.",
+              "Then back to the left."
+            ],
+            "zh-TW": [
+              "往左 carving。",
+              "逐漸減少左側壓力。",
+              "通過中立位置。",
+              "往右 carving。",
+              "再回到左側。"
+            ]
+          },
+          "note": {
+            "en": "Keep it continuous: don't stop between the two turns.",
+            "zh-TW": "重點是讓動作連續，不要在兩個轉彎之間停住。"
+          },
+          "lessonIds": ["B6", "B11", "B9"]
+        },
+        {
+          "title": { "en": "B · Figure 8", "zh-TW": "練習 B：Figure 8" },
+          "steps": {
+            "en": [
+              "Picture two circles on the ground.",
+              "Turn left around one arc.",
+              "Then turn right around the other.",
+              "Together they make a figure 8."
+            ],
+            "zh-TW": [
+              "在地面想像兩個圓圈。",
+              "左轉一個圓弧。",
+              "接著右轉一個圓弧。",
+              "形成 8 字形路線。"
+            ]
+          },
+          "note": null,
+          "lessonIds": ["B10"]
+        }
+      ],
+      "success": {
+        "en": [
+          "10 linked S-turns in a row.",
+          "No foot down to catch your balance.",
+          "Smooth turns both left and right.",
+          "No sudden loss of balance when changing direction."
+        ],
+        "zh-TW": [
+          "可以連續完成 10 個 S-turn。",
+          "不需要踩地重新平衡。",
+          "左右轉彎流暢。",
+          "不會因為換方向而突然失去平衡。"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": { "en": "Snowboard-specific movement", "zh-TW": "Snowboard 專項動作" },
+      "focus": { "en": "Not just skating any more: add the body awareness of snowboard turns.", "zh-TW": "這週不只是練習 Longboard，而是開始加入 Snowboard 的動作意識。" },
+      "exercises": [
+        {
+          "title": { "en": "A · Flexion / extension", "zh-TW": "練習 A：Flexion / Extension" },
+          "steps": {
+            "en": [
+              "Keep your knees slightly bent before the turn.",
+              "Keep your body steady through the turn.",
+              "Don't stand up straight all of a sudden.",
+              "Balance with your knees and hips."
+            ],
+            "zh-TW": [
+              "轉彎前保持膝蓋微彎。",
+              "轉彎過程保持身體穩定。",
+              "不要突然站直。",
+              "透過膝蓋和髖部維持平衡。"
+            ]
+          },
+          "note": {
+            "en": "This trains body coordination. A skateboard can't fully copy the snowboard's up-and-down pressure technique.",
+            "zh-TW": "這主要是在訓練身體協調，不代表 Longboard 可以完整模擬 Snowboard 的上下壓板技術。"
+          },
+          "lessonIds": ["B12"]
+        },
+        {
+          "title": { "en": "B · Look ahead", "zh-TW": "練習 B：Look Ahead" },
+          "steps": {
+            "en": [
+              "Before the turn, look along the line you plan to take.",
+              "Keep your head steady.",
+              "Don't keep looking at your feet."
+            ],
+            "zh-TW": [
+              "轉彎前先看向預計的路線。",
+              "頭部保持穩定。",
+              "不要一直看自己的腳。"
+            ]
+          },
+          "note": {
+            "en": "On a snowboard, your eyes point where you're going, not at the board. Same here.",
+            "zh-TW": "Snowboard 轉彎時，視線應該看向預計前進的方向，而不是看板子。Longboard 也一樣。"
+          },
+          "lessonIds": ["B13"]
+        },
+        {
+          "title": { "en": "C · Quiet upper body", "zh-TW": "練習 C：Quiet Upper Body" },
+          "steps": {
+            "en": [
+              "Keep your shoulders and upper body from swinging too much.",
+              "Upper body steady.",
+              "Lower body steers the board.",
+              "Let the arcs come naturally."
+            ],
+            "zh-TW": [
+              "練習讓肩膀與上半身不要過度晃動。",
+              "上半身穩定。",
+              "下半身控制板子。",
+              "轉彎弧線自然。"
+            ]
+          },
+          "note": null,
+          "lessonIds": ["B14"]
+        }
+      ],
+      "success": { "en": [], "zh-TW": [] }
+    }
+  ]
+}
