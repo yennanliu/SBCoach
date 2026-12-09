@@ -190,8 +190,9 @@ struct StanceDiagram: View {
 
     var body: some View {
         Canvas { context, size in
-            let length = min(size.width - 30, 300.0, size.height * (labelled ? 1.6 : 2.4)), width = length * 0.27
-            let center = CGPoint(x: size.width / 2, y: size.height * (labelled ? 0.42 : 0.5))
+            let length: Double = min(Double(size.width) - 30, 300.0, Double(size.height) * (labelled ? 1.6 : 2.4))
+            let width: Double = length * 0.27
+            let center = (x: Double(size.width / 2), y: Double(size.height * (labelled ? 0.42 : 0.5)))
             // Position along the deck, 0 = tail end, 1 = nose end.
             func x(_ along: Double) -> Double {
                 let offset = (along - 0.5) * length
@@ -211,7 +212,9 @@ struct StanceDiagram: View {
             for along in [StanceGuide.backTruck, StanceGuide.frontTruck] {
                 for dx in [-1.0, 1.0] {
                     for dy in [-1.0, 1.0] {
-                        let bolt = CGRect(x: x(along) + dx * width * 0.1 - 2, y: center.y + dy * width * 0.16 - 2, width: 4, height: 4)
+                        let bx: Double = x(along) + dx * width * 0.1 - 2
+                        let by: Double = center.y + dy * width * 0.16 - 2
+                        let bolt = CGRect(x: bx, y: by, width: 4, height: 4)
                         context.fill(Path(ellipseIn: bolt), with: .color(.white.opacity(0.9)))
                     }
                 }
