@@ -15,6 +15,8 @@ import Testing
         let build = try #require(info["CFBundleVersion"] as? String)
         #expect(Int(build) != nil, "build number \(build) must be an integer that goes up with every upload")
         #expect(info["CFBundleDisplayName"] as? String == "SBCoach")
+        // iPhone 6s / 6s Plus and newer (they update to iOS 15). Lower is not possible with Xcode 27.
+        #expect(info["MinimumOSVersion"] as? String == "15.0")
     }
 
     @Test func motionUsageIsExplained() {
@@ -41,7 +43,7 @@ import Testing
 
     /// App Store Connect rejects an app icon with an alpha channel (ITMS-90717), even a fully opaque one.
     @Test func appIconHasNoAlphaChannel() throws {
-        let url = Self.sourceRoot.appending(path: "App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+        let url = Self.sourceRoot.appendingPathComponent("App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
         let source = try #require(CGImageSourceCreateWithURL(url as CFURL, nil))
         let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
         #expect(image.width == 1024 && image.height == 1024)
@@ -55,7 +57,7 @@ import Testing
     /// Every UI string in the catalog has a Traditional Chinese translation.
     @Test func everyUIStringIsTranslated() throws {
         // The Simulator can read the source tree, so check the string catalog itself.
-        let url = Self.sourceRoot.appending(path: "App/Resources/Localizable.xcstrings")
+        let url = Self.sourceRoot.appendingPathComponent("App/Resources/Localizable.xcstrings")
         let catalog = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let strings = try #require(catalog["strings"] as? [String: [String: Any]])
         #expect(strings.count > 50)

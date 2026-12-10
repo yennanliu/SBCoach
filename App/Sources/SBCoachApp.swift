@@ -1,4 +1,3 @@
-import SwiftData
 import SwiftUI
 
 @main
@@ -10,7 +9,7 @@ struct SBCoachApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environmentObject(AttemptStore.shared)
         }
-        .modelContainer(for: AttemptRecord.self)
     }
 }

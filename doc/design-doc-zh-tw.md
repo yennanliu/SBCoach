@@ -6,7 +6,7 @@
 |---|---|
 | 狀態 | 草稿 v0.1 |
 | 日期 | 2026-12-07 |
-| 平台 | iOS 17+（SwiftUI） |
+| 平台 | iOS 15+（SwiftUI），iPhone 6s 以上 |
 | 其他語言 | [English version](./design-doc-en.md) |
 
 ---
@@ -238,7 +238,7 @@ flowchart LR
     Camera --> Pose[姿態擷取<br/>Vision 人體姿態]
     Pose --> Engine
     Engine --> Feedback[回饋<br/>語音 · 震動 · 圖表]
-    Engine --> Store[(SwiftData<br/>練習紀錄 · 指標 · 原始資料)]
+    Engine --> Store[(JSON 檔<br/>練習紀錄 · 指標 · 原始資料)]
     Store -. 選配 .-> Coach[教練服務<br/>後端代理 → LLM API]
     Coach --> UI
 ```
@@ -252,7 +252,7 @@ flowchart LR
 | 分析 Analysis | 濾波、立刃狀態機、轉彎／事件偵測、評分 | Accelerate（vDSP，選用） |
 | 姿態 Pose（v2） | 關節擷取與姿勢指標 | Vision |
 | 回饋 Feedback | 即時語音提示、震動、滑完後的圖表 | AVSpeechSynthesizer、Swift Charts |
-| 儲存 Storage | 練習紀錄、指標、原始資料（供未來 ML 使用） | SwiftData |
+| 儲存 Storage | 練習紀錄、指標、原始資料（供未來 ML 使用） | JSON 檔（`AttemptStore`）+ CSV 檔；SwiftData 需要 iOS 17 |
 | 教練 Coach（v3） | 自然語言總結 | URLSession → 自有後端 → LLM |
 
 ### 資料模型（簡化）

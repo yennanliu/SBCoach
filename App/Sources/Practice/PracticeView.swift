@@ -1,5 +1,4 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// One practice run: calibrate → countdown → ride (sound cues, early finish on pass) → results.
@@ -7,7 +6,7 @@ struct PracticeView: View {
     let lesson: Lesson
     let drill: DrillSpec
 
-    @Environment(\.modelContext) private var context
+    @EnvironmentObject private var store: AttemptStore
     @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
     @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
 
@@ -19,6 +18,7 @@ struct PracticeView: View {
     }
 
     @State private var stage = Stage.calibrate
+    /// In `@State`, not observed: only `LiveGauge` redraws with the live readings.
     @State private var session = RideSession()
     @State private var elapsed = 0.0
     @State private var stopRequested = false
@@ -73,10 +73,10 @@ struct PracticeView: View {
 
     private var riding: some View {
         VStack(spacing: 24) {
-            EdgeGauge(roll: session.latest?.roll ?? 0, edge: session.edge)
+            LiveGauge(session: session)
                 .frame(height: 200)
             ProgressView(value: min(elapsed / drill.recordingSeconds, 1))
-            Text(Duration.seconds(elapsed), format: .time(pattern: .minuteSecond))
+            Text(verbatim: TimeText.minuteSecond(elapsed))
                 .font(.largeTitle.monospacedDigit())
             Spacer()
             Button(role: .destructive) {
@@ -96,7 +96,7 @@ struct PracticeView: View {
     private func ride(_ calibration: Calibration) async {
         let profile = BoardProfiles.bundled.profile(board: board, mount: mount)
         Speaker.shared.say(Prompt.countdown)
-        try? await Task.sleep(for: .seconds(4))
+        try? await Task.sleep(seconds: 4)
         guard !Task.isCancelled else { return }
 
         stopRequested = false
@@ -105,11 +105,12 @@ struct PracticeView: View {
         session.start(calibration: calibration, profile: profile)
         stage = .riding(calibration)
 
-        let start = ContinuousClock.now
+        // Uptime is monotonic: a wall-clock change mid-run cannot shorten or stretch the recording.
+        let start = ProcessInfo.processInfo.systemUptime
         var checks = 0
         while !Task.isCancelled && !stopRequested && elapsed < drill.recordingSeconds {
-            try? await Task.sleep(for: .milliseconds(500))
-            elapsed = (ContinuousClock.now - start) / .seconds(1)
+            try? await Task.sleep(seconds: 0.5)
+            elapsed = ProcessInfo.processInfo.systemUptime - start
             // Every 2 s, check whether the drill is already passed.
             checks += 1
             if checks % 4 == 0,
@@ -142,10 +143,9 @@ struct PracticeView: View {
 
         let record = AttemptRecord(lessonId: lesson.id, passed: result.passed, score: result.score,
                                    board: board, mount: mount, csvFileName: file)
-        context.insert(record)
-        try? context.save()  // don't rely on autosave: the app may be closed right after a run
+        store.add(record)
         Speaker.shared.say(result.passed ? Prompt.passed : result.tip.text)
-        stage = .result(PracticeOutcome(ride: ride, result: result, record: record), calibration)
+        stage = .result(PracticeOutcome(ride: ride, result: result, recordID: record.id), calibration)
     }
 }
 
@@ -154,5 +154,14 @@ struct PracticeOutcome {
     let ride: RideAnalysis
     let result: DrillResult
     /// The saved attempt, so the self-check answers can be stored with it.
-    let record: AttemptRecord
+    let recordID: AttemptRecord.ID
+}
+
+/// The live edge gauge while riding: the only part of the screen that redraws with every reading.
+private struct LiveGauge: View {
+    @ObservedObject var session: RideSession
+
+    var body: some View {
+        EdgeGauge(roll: session.latest?.roll ?? 0, edge: session.edge)
+    }
 }

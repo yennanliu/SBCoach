@@ -15,7 +15,7 @@ import Testing
         session.start(calibration: try SimulatedMotionTests.calibrate(), profile: profile)
         #expect(session.isRunning)
 
-        try await Task.sleep(for: .seconds(5))  // 2 s level, then about a turn and a half
+        try await Task.sleep(seconds: 5)  // 2 s level, then about a turn and a half
         let (raw, board) = session.stop()
 
         #expect(!session.isRunning)
@@ -26,7 +26,7 @@ import Testing
         #expect(!edges.contains(.flat), "onEdge only reports getting onto an edge")
 
         // Stopped means stopped: no more samples arrive.
-        try await Task.sleep(for: .milliseconds(300))
+        try await Task.sleep(seconds: 0.3)
         #expect(session.recorder.samples.count == raw.count)
     }
 
@@ -34,13 +34,13 @@ import Testing
         let recorder = MotionRecorder(simulation: .calibration)
         #expect(recorder.isAvailable, "the Simulator plays a script instead of real sensors")
         recorder.start()
-        try await Task.sleep(for: .milliseconds(300))
+        try await Task.sleep(seconds: 0.3)
         let first = recorder.stop()
         #expect(!first.isEmpty)
 
         recorder.start()
         #expect(recorder.samples.isEmpty, "a new recording does not keep the old samples")
-        try await Task.sleep(for: .milliseconds(300))
+        try await Task.sleep(seconds: 0.3)
         let second = recorder.stop()
         #expect(try #require(second.first).t == 0, "time restarts at zero")
     }
@@ -50,9 +50,9 @@ import Testing
     @Test func simulatedSamplesHaveNoGapsWhenTheMainThreadStalls() async throws {
         let recorder = MotionRecorder(simulation: .ride)
         recorder.start()
-        try await Task.sleep(for: .milliseconds(200))
+        try await Task.sleep(seconds: 0.2)
         Thread.sleep(forTimeInterval: 0.5)  // block the main thread: no timer ticks
-        try await Task.sleep(for: .milliseconds(200))
+        try await Task.sleep(seconds: 0.2)
         let samples = recorder.stop()
         #expect(samples.count >= 80, "\(samples.count) samples")
         let steps = zip(samples.dropFirst(), samples).map { $0.t - $1.t }

@@ -11,7 +11,7 @@ Apple's rules change every year, so check the linked pages for current details b
 | Requirement | State | Where |
 |---|---|---|
 | Bundle ID | `app.sbcoach.SBCoach` (tests: `…SBCoachTests`, `…SBCoachUITests`) | `project.yml` |
-| Minimum iOS, devices | iOS 17, iPhone only, portrait | `project.yml` |
+| Minimum iOS, devices | iOS 15 (iPhone 6s and newer), iPhone only, portrait. Xcode 27 cannot target lower | `project.yml` |
 | Version / build number | `MARKETING_VERSION` 0.1.0, `CURRENT_PROJECT_VERSION` 1 | `project.yml` |
 | Motion permission text | `NSMotionUsageDescription` set | `project.yml` → Info.plist |
 | Privacy manifest | `PrivacyInfo.xcprivacy`: no tracking, no collected data, UserDefaults reason `CA92.1` | `App/Resources/` |
@@ -206,6 +206,6 @@ Run the same locally with `make ci` (all but the UI tests) and `make ui-test`.
 | SBCoachKit unit tests | unit | `Packages/SBCoachKit/Tests/SBCoachKitTests/` |
 | `PipelineIntegrationTests` | integration: synthetic sensors → CSV → analysis → score, every drill × board × mount; the whole unlock path | same folder |
 | `scripts/test-cli.sh` | integration: the `sbcoach-analyze` tool, verdicts and exit codes | `scripts/` |
-| `SBCoachTests` | unit + integration in the app: SwiftData records, session files, live `RideSession`, Simulator scripts, bundle checks | `AppTests/` |
+| `SBCoachTests` | unit + integration in the app: the attempt store, session files, live `RideSession`, Simulator scripts, bundle checks | `AppTests/` |
 | `SBCoachUITests` | UI / end-to-end in the Simulator | `UITests/` |
 | Release build | build | CI `ios-build` job, `make build-release` |

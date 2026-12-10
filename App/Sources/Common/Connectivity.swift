@@ -1,12 +1,11 @@
+import Combine
 import Network
-import Observation
 
 /// Whether the device is online. Only YouTube playback needs the network.
-@Observable
-final class Connectivity {
+final class Connectivity: ObservableObject {
     static let shared = Connectivity()
 
-    private(set) var isOnline = true
+    @Published private(set) var isOnline = true
     private let monitor = NWPathMonitor()
 
     private init() {

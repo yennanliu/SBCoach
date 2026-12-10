@@ -1,20 +1,20 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// The first tab: what to practise next, this week's sessions, the last run and shortcuts to the guides.
 struct HomeView: View {
-    @Query(sort: \AttemptRecord.date, order: .reverse) private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
     private let catalog = LessonCatalog.bundled
     private let plan = TrainingPlan.weekly
 
     var body: some View {
-        let progress = LessonProgress(catalog: catalog, attempts: attempts.map(\.outcome))
+        let attempts = store.attempts
+        let progress = LessonProgress(catalog: catalog, attempts: store.outcomes)
         let sessions = min(TrainingPlan.sessionsThisWeek(attempts.map(\.date)), plan.sessionsPerWeek)
         List {
             Section("Up next") {
                 if let lesson = progress.current {
-                    NavigationLink(value: lesson) {
+                    LessonLink(lesson: lesson) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("\(lesson.id) · \(lesson.title.current)").font(.headline)
                             Text(lesson.summary.current).font(.subheadline).foregroundStyle(.secondary)
@@ -37,12 +37,13 @@ struct HomeView: View {
                     .padding(.vertical, 4)
                 }
                 if let last = attempts.first, let lesson = catalog.lesson(id: last.lessonId) {
-                    NavigationLink(value: lesson) {
-                        LabeledContent {
-                            if let score = last.score { Text("\(score) / 100") } else { Text("Marked as done") }
-                        } label: {
+                    LessonLink(lesson: lesson) {
+                        ValueRow {
                             Text("Last: \(lesson.id) · \(lesson.title.current)")
                             Text(last.date, format: .dateTime.month().day().hour().minute())
+                                .font(.caption).foregroundStyle(.secondary)
+                        } value: {
+                            if let score = last.score { Text("\(score) / 100") } else { Text("Marked as done") }
                         }
                     }
                 }
@@ -58,7 +59,7 @@ struct HomeView: View {
             }
         }
         .navigationTitle("SBCoach")
-        // By value: a closure link would swap the open page when "Up next" moves on.
-        .navigationDestination(for: Lesson.self) { LessonDetailView(lesson: $0) }
+        // By value on iOS 16+: a closure link would swap the open page when "Up next" moves on.
+        .lessonDestination()
     }
 }

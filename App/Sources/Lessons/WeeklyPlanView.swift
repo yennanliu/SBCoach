@@ -1,15 +1,14 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// Three sessions a week for snowboard S-turns, with this week's progress.
 struct WeeklyPlanView: View {
-    @Query private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
     private let plan = TrainingPlan.weekly
     private let catalog = LessonCatalog.bundled
 
     var body: some View {
-        let done = TrainingPlan.sessionsThisWeek(attempts.map(\.date))
+        let done = TrainingPlan.sessionsThisWeek(store.attempts.map(\.date))
         List {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
@@ -42,9 +41,7 @@ struct WeeklyPlanView: View {
 
             Section {
                 ForEach(plan.timeSplit, id: \.self) { share in
-                    LabeledContent(share.text.current) {
-                        Text("\(share.percent)%").monospacedDigit()
-                    }
+                    ValueRow(verbatim: share.text.current, value: "\(share.percent)%")
                 }
             } header: {
                 Text("Where your time goes")
@@ -88,7 +85,7 @@ private struct RemindersSection: View {
     /// The stored minutes as a `Date` today, for the picker; changes reschedule the reminders.
     private var time: Binding<Date> {
         Binding {
-            Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: .now) ?? .now
+            Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date()
         } set: { date in
             let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
             minutes = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)

@@ -17,7 +17,9 @@ final class PracticeTests: XCTestCase {
         app.scroll(to: practice)
         practice.tap()
 
-        app.buttons["Start calibration"].tap()
+        let calibrate = app.buttons["Start calibration"]
+        XCTAssertTrue(calibrate.waitForExistence(timeout: 10), "the practice page should open")
+        calibrate.tap()
         XCTAssertTrue(app.buttons["Go"].waitForExistence(timeout: 20), "calibration should finish")
         app.buttons["Go"].tap()
         // Go → 4 s spoken countdown → ride. Slow CI runners have taken more than 8 s.
@@ -51,6 +53,9 @@ final class PracticeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Passed"].exists, "scripted S-turns should pass B6")
         XCTAssertTrue(app.staticTexts["Linked turns"].exists)
         screenshot("S-turn results")
+        let path = app.text(ignoringCase: "Turn path")
+        app.scroll(to: path)
+        screenshot("S-turn charts")
 
         // Self-check: the phone agrees the arcs were even; the rider adds one answer of their own.
         let knees = app.switches["My knees stayed bent and soft."]

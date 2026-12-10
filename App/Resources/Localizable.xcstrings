@@ -11,12 +11,28 @@
         }
       }
     },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld / 100" : {
+      "shouldTranslate" : false
+    },
     "%lld degrees" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 度"
+          }
+        }
+      }
+    },
+    "%lld edge changes over %lld seconds" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld 秒內換刃 %1$lld 次"
           }
         }
       }
@@ -30,6 +46,12 @@
           }
         }
       }
+    },
+    "%lld°" : {
+      "shouldTranslate" : false
+    },
+    "%lld′" : {
+      "shouldTranslate" : false
     },
     "4-week program" : {
       "localizations" : {
@@ -317,6 +339,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由滑行"
+          }
+        }
+      }
+    },
+    "From %lld° to %lld° over %lld seconds, %lld edge changes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld° 到 %2$lld°，共 %3$lld 秒，換刃 %4$lld 次"
           }
         }
       }
@@ -771,6 +803,16 @@
         }
       }
     },
+    "OK" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好"
+          }
+        }
+      }
+    },
     "On Monday, Wednesday and Friday, with that day's session." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1051,6 +1093,9 @@
         }
       }
     },
+    "SBCoach" : {
+      "shouldTranslate" : false
+    },
     "SBCoach gives training feedback, not professional instruction. You ride at your own risk." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1067,6 +1112,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分數 %lld／100"
+          }
+        }
+      }
+    },
+    "Score trend" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分數趨勢"
           }
         }
       }
@@ -1317,6 +1372,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手機會檢查重心是否置中、穩定，但看不到你的腳，請對照這張圖確認腳的位置。"
+          }
+        }
+      }
+    },
+    "The run is kept until the app closes and will be saved with the next one. Check that your iPhone has free space. (%@)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這趟紀錄會保留到 App 關閉為止，並在下一趟時一起儲存。請確認 iPhone 還有可用空間。（%@）"
           }
         }
       }
@@ -1617,6 +1682,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的練習"
+          }
+        }
+      }
+    },
+    "Your practice history couldn't be saved" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法儲存練習紀錄"
           }
         }
       }

@@ -1,13 +1,12 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 struct LessonListView: View {
-    @Query private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
     private let catalog = LessonCatalog.bundled
 
     var body: some View {
-        let progress = LessonProgress(catalog: catalog, attempts: attempts.map(\.outcome))
+        let progress = LessonProgress(catalog: catalog, attempts: store.outcomes)
         List {
             Section {
                 NavigationLink {
@@ -31,7 +30,7 @@ struct LessonListView: View {
                         }
                     }
                     ForEach(catalog.lessons(in: track)) { lesson in
-                        NavigationLink(value: lesson) {
+                        LessonLink(lesson: lesson) {
                             LessonRow(lesson: lesson, passed: progress.isPassed(lesson), isNext: progress.current == lesson)
                         }
                     }
@@ -39,7 +38,7 @@ struct LessonListView: View {
             }
         }
         .navigationTitle("Lessons")
-        .navigationDestination(for: Lesson.self) { LessonDetailView(lesson: $0) }
+        .lessonDestination()
     }
 }
 
@@ -54,7 +53,7 @@ private struct LessonRow: View {
             Text(lesson.id)
                 .font(.caption.monospaced().bold())
                 .frame(width: 32, height: 32)
-                .background(.tint.opacity(0.15), in: .circle)
+                .background(Circle().fill(Color.accentColor.opacity(0.15)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(lesson.title.current).font(.headline)
                 Text(lesson.summary.current).font(.subheadline).foregroundStyle(.secondary)
@@ -72,7 +71,7 @@ private struct LessonRow: View {
             Text("Next")
                 .font(.caption.bold())
                 .padding(.horizontal, 8).padding(.vertical, 2)
-                .background(.tint.opacity(0.15), in: .capsule)
+                .background(Capsule().fill(Color.accentColor.opacity(0.15)))
                 .foregroundStyle(.tint)
         }
     }

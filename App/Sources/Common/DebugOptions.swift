@@ -11,15 +11,20 @@ enum DebugOptions {
         #endif
     }
 
+    /// `-legacyNavigation YES`: use the iOS 15 navigation (`NavigationView`, closure links) on any iOS,
+    /// so UI tests on a current Simulator exercise it (Xcode 27 has no iOS 15 Simulator).
+    static let legacyNavigation = flag("legacyNavigation")
+
     /// `-resetData YES`: start like a fresh install (no settings, no progress). Used by UI tests.
     static func resetIfRequested() {
         guard flag("resetData") else { return }
         if let bundleId = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bundleId)
         }
-        let support = URL.applicationSupportDirectory
-        for name in ["default.store", "default.store-shm", "default.store-wal"] {
-            try? FileManager.default.removeItem(at: support.appending(path: name))
+        // Before AttemptStore (1.x builds kept attempts in SwiftData's default.store).
+        let support = AppDirectory.applicationSupport
+        for name in [AttemptStore.fileName, "default.store", "default.store-shm", "default.store-wal"] {
+            try? FileManager.default.removeItem(at: support.appendingPathComponent(name))
         }
     }
 }

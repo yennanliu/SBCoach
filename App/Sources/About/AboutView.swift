@@ -24,7 +24,7 @@ struct AboutView: View {
                 Text("Videos")
             }
             Section {
-                LabeledContent("Version", value: version)
+                ValueRow("Version", value: version)
             }
         }
         .navigationTitle("About")

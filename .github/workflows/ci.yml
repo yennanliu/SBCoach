@@ -119,3 +119,49 @@ jobs:
           path: |
             TestResults.xcresult
             ui-tests.log
+
+  # The app supports iOS 15, but CI and Xcode 27 have no iOS 15 Simulator. The Debug-only flag
+  # -legacyNavigation makes the app use its iOS 15 navigation (NavigationView, closure links) on a
+  # current Simulator, so the navigation-heavy UI tests check that code path too.
+  ios-ui-legacy:
+    name: iOS UI tests (iOS 15 navigation)
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Pick a simulator
+        run: scripts/ci-simulator.sh >> "$GITHUB_ENV"
+      - name: Run navigation UI tests with the iOS 15 navigation
+        env:
+          TEST_RUNNER_SBCOACH_LEGACY_NAV: "1"
+        run: |
+          set -o pipefail
+          xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach \
+            -only-testing:SBCoachUITests/SmokeTests -only-testing:SBCoachUITests/AppShellTests \
+            -only-testing:SBCoachUITests/LessonTests -only-testing:SBCoachUITests/DemoAndProgramTests \
+            -destination "id=$SIMULATOR_ID" -resultBundlePath LegacyNavTests.xcresult \
+            -retry-tests-on-failure -test-iterations 2 \
+            CODE_SIGNING_ALLOWED=NO > legacy-ui-tests.log 2>&1 || { tail -n 80 legacy-ui-tests.log; exit 1; }
+          grep -E "Test Case .*(passed|failed)" legacy-ui-tests.log || true
+      - name: Test summary
+        if: always()
+        run: |
+          [ -d LegacyNavTests.xcresult ] || exit 0
+          xcrun xcresulttool get test-results summary --path LegacyNavTests.xcresult \
+            | jq '{result, passedTests, failedTests, skippedTests, testFailures}'
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: LegacyNavTests
+          path: |
+            LegacyNavTests.xcresult
+            legacy-ui-tests.log

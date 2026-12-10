@@ -73,7 +73,10 @@ final class AppShellTests: XCTestCase {
         let practice = app.button(containing: "Practice")
         app.scroll(to: practice)
         practice.tap()
-        app.buttons["Start calibration"].tap()
+        // NavigationView (the iOS 15 path) pushes a moment after the tap: wait for the page.
+        let calibrate = app.buttons["Start calibration"]
+        XCTAssertTrue(calibrate.waitForExistence(timeout: 10))
+        calibrate.tap()
         // The demo also shows on the ready screen, after calibration.
         XCTAssertTrue(app.buttons["Go"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.otherElements["drillDemo"].exists)

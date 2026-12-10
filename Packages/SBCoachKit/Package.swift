@@ -5,7 +5,7 @@ import PackageDescription
 // No UIKit / CoreMotion here, so it builds and tests on macOS and Linux.
 let package = Package(
     name: "SBCoachKit",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v15), .macOS(.v14)],
     products: [
         .library(name: "SBCoachKit", targets: ["SBCoachKit"]),
         .executable(name: "sbcoach-analyze", targets: ["sbcoach-analyze"]),
