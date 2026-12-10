@@ -73,6 +73,26 @@ import Testing
         #expect(AttemptStore(file: file).attempts.count == 1, "the next save replaces the damaged file")
     }
 
+    /// A failed write is reported, not swallowed; the attempt stays in memory and the next good save keeps it.
+    @Test func aFailedSaveIsReportedAndRecovered() throws {
+        // A regular file where the store's folder should be: creating the folder fails.
+        let blocker = FileManager.default.temporaryDirectory.appendingPathComponent("blocker-\(UUID())")
+        try Data().write(to: blocker)
+        defer { try? FileManager.default.removeItem(at: blocker) }
+        let store = AttemptStore(file: blocker.appendingPathComponent("attempts.json"))
+
+        store.add(AttemptRecord(lessonId: "A0", passed: true, board: .surfskate, mount: .pocket))
+        #expect(store.saveError != nil, "the failure is published for the alert")
+        #expect(store.attempts.count == 1, "the attempt is kept in memory")
+
+        try FileManager.default.removeItem(at: blocker)
+        store.add(AttemptRecord(lessonId: "A1", passed: true, board: .surfskate, mount: .pocket))
+        #expect(store.saveError == nil, "a save that works clears the error")
+        #expect(AttemptStore(file: blocker.appendingPathComponent("attempts.json")).attempts.count == 2,
+                "both attempts reach the file")
+        try? FileManager.default.removeItem(at: blocker)
+    }
+
     @Test func selfCheckForAnUnknownAttemptIsIgnored() {
         defer { try? FileManager.default.removeItem(at: file) }
         let store = AttemptStore(file: file)

@@ -8,6 +8,7 @@ struct RootView: View {
     @AppStorage(SettingsKey.reminderMinutes) private var reminderMinutes = 18 * 60
     /// Kept outside the rebuilt content, so changing the language in Settings stays on Settings.
     @State private var tab = Tab.home
+    @EnvironmentObject private var store: AttemptStore
 
     enum Tab { case home, lessons, history, settings }
 
@@ -17,6 +18,13 @@ struct RootView: View {
             .environment(\.locale, Locale(identifier: language.localeIdentifier))
             // Content text (`.current`) is read when a view is built, so rebuild everything in the new language.
             .id(language)
+            .alert("Your practice history couldn't be saved", isPresented: Binding(
+                get: { store.saveError != nil }, set: { if !$0 { store.saveError = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("The run is kept until the app closes and will be saved with the next one. Check that your iPhone has free space. (\(store.saveError ?? ""))")
+            }
             .onChange(of: languageChoice) { _ in
                 if remindersOn {
                     Task { await PracticeReminders.schedule(minutesAfterMidnight: reminderMinutes) }

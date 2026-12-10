@@ -41,6 +41,9 @@ final class AttemptStore: ObservableObject {
 
     /// Newest first.
     @Published private(set) var attempts: [AttemptRecord]
+    /// Why the last save failed (disk full, file protection…), until a save works again or it is dismissed.
+    /// The attempts stay in memory either way; the next successful save writes them all.
+    @Published var saveError: String?
     private let file: URL
 
     init(file: URL) {
@@ -68,12 +71,14 @@ final class AttemptStore: ObservableObject {
     var outcomes: [AttemptOutcome] { attempts.map(\.outcome) }
 
     /// Written at once, not on a timer: the app may be closed right after a run.
+    /// A failure is published in `saveError` (shown by `RootView`), never ignored.
     private func save() {
         do {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try Self.encoder.encode(attempts).write(to: file, options: .atomic)
+            saveError = nil
         } catch {
-            assertionFailure("could not save attempts: \(error)")
+            saveError = error.localizedDescription
         }
     }
 

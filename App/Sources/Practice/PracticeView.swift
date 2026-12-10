@@ -18,7 +18,7 @@ struct PracticeView: View {
     }
 
     @State private var stage = Stage.calibrate
-    /// In `@State`, not observed: only `LiveRide` redraws with the live readings.
+    /// In `@State`, not observed: only `LiveGauge` redraws with the live readings.
     @State private var session = RideSession()
     @State private var elapsed = 0.0
     @State private var stopRequested = false

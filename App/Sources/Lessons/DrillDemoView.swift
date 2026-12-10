@@ -62,7 +62,7 @@ struct StepDemoView: View {
                 Image(systemName: symbol)
                     .font(.system(size: 34))
                     .foregroundStyle(.tint)
-                    .pulsing(!reduceMotion)
+                    .pulsing(!reduceMotion, repeating: true)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else if step == .feet {

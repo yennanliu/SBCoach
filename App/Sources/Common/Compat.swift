@@ -91,10 +91,11 @@ extension View {
         }
     }
 
-    /// A gentle pulse on SF Symbols where the system supports it (iOS 17+).
-    @ViewBuilder func pulsing(_ active: Bool) -> some View {
+    /// A gentle pulse on SF Symbols where the system supports it (iOS 17+); nothing on older systems.
+    /// `repeating` passes `.repeating`, as `symbolEffect(.pulse, options: .repeating, …)` would.
+    @ViewBuilder func pulsing(_ active: Bool, repeating: Bool = false) -> some View {
         if #available(iOS 17, *) {
-            symbolEffect(.pulse, isActive: active)
+            symbolEffect(.pulse, options: repeating ? .repeating : .default, isActive: active)
         } else {
             self
         }
