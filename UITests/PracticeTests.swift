@@ -17,7 +17,9 @@ final class PracticeTests: XCTestCase {
         app.scroll(to: practice)
         practice.tap()
 
-        app.buttons["Start calibration"].tap()
+        let calibrate = app.buttons["Start calibration"]
+        XCTAssertTrue(calibrate.waitForExistence(timeout: 10), "the practice page should open")
+        calibrate.tap()
         XCTAssertTrue(app.buttons["Go"].waitForExistence(timeout: 20), "calibration should finish")
         app.buttons["Go"].tap()
         // Go → 4 s spoken countdown → ride. Slow CI runners have taken more than 8 s.
