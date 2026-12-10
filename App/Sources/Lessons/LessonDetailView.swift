@@ -15,7 +15,21 @@ struct LessonDetailView: View {
     var body: some View {
         List {
             Section {
-                Text(lesson.summary.current)
+                HStack(alignment: .top, spacing: 14) {
+                    LessonBadge(lesson: lesson, passed: progress.isPassed(lesson), highlighted: true, size: 52)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Image(systemName: Theme.symbol(lesson.track))
+                            Text(lesson.track.title)
+                        }
+                        .font(.caption.weight(.heavy))
+                        .foregroundColor(Theme.color(lesson.track))
+                        Text(lesson.summary.current)
+                            .font(.body.weight(.medium))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.vertical, 6)
             }
 
             if let drill = lesson.drill {
@@ -76,6 +90,41 @@ struct LessonDetailView: View {
             }
         }
         .navigationTitle(lesson.title.current)
+        .safeAreaInset(edge: .bottom) { callToAction }
+    }
+
+    /// Always in reach at the bottom: start the drill, or mark a lesson without one as done.
+    @ViewBuilder private var callToAction: some View {
+        if let drill = lesson.drill {
+            NavigationLink {
+                PracticeView(lesson: lesson, drill: drill)
+            } label: {
+                Label("Practice", systemImage: "figure.skateboarding")
+            }
+            .buttonStyle(.primary)
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+        } else if !progress.isPassed(lesson) {
+            Button {
+                store.add(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
+                Haptics.success()
+            } label: {
+                Label("Mark as done", systemImage: "checkmark.circle")
+            }
+            .buttonStyle(.primary)
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .background(.ultraThinMaterial)
+        } else {
+            // Confirms "Mark as done" where the rider tapped it.
+            Label("Done", systemImage: "checkmark.seal.fill")
+                .font(.headline.weight(.heavy))
+                .foregroundColor(.green)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Capsule().fill(Color.green.opacity(0.14)))
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                .background(.ultraThinMaterial)
+                .transition(.scale.combined(with: .opacity))
+        }
     }
 
     @ViewBuilder private var practice: some View {
@@ -91,19 +140,11 @@ struct LessonDetailView: View {
                 Text("Passes in your last 3 tries: \(progress.recentPasses(lesson)) of \(LessonProgress.required) needed")
                     .font(.footnote).foregroundStyle(.secondary)
             }
-            NavigationLink {
-                PracticeView(lesson: lesson, drill: drill)
-            } label: {
-                Label("Practice", systemImage: "figure.skateboarding").font(.body.bold())
-            }
         } else if progress.isPassed(lesson) {
             Label("Done", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
         } else {
-            Button {
-                store.add(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
-            } label: {
-                Label("Mark as done", systemImage: "checkmark.circle")
-            }
+            Label("No drill to measure: read the steps, try them, then mark the lesson as done.", systemImage: "hand.thumbsup")
+                .foregroundColor(.secondary)
         }
     }
 }

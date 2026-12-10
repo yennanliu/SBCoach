@@ -26,6 +26,8 @@ struct NavStack<Content: View>: View {
 /// A plain closure `NavigationLink` would pop it on iOS 15.
 struct LessonLink<Label: View>: View {
     let lesson: Lesson
+    /// iOS 15 rows show a chevron like a navigation link; cards that draw their own pass false.
+    var chevron = true
     @ViewBuilder let label: () -> Label
     @Environment(\.openLesson) private var openLesson
 
@@ -36,11 +38,13 @@ struct LessonLink<Label: View>: View {
             Button { openLesson(lesson) } label: {
                 HStack {
                     label()
-                    Spacer(minLength: 8)
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundColor(Color(UIColor.tertiaryLabel))
-                        .accessibilityHidden(true)
+                    if chevron {
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundColor(Color(UIColor.tertiaryLabel))
+                            .accessibilityHidden(true)
+                    }
                 }
                 .contentShape(Rectangle())
             }

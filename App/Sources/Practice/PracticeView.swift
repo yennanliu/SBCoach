@@ -52,40 +52,64 @@ struct PracticeView: View {
     // MARK: - Stages
 
     private func ready(_ calibration: Calibration) -> some View {
-        VStack(spacing: 24) {
-            Spacer()
+        VStack(spacing: 20) {
+            Spacer(minLength: 0)
             DrillDemoView(kind: drill.kind, detailed: false)
-            Text(drill.goal.current).font(.title3.bold()).multilineTextAlignment(.center)
-            Text("Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after \(Int(drill.recordingSeconds)) seconds, or as soon as you pass.")
-                .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Image(systemName: "target")
+                Text("Goal").textCase(.uppercase)
+            }
+            .font(.caption.weight(.heavy))
+            .foregroundColor(Theme.sunset)
+            Text(drill.goal.current)
+                .font(.system(.title2, design: .rounded).weight(.heavy))
                 .multilineTextAlignment(.center)
-            Spacer()
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Tap Go, put the phone in place, and start when you hear \"go\". The run ends by itself after \(Int(drill.recordingSeconds)) seconds, or as soon as you pass.")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer(minLength: 0)
             Button {
                 rideTask = Task { await ride(calibration) }
             } label: {
-                Text("Go").frame(maxWidth: .infinity)
+                Label("Go", systemImage: "play.fill")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.primary)
+            .accessibilityLabel(Text("Go"))
         }
         .padding()
     }
 
     private var riding: some View {
         VStack(spacing: 24) {
+            Spacer(minLength: 0)
+            ZStack {
+                GradientRing(progress: min(elapsed / drill.recordingSeconds, 1), lineWidth: 14) {
+                    VStack(spacing: 4) {
+                        Text(verbatim: TimeText.minuteSecond(elapsed))
+                            .font(.system(size: 52, weight: .heavy, design: .rounded).monospacedDigit())
+                        Text("Riding").textCase(.uppercase)
+                            .font(.caption.weight(.heavy))
+                            .foregroundColor(.secondary)
+                    }
+                }
+            }
+            .frame(width: 230, height: 230)
+            .accessibilityElement(children: .combine)
             LiveGauge(session: session)
-                .frame(height: 200)
-            ProgressView(value: min(elapsed / drill.recordingSeconds, 1))
-            Text(verbatim: TimeText.minuteSecond(elapsed))
-                .font(.largeTitle.monospacedDigit())
-            Spacer()
+                .frame(height: 120)
+            Spacer(minLength: 0)
             Button(role: .destructive) {
                 stopRequested = true
             } label: {
-                Text("Stop").frame(maxWidth: .infinity)
+                Label("Stop", systemImage: "stop.fill")
+                    .font(.headline.weight(.heavy))
+                    .frame(maxWidth: .infinity, minHeight: 54)
             }
             .buttonStyle(.bordered)
-            .controlSize(.large)
+            .clipShape(Capsule())
+            .accessibilityLabel(Text("Stop"))
         }
         .padding()
     }
