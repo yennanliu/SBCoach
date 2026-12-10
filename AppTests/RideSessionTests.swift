@@ -1,3 +1,4 @@
+import Foundation
 import SBCoachKit
 import Testing
 @testable import SBCoach
@@ -33,13 +34,28 @@ import Testing
         let recorder = MotionRecorder(simulation: .calibration)
         #expect(recorder.isAvailable, "the Simulator plays a script instead of real sensors")
         recorder.start()
-        try await Task.sleep(for: .milliseconds(500))
+        try await Task.sleep(for: .milliseconds(300))
         let first = recorder.stop()
+        #expect(!first.isEmpty)
+
+        recorder.start()
+        #expect(recorder.samples.isEmpty, "a new recording does not keep the old samples")
+        try await Task.sleep(for: .milliseconds(300))
+        let second = recorder.stop()
+        #expect(try #require(second.first).t == 0, "time restarts at zero")
+    }
+
+    /// The script plays at exactly 100 Hz however late the timer fires, so a stalled main thread
+    /// (slow CI runner) delays samples but leaves no gaps in the ride.
+    @Test func simulatedSamplesHaveNoGapsWhenTheMainThreadStalls() async throws {
+        let recorder = MotionRecorder(simulation: .ride)
         recorder.start()
         try await Task.sleep(for: .milliseconds(200))
-        let second = recorder.stop()
-        #expect(!first.isEmpty && !second.isEmpty)
-        #expect(second.count < first.count, "a new recording does not keep the old samples")
-        #expect(try #require(second.first).t < 0.1, "time restarts at zero")
+        Thread.sleep(forTimeInterval: 0.5)  // block the main thread: no timer ticks
+        try await Task.sleep(for: .milliseconds(200))
+        let samples = recorder.stop()
+        #expect(samples.count >= 80, "\(samples.count) samples")
+        let steps = zip(samples.dropFirst(), samples).map { $0.t - $1.t }
+        #expect(steps.allSatisfy { abs($0 - 1 / MotionRecorder.rateHz) < 1e-9 }, "largest step \(steps.max() ?? 0) s")
     }
 }

@@ -62,11 +62,20 @@ final class MotionRecorder {
         onSample?(sample)
     }
 
+    /// Plays the script at exactly 100 Hz, from t = 0. Each timer tick records every sample due by now:
+    /// when the main thread stalls (a slow CI runner), samples arrive late but none are lost, as with
+    /// CoreMotion, which queues its updates. One sample per tick at the tick's time would leave gaps
+    /// that cut short the turns (heading integration caps each step at 0.1 s).
     private func startSimulation() {
         let start = Date()
+        var next = 0
         let timer = Timer(timeInterval: 1 / Self.rateHz, repeats: true) { [weak self] _ in
             guard let self else { return }
-            record(simulation.sample(at: Date().timeIntervalSince(start)))
+            let elapsed = Date().timeIntervalSince(start)
+            while Double(next) / Self.rateHz <= elapsed {
+                record(simulation.sample(at: Double(next) / Self.rateHz))
+                next += 1
+            }
         }
         // Common mode: keep firing while a list is scrolling.
         RunLoop.main.add(timer, forMode: .common)

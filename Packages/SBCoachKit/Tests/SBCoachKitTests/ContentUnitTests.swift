@@ -22,7 +22,9 @@ func everyDrillKindHasAGoal(kind: DrillSpec.Kind) {
 }
 
 @Test func drillGoalsUseTheirNumbers() {
-    #expect(DrillSpec(kind: .steady, seconds: 7.5, toleranceDeg: 4).goal.en == "Keep the board level (within ±4°) for 7.5 s.")
+    // Numbers follow the device's regional format (7.5 or 7,5), whatever the content language.
+    let seven = 7.5.formatted(.number.precision(.fractionLength(0...1)))
+    #expect(DrillSpec(kind: .steady, seconds: 7.5, toleranceDeg: 4).goal.en == "Keep the board level (within ±4°) for \(seven) s.")
     #expect(DrillSpec(kind: .edgeHold, seconds: 2).goal.en == "Hold one edge for 2 s.")
     #expect(DrillSpec(kind: .edgeHold, seconds: 2, bothEdges: true).goal.en.hasPrefix("Hold the toe edge, then the heel edge"))
     #expect(DrillSpec(kind: .cTurn, reps: 3).goal.en == "Make 3 complete turns (90°+) on one edge.")

@@ -28,9 +28,11 @@ DESTINATION = platform=iOS Simulator,name=$(SIM)
 unit-test: project
 	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachTests -destination "$(DESTINATION)"
 
-# Build the app and run the UI tests on a Simulator
+# Build the app and run the UI tests on a Simulator. Results and screenshots: build/UITests.xcresult
 ui-test: project
-	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachUITests -destination "$(DESTINATION)"
+	rm -rf build/UITests.xcresult
+	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachUITests -destination "$(DESTINATION)" \
+		-resultBundlePath build/UITests.xcresult
 
 # Release build for a real device, unsigned: what CI checks before an archive
 build-release: project

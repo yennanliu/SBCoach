@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import Testing
 @testable import SBCoach
 
@@ -38,11 +39,23 @@ import Testing
         #expect(Bundle.main.localizations.contains("en"))
     }
 
+    /// App Store Connect rejects an app icon with an alpha channel (ITMS-90717), even a fully opaque one.
+    @Test func appIconHasNoAlphaChannel() throws {
+        let url = Self.sourceRoot.appending(path: "App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+        let source = try #require(CGImageSourceCreateWithURL(url as CFURL, nil))
+        let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        #expect(image.width == 1024 && image.height == 1024)
+        #expect([.none, .noneSkipFirst, .noneSkipLast].contains(image.alphaInfo),
+                "AppIcon.png has an alpha channel: regenerate it with scripts/make-icon.swift")
+    }
+
+    /// The repo, read from the Simulator (it can see the Mac's file system).
+    static let sourceRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+
     /// Every UI string in the catalog has a Traditional Chinese translation.
     @Test func everyUIStringIsTranslated() throws {
         // The Simulator can read the source tree, so check the string catalog itself.
-        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "App/Resources/Localizable.xcstrings")
+        let url = Self.sourceRoot.appending(path: "App/Resources/Localizable.xcstrings")
         let catalog = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let strings = try #require(catalog["strings"] as? [String: [String: Any]])
         #expect(strings.count > 50)

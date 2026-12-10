@@ -24,7 +24,8 @@ Apple's rules change every year, so check the linked pages for current details b
 | Screenshots, description, keywords | **missing** | step 4 |
 
 `AppTests/AppBundleTests.swift` checks the bundle ID, version format, motion usage text, privacy
-manifest, icon and translations on every CI run, so they can't quietly break.
+manifest, icon (name, size, no alpha channel) and translations on every CI run, so they can't
+quietly break. It does not check what only App Store Connect sees, such as screenshots or metadata.
 
 ## 2. Join the Apple Developer Program
 
@@ -67,7 +68,8 @@ install expires after 7 days). That is enough for the device smoke test, but not
 ## 4. Create the app in App Store Connect
 
 **Apps → + → New App**: platform iOS, name (must be unique on the store; "SBCoach" may be taken,
-so have a second choice), primary language, bundle ID `app.sbcoach.SBCoach`, and a SKU (any
+so have a second choice), primary language, the bundle ID you registered in step 3
+(`app.sbcoach.SBCoach` unless you had to change it), and a SKU (any
 internal ID, e.g. `sbcoach-ios`).
 
 Then fill in:
@@ -84,10 +86,12 @@ Then fill in:
   both). The lesson summaries in `lessons.json` are a good start.
 - **Screenshots**: Apple requires them for the largest iPhone size it lists (6.9" today); smaller
   sizes are scaled from those. The UI tests already save screenshots (`screenshot(...)` in
-  `UITests/`). Run them on the largest iPhone simulator and pick from `TestResults.xcresult`:
+  `UITests/`). Run them on the largest iPhone simulator, then export the screenshots from the
+  result bundle `make ui-test` writes:
 
   ```sh
-  make ui-test SIM="iPhone 17 Pro Max"   # any current Pro Max
+  make ui-test SIM="iPhone 17 Pro Max"   # any current Pro Max; writes build/UITests.xcresult
+  xcrun xcresulttool export attachments --path build/UITests.xcresult --output-path build/screenshots
   ```
 
 - **App Review information**: a contact, and notes such as: *"No login. The app reads the motion
