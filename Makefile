@@ -1,4 +1,4 @@
-.PHONY: project open test test-docker ui-test clean
+.PHONY: project open test test-docker test-cli unit-test ui-test build-release ci clean
 
 # Generate SBCoach.xcodeproj from project.yml
 project:
@@ -7,7 +7,7 @@ project:
 open: project
 	open SBCoach.xcodeproj
 
-# Unit tests for the core package (macOS, Command Line Tools are enough)
+# Unit and integration tests for the core package (macOS, Command Line Tools are enough)
 test:
 	cd Packages/SBCoachKit && swift test
 
@@ -16,10 +16,31 @@ test-docker:
 	docker run --rm -v "$(CURDIR)/Packages/SBCoachKit:/src" -w /src swift:6.1 \
 		bash -c "swift test --scratch-path /tmp/build"
 
-# Build the app and run the UI tests on a Simulator (SIM="iPhone 16" by default)
+# Smoke test of the sbcoach-analyze command-line tool
+test-cli:
+	scripts/test-cli.sh
+
+# Simulator for the app tests (SIM="iPhone 16" by default)
 SIM ?= iPhone 16
+DESTINATION = platform=iOS Simulator,name=$(SIM)
+
+# App unit and integration tests (AppTests/), hosted in the app on a Simulator
+unit-test: project
+	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachTests -destination "$(DESTINATION)"
+
+# Build the app and run the UI tests on a Simulator. Results and screenshots: build/UITests.xcresult
 ui-test: project
-	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -destination "platform=iOS Simulator,name=$(SIM)"
+	rm -rf build/UITests.xcresult
+	xcodebuild test -project SBCoach.xcodeproj -scheme SBCoach -only-testing:SBCoachUITests -destination "$(DESTINATION)" \
+		-resultBundlePath build/UITests.xcresult
+
+# Release build for a real device, unsigned: what CI checks before an archive
+build-release: project
+	xcodebuild build -project SBCoach.xcodeproj -scheme SBCoach -configuration Release \
+		-destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO
+
+# Everything CI runs, except the slow UI tests
+ci: test test-cli build-release unit-test
 
 clean:
 	rm -rf SBCoach.xcodeproj Packages/SBCoachKit/.build

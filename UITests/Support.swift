@@ -68,14 +68,39 @@ extension XCUIApplication {
         buttons.containing(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
 
-    /// Swipes up until `element` is hittable (at most 20 swipes).
+    /// Scrolls until `element` sits between the navigation bar and the tab bar (at most 20 moves).
     /// Slow swipes: a fast one can fling a row that was just below the screen past the top on small phones.
+    /// `isHittable` alone is not enough: a row left just under the navigation bar counts as hittable, but a
+    /// tap on its centre lands on the bar and does nothing (seen on the iPhone SE in CI). Such a row is
+    /// dragged a little way down instead.
     func scroll(to element: XCUIElement) {
-        var swipes = 0
-        while !element.isHittable && swipes < 20 {
-            swipeUp(velocity: .slow)
-            swipes += 1
+        for _ in 0..<20 {
+            switch position(of: element) {
+            case .visible: return
+            case .underTopBar: nudgeDown()
+            case .belowOrHidden: swipeUp(velocity: .slow)
+            }
         }
+    }
+
+    private enum Position { case visible, underTopBar, belowOrHidden }
+
+    private func position(of element: XCUIElement) -> Position {
+        guard element.exists, element.isHittable else { return .belowOrHidden }
+        let navigationBar = navigationBars.firstMatch
+        let tabBar = tabBars.firstMatch
+        let top = navigationBar.exists ? navigationBar.frame.maxY : 0
+        let bottom = tabBar.exists ? tabBar.frame.minY : windows.firstMatch.frame.maxY
+        let mid = element.frame.midY
+        if mid < top + 8 { return .underTopBar }
+        if mid > bottom - 8 { return .belowOrHidden }
+        return .visible
+    }
+
+    /// Drags the content down by about a fifth of the screen: no fling, so the row stays in view.
+    private func nudgeDown() {
+        let from = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+        from.press(forDuration: 0.1, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)))
     }
 }
 
