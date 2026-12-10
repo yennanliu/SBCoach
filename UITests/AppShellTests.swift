@@ -56,7 +56,10 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(app.button(containing: "This week: 1 of 3 sessions").exists)
         XCTAssertTrue(app.button(containing: "Last: A0").exists)
 
-        app.button(containing: "What transfers to snow").tap()
+        // The guides grid is below the fold on small phones, where it is not created until shown.
+        let snow = app.button(containing: "What transfers to snow")
+        app.scroll(to: snow)
+        snow.tap()
         XCTAssertTrue(app.navigationBars.element.waitForExistence(timeout: 3))
     }
 
