@@ -15,9 +15,6 @@ struct RootView: View {
     var body: some View {
         let language = Language.preferred()
         content
-            .environment(\.locale, Locale(identifier: language.localeIdentifier))
-            // Content text (`.current`) is read when a view is built, so rebuild everything in the new language.
-            .id(language)
             .alert("Your practice history couldn't be saved", isPresented: Binding(
                 get: { store.saveError != nil }, set: { if !$0 { store.saveError = nil } }
             )) {
@@ -25,6 +22,10 @@ struct RootView: View {
             } message: {
                 Text("The run is kept until the app closes and will be saved with the next one. Check that your iPhone has free space. (\(store.saveError ?? ""))")
             }
+            // After the alert, so the alert is in the chosen language too.
+            .environment(\.locale, Locale(identifier: language.localeIdentifier))
+            // Content text (`.current`) is read when a view is built, so rebuild everything in the new language.
+            .id(language)
             .onChange(of: languageChoice) { _ in
                 if remindersOn {
                     Task { await PracticeReminders.schedule(minutesAfterMidnight: reminderMinutes) }

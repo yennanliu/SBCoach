@@ -92,14 +92,14 @@ struct EdgeChart: View {
             HStack {
                 Text(verbatim: "\(Int(y.lowerBound.rounded()))° … \(Int(y.upperBound.rounded()))°")
                 Spacer()
-                Text(verbatim: "\(Int((t1 - t0).rounded())) s")
+                Text(verbatim: "\(Int(ride.duration.rounded())) s")
             }
             .font(.caption2.monospacedDigit())
             .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Edge angle"))
-        .accessibilityValue(Text("From \(Int(rolls.min()?.rounded() ?? 0))° to \(Int(rolls.max()?.rounded() ?? 0))° over \(Int((t1 - t0).rounded())) seconds, \(ride.edgeChanges.count) edge changes"))
+        .accessibilityValue(Text("From \(Int(rolls.min()?.rounded() ?? 0))° to \(Int(rolls.max()?.rounded() ?? 0))° over \(Int(ride.duration.rounded())) seconds, \(ride.edgeChanges.count) edge changes"))
     }
 }
 
