@@ -27,6 +27,16 @@
         }
       }
     },
+    "%lld edge changes over %lld seconds" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$lld 秒內換刃 %1$lld 次"
+          }
+        }
+      }
+    },
     "%lld min" : {
       "localizations" : {
         "zh-Hant" : {
@@ -329,6 +339,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自由滑行"
+          }
+        }
+      }
+    },
+    "From %lld° to %lld° over %lld seconds, %lld edge changes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld° 到 %2$lld°，共 %3$lld 秒，換刃 %4$lld 次"
           }
         }
       }

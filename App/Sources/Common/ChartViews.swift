@@ -99,6 +99,7 @@ struct EdgeChart: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Edge angle"))
+        .accessibilityValue(Text("From \(Int(rolls.min()?.rounded() ?? 0))° to \(Int(rolls.max()?.rounded() ?? 0))° over \(Int((t1 - t0).rounded())) seconds, \(ride.edgeChanges.count) edge changes"))
     }
 }
 
@@ -121,5 +122,6 @@ struct PathChart: View {
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Turn path"))
+        .accessibilityValue(Text("\(ride.edgeChanges.count) edge changes over \(Int(ride.duration.rounded())) seconds"))
     }
 }

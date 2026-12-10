@@ -105,11 +105,12 @@ struct PracticeView: View {
         session.start(calibration: calibration, profile: profile)
         stage = .riding(calibration)
 
-        let start = Date()
+        // Uptime is monotonic: a wall-clock change mid-run cannot shorten or stretch the recording.
+        let start = ProcessInfo.processInfo.systemUptime
         var checks = 0
         while !Task.isCancelled && !stopRequested && elapsed < drill.recordingSeconds {
             try? await Task.sleep(seconds: 0.5)
-            elapsed = Date().timeIntervalSince(start)
+            elapsed = ProcessInfo.processInfo.systemUptime - start
             // Every 2 s, check whether the drill is already passed.
             checks += 1
             if checks % 4 == 0,
