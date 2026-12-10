@@ -7,6 +7,7 @@ Snowboard Coach: learn skateboard basics, then train snowboard fundamentals (edg
 - S-turn improvement plan: [EN](doc/plan-s-turn-en.md) · [繁中](doc/plan-s-turn-zh-tw.md)
 - TestFlight checklist: [EN / 繁中](doc/testflight-checklist.md)
 - Shipping on iOS (developer account, signing, TestFlight, App Store, CI): [EN](doc/ios-onboarding.md)
+- 在自己的 iPhone 上測試（MacBook + VS Code）與上架 App Store：[繁中](doc/device-and-app-store-zh-tw.md)
 
 ## What V1 does
 
@@ -41,6 +42,7 @@ make test-cli      # smoke test of the sbcoach-analyze tool
 make unit-test     # app unit and integration tests on a Simulator (SIM="iPhone 17")
 make ui-test       # UI tests on a Simulator
 make build-release # unsigned Release build for a device
+make device TEAM=<Team ID> DEVICE=<UDID>   # build, install and launch on your iPhone (iOS 17+)
 make ci            # everything CI runs except the UI tests
 ```
 
