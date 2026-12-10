@@ -9,14 +9,15 @@ struct OnboardingView: View {
         NavStack {
             Form {
                 Section {
-                    VStack(alignment: .leading, spacing: 8) {
+                    HeroCard {
                         Image(systemName: "figure.skateboarding")
-                            .font(.system(size: 44))
-                            .foregroundStyle(.tint)
+                            .font(.system(size: 40, weight: .bold))
                             .accessibilityHidden(true)
                         Text("Learn to ride a skateboard, then train your snowboard turns on it. Your iPhone measures your edges and turns.")
+                            .font(.system(.title3, design: .rounded).weight(.bold))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.vertical, 8)
+                    .cardRow()
                 }
                 ProfileForm()
                 Section {
@@ -25,9 +26,9 @@ struct OnboardingView: View {
                 }
                 Section {
                     Button("Start", action: onDone)
-                        .frame(maxWidth: .infinity)
-                        .font(.body.bold())
+                        .buttonStyle(.primary)
                         .disabled(!acceptedSafety)
+                        .cardRow()
                 }
             }
             .navigationTitle("Welcome to SBCoach")

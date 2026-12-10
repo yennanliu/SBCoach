@@ -47,6 +47,16 @@
         }
       }
     },
+    "%lld of %lld passed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通過 %1$lld 個，共 %2$lld 個"
+          }
+        }
+      }
+    },
     "%lld°" : {
       "shouldTranslate" : false
     },
@@ -283,6 +293,16 @@
         }
       }
     },
+    "Extra practice" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加強練習"
+          }
+        }
+      }
+    },
     "Film yourself" : {
       "localizations" : {
         "zh-Hant" : {
@@ -439,6 +459,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開始"
+          }
+        }
+      }
+    },
+    "Goal" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目標"
           }
         }
       }
@@ -663,6 +693,16 @@
         }
       }
     },
+    "Lessons passed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已通過課程"
+          }
+        }
+      }
+    },
     "Longboard" : {
       "localizations" : {
         "zh-Hant" : {
@@ -729,6 +769,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下一課"
+          }
+        }
+      }
+    },
+    "No drill to measure: read the steps, try them, then mark the lesson as done." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這課沒有可測量的練習：閱讀步驟、實際試試看，再標記為完成。"
           }
         }
       }
@@ -1093,6 +1143,16 @@
         }
       }
     },
+    "Riding" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑行中"
+          }
+        }
+      }
+    },
     "SBCoach" : {
       "shouldTranslate" : false
     },
@@ -1262,6 +1322,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開始校正"
+          }
+        }
+      }
+    },
+    "Start lesson" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始上課"
           }
         }
       }
@@ -1672,6 +1742,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持不動時你有晃動。請盡量站穩、保持水平。"
+          }
+        }
+      }
+    },
+    "Your last run" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次練習"
           }
         }
       }

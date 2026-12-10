@@ -18,11 +18,11 @@ struct ResultsView: View {
             Section {
                 HStack(spacing: 20) {
                     ScoreRing(score: result.score, passed: result.passed)
-                        .frame(width: 96, height: 96)
+                        .frame(width: 108, height: 108)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(result.passed ? "Passed" : "Keep practicing")
-                            .font(.title2.bold())
-                            .foregroundStyle(result.passed ? .green : .primary)
+                            .font(.system(.title, design: .rounded).weight(.heavy))
+                            .foregroundColor(result.passed ? .green : Theme.sunset)
                         Text("Passes in your last 3 tries: \(progress.recentPasses(lesson)) of \(LessonProgress.required) needed")
                             .font(.subheadline).foregroundStyle(.secondary)
                         if progress.isPassed(lesson) {
@@ -35,7 +35,18 @@ struct ResultsView: View {
             }
 
             Section("Focus on") {
-                Label(result.tip.text.current, systemImage: result.passed ? "hand.thumbsup.fill" : "lightbulb.fill")
+                HStack(alignment: .top, spacing: 14) {
+                    Image(systemName: result.passed ? "hand.thumbsup.fill" : "lightbulb.fill")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(result.passed ? AnyShapeStyle(Color.green) : AnyShapeStyle(Theme.gradient)))
+                    Text(result.tip.text.current)
+                        .font(.body.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.vertical, 4)
+                .accessibilityElement(children: .combine)
             }
 
             Section("Details") {
@@ -62,10 +73,19 @@ struct ResultsView: View {
             }
 
             Section {
-                Button("Try again", action: onTryAgain)
+                Button(action: onTryAgain) {
+                    Label("Try again", systemImage: "arrow.counterclockwise")
+                }
+                .buttonStyle(.primary)
+                .accessibilityLabel(Text("Try again"))
+                .cardRow()
                 Button("Done") { dismiss() }
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .cardRow()
             }
         }
+        .onAppear { if result.passed { Haptics.success() } }
     }
 }
 
@@ -75,14 +95,36 @@ private struct ScoreRing: View {
 
     var body: some View {
         ZStack {
-            Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 10)
-            Circle()
-                .trim(from: 0, to: CGFloat(score) / 100)
-                .stroke(passed ? Color.green : Color.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            Text("\(score)").font(.title.bold().monospacedDigit())
+            if passed { Sparkles() }
+            GradientRing(progress: Double(score) / 100, lineWidth: 12,
+                         colors: passed ? [.green, .mint] : [Theme.sunrise, Theme.sunset]) {
+                Text("\(score)").font(.system(size: 38, weight: .heavy, design: .rounded).monospacedDigit())
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Score \(score) of 100"))
+    }
+}
+
+/// A burst of small stars around the score ring on a pass. Still when Reduce Motion is on.
+private struct Sparkles: View {
+    @State private var burst = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<8, id: \.self) { i in
+                Image(systemName: "sparkle")
+                    .font(.system(size: i % 2 == 0 ? 14 : 10, weight: .bold))
+                    .foregroundColor(i % 2 == 0 ? Theme.sunrise : .green)
+                    .offset(y: burst ? -72 : -30)
+                    .rotationEffect(.degrees(Double(i) * 45))
+                    .opacity(burst ? 0.9 : 0)
+            }
+        }
+        .accessibilityHidden(true)
+        .onAppear {
+            if reduceMotion { burst = true } else { withAnimation(.spring(response: 0.7, dampingFraction: 0.55).delay(0.3)) { burst = true } }
+        }
     }
 }

@@ -16,7 +16,8 @@ struct LessonListView: View {
                 }
             }
             ForEach(Lesson.Track.allCases, id: \.self) { track in
-                Section(track.title) {
+                Section {
+                    TrackHeader(track: track, progress: progress, catalog: catalog)
                     if track == .snowboard {
                         NavigationLink {
                             SnowGuideView()
@@ -34,6 +35,8 @@ struct LessonListView: View {
                             LessonRow(lesson: lesson, passed: progress.isPassed(lesson), isNext: progress.current == lesson)
                         }
                     }
+                } header: {
+                    Text(track.title)
                 }
             }
         }
@@ -49,31 +52,56 @@ private struct LessonRow: View {
     let isNext: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
-            Text(lesson.id)
-                .font(.caption.monospaced().bold())
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(Color.accentColor.opacity(0.15)))
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: 14) {
+            LessonBadge(lesson: lesson, passed: passed, highlighted: isNext)
+            VStack(alignment: .leading, spacing: 3) {
                 Text(lesson.title.current).font(.headline)
-                Text(lesson.summary.current).font(.subheadline).foregroundStyle(.secondary)
+                Text(lesson.summary.current).font(.subheadline).foregroundColor(.secondary)
+                if lesson.isOptional {
+                    Text("Extra practice").font(.caption.weight(.semibold)).foregroundColor(Theme.color(lesson.track))
+                }
             }
-            Spacer()
-            statusIcon
+            Spacer(minLength: 4)
+            if passed {
+                Image(systemName: "checkmark.seal.fill").foregroundColor(.green).font(.title3)
+                    .accessibilityLabel("Passed")
+            } else if isNext {
+                Pill(text: "Next")
+            }
         }
+        .padding(.vertical, 4)
     }
+}
 
-    @ViewBuilder private var statusIcon: some View {
-        if passed {
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                .accessibilityLabel("Passed")
-        } else if isNext {
-            Text("Next")
-                .font(.caption.bold())
-                .padding(.horizontal, 8).padding(.vertical, 2)
-                .background(Capsule().fill(Color.accentColor.opacity(0.15)))
-                .foregroundStyle(.tint)
+/// Track progress at the top of each section: icon, "3 of 8 passed" and a gradient bar.
+private struct TrackHeader: View {
+    let track: Lesson.Track
+    let progress: LessonProgress
+    let catalog: LessonCatalog
+
+    var body: some View {
+        let lessons = catalog.lessons(in: track).filter { !$0.isOptional }
+        let passed = lessons.filter(progress.isPassed).count
+        HStack(spacing: 14) {
+            Image(systemName: Theme.symbol(track))
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(.white)
+                .frame(width: 44, height: 44)
+                .background(RoundedRectangle(cornerRadius: 13, style: .continuous).fill(Theme.color(track)))
+            VStack(alignment: .leading, spacing: 6) {
+                Text("\(passed) of \(lessons.count) passed").font(.subheadline.weight(.bold))
+                GeometryReader { geometry in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.secondary.opacity(0.15))
+                        Capsule().fill(Theme.gradient)
+                            .frame(width: geometry.size.width * CGFloat(lessons.isEmpty ? 0 : Double(passed) / Double(lessons.count)))
+                    }
+                }
+                .frame(height: 8)
+            }
         }
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
     }
 }
 
