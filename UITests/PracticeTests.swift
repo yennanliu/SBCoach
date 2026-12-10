@@ -51,6 +51,9 @@ final class PracticeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Passed"].exists, "scripted S-turns should pass B6")
         XCTAssertTrue(app.staticTexts["Linked turns"].exists)
         screenshot("S-turn results")
+        let path = app.text(ignoringCase: "Turn path")
+        app.scroll(to: path)
+        screenshot("S-turn charts")
 
         // Self-check: the phone agrees the arcs were even; the rider adds one answer of their own.
         let knees = app.switches["My knees stayed bent and soft."]

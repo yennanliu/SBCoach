@@ -1,17 +1,15 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 struct LessonDetailView: View {
     let lesson: Lesson
 
-    @Environment(\.modelContext) private var context
-    @Query private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
     @AppStorage(SettingsKey.board) private var board: BoardType = .surfskate
     @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
 
     private var progress: LessonProgress {
-        LessonProgress(catalog: .bundled, attempts: attempts.map(\.outcome))
+        LessonProgress(catalog: .bundled, attempts: store.outcomes)
     }
 
     var body: some View {
@@ -96,14 +94,13 @@ struct LessonDetailView: View {
             NavigationLink {
                 PracticeView(lesson: lesson, drill: drill)
             } label: {
-                Label("Practice", systemImage: "figure.skateboarding").bold()
+                Label("Practice", systemImage: "figure.skateboarding").font(.body.bold())
             }
         } else if progress.isPassed(lesson) {
             Label("Done", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
         } else {
             Button {
-                context.insert(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
-                try? context.save()  // don't rely on autosave: the app may be closed right after
+                store.add(AttemptRecord(lessonId: lesson.id, passed: true, board: board, mount: mount))
             } label: {
                 Label("Mark as done", systemImage: "checkmark.circle")
             }
@@ -114,7 +111,7 @@ struct LessonDetailView: View {
 /// Curated videos when online; otherwise (or when none are curated yet) a YouTube search link.
 private struct LessonVideos: View {
     let lesson: Lesson
-    private let connectivity = Connectivity.shared
+    @ObservedObject private var connectivity = Connectivity.shared
 
     var body: some View {
         if !connectivity.isOnline {
@@ -125,7 +122,7 @@ private struct LessonVideos: View {
                 VStack(alignment: .leading, spacing: 4) {
                     YouTubePlayerView(video: video)
                         .aspectRatio(16 / 9, contentMode: .fit)
-                        .clipShape(.rect(cornerRadius: 8))
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     Text(video.channel).font(.caption).foregroundStyle(.secondary)
                 }
                 .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))

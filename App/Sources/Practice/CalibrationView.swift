@@ -11,6 +11,7 @@ struct CalibrationView: View {
     }
 
     @State private var phase = Phase.intro
+    /// In `@State`, not observed: this screen only starts and stops it.
     @State private var recorder = MotionRecorder(simulation: .calibration)
 
     var body: some View {
@@ -19,7 +20,7 @@ struct CalibrationView: View {
             Image(systemName: symbol)
                 .font(.system(size: 64))
                 .foregroundStyle(.tint)
-                .symbolEffect(.pulse, isActive: phase != .intro)
+                .pulsing(phase != .intro)
             Text(title).font(.title2.bold()).multilineTextAlignment(.center)
             Text(detail).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Spacer()
@@ -47,17 +48,17 @@ struct CalibrationView: View {
     private func run() async {
         phase = .getReady
         Speaker.shared.say(Prompt.getReady)
-        try? await Task.sleep(for: .seconds(5))
+        try? await Task.sleep(seconds: 5)
 
         phase = .still
         Speaker.shared.say(Prompt.standStill)
         recorder.start()
-        try? await Task.sleep(for: .seconds(3.5))
+        try? await Task.sleep(seconds: 3.5)
         let stillCount = recorder.samples.count
 
         phase = .lean
         Speaker.shared.say(Prompt.leanToes)
-        try? await Task.sleep(for: .seconds(3))
+        try? await Task.sleep(seconds: 3)
         let all = recorder.stop()
 
         // Skip the first half second of each step: the rider is still settling.

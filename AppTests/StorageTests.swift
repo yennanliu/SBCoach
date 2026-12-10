@@ -1,6 +1,5 @@
 import Foundation
 import SBCoachKit
-import SwiftData
 import Testing
 @testable import SBCoach
 
@@ -25,31 +24,60 @@ import Testing
     }
 }
 
-@MainActor
-@Suite struct AttemptRecordTests {
-    let container: ModelContainer
+@Suite struct AttemptStoreTests {
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent("attempts-\(UUID()).json")
 
-    init() throws {
-        container = try ModelContainer(for: AttemptRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-    }
+    @Test func savesAndReloadsAttempts() throws {
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = AttemptStore(file: file)
+        #expect(store.attempts.isEmpty, "no file yet: no attempts")
 
-    @Test func storesAndFetchesAttempts() throws {
-        let context = container.mainContext
-        let record = AttemptRecord(lessonId: "B6", passed: true, score: 92, board: .regular, mount: .board, csvFileName: "x.csv")
-        record.selfCheck = [SelfCheckItem.allCases[0].rawValue]
-        context.insert(record)
-        context.insert(AttemptRecord(lessonId: "A0", passed: true, board: .surfskate, mount: .pocket))
-        try context.save()
+        let early = AttemptRecord(lessonId: "A0", date: Date(timeIntervalSince1970: 1_000), passed: true,
+                                  board: .surfskate, mount: .pocket)
+        let late = AttemptRecord(lessonId: "B6", date: Date(timeIntervalSince1970: 2_000), passed: true, score: 92,
+                                 board: .regular, mount: .board, csvFileName: "x.csv")
+        store.add(early)
+        store.add(late)
+        #expect(store.attempts.map(\.lessonId) == ["B6", "A0"], "newest first")
+        store.setSelfCheck([SelfCheckItem.allCases[1].rawValue, SelfCheckItem.allCases[0].rawValue], for: late.id)
 
-        let fetched = try context.fetch(FetchDescriptor<AttemptRecord>(sortBy: [SortDescriptor(\.lessonId)]))
-        #expect(fetched.map(\.lessonId) == ["A0", "B6"])
-        let b6 = fetched[1]
+        // A new store reads the same file: what the app sees after a relaunch.
+        let reloaded = AttemptStore(file: file)
+        #expect(reloaded.attempts.map(\.id) == [late.id, early.id])
+        let b6 = try #require(reloaded.record(late.id))
         #expect(b6.score == 92 && b6.passed)
         #expect(BoardType(rawValue: b6.boardRaw) == .regular)
         #expect(MountMode(rawValue: b6.mountRaw) == .board)
         #expect(b6.csvFileName == "x.csv")
-        #expect(b6.selfCheck == [SelfCheckItem.allCases[0].rawValue])
-        #expect(fetched[0].score == nil, "mark as done has no score")
+        #expect(b6.selfCheck == [SelfCheckItem.allCases[0].rawValue, SelfCheckItem.allCases[1].rawValue],
+                "answers are kept in self-check order")
+        #expect(reloaded.record(early.id)?.score == nil, "mark as done has no score")
+    }
+
+    @Test func olderAttemptsAddedLaterStaySorted() {
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = AttemptStore(file: file)
+        for (id, seconds) in [("A", 3_000.0), ("B", 1_000), ("C", 2_000)] {
+            store.add(AttemptRecord(lessonId: id, date: Date(timeIntervalSince1970: seconds), passed: false,
+                                    board: .surfskate, mount: .pocket))
+        }
+        #expect(store.attempts.map(\.lessonId) == ["A", "C", "B"])
+    }
+
+    @Test func aDamagedFileStartsEmptyInsteadOfCrashing() throws {
+        defer { try? FileManager.default.removeItem(at: file) }
+        try Data("not json".utf8).write(to: file)
+        let store = AttemptStore(file: file)
+        #expect(store.attempts.isEmpty)
+        store.add(AttemptRecord(lessonId: "A0", passed: true, board: .surfskate, mount: .pocket))
+        #expect(AttemptStore(file: file).attempts.count == 1, "the next save replaces the damaged file")
+    }
+
+    @Test func selfCheckForAnUnknownAttemptIsIgnored() {
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = AttemptStore(file: file)
+        store.setSelfCheck(["x"], for: UUID())
+        #expect(store.attempts.isEmpty)
     }
 
     /// The app's records drive lesson unlocking through `outcome`.

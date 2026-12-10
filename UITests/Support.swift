@@ -7,6 +7,11 @@ extension XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "en" ? "en_US" : "zh_TW"] + arguments
+        // TEST_RUNNER_SBCOACH_LEGACY_NAV=1 xcodebuild test …: run the app with the iOS 15 navigation.
+        if ProcessInfo.processInfo.environment["SBCOACH_LEGACY_NAV"] == "1" {
+            app.launchArguments += ["-legacyNavigation", "YES"]
+            print("SBCoach UI test: launching with the iOS 15 navigation (-legacyNavigation YES)")
+        }
         app.launch()
         return app
     }

@@ -39,7 +39,7 @@ struct SensorCheckView: View {
                 .disabled(isRecording)
                 Button(isRecording ? "Stop and save CSV" : "Record") { toggleRecording(calibration) }
                 if let savedFile {
-                    ShareLink(item: savedFile) { Label(savedFile.lastPathComponent, systemImage: "square.and.arrow.up") }
+                    ShareButton(url: savedFile) { Label(savedFile.lastPathComponent, systemImage: "square.and.arrow.up") }
                 }
                 if let saveError {
                     Text(saveError).foregroundStyle(.red)
@@ -84,7 +84,7 @@ struct SensorCheckView: View {
 
 /// The live gauge and numbers: the only part of Sensor check that changes with every sample.
 private struct LiveReadings: View {
-    let session: RideSession
+    @ObservedObject var session: RideSession
 
     var body: some View {
         let sample = session.latest
@@ -94,9 +94,9 @@ private struct LiveReadings: View {
                 .listRowInsets(EdgeInsets())
         }
         Section {
-            LabeledContent("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
-            LabeledContent("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
-            LabeledContent("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
+            ValueRow("Edge angle", value: (sample?.roll ?? 0).formatted(.number.precision(.fractionLength(1))) + "°")
+            ValueRow("Turning", value: (sample?.yawRate ?? 0).formatted(.number.precision(.fractionLength(0))) + "°/s")
+            ValueRow("Heading", value: (sample?.heading ?? 0).formatted(.number.precision(.fractionLength(0))) + "°")
         }
     }
 }
@@ -125,7 +125,7 @@ struct EdgeGauge: View {
     var body: some View {
         VStack(spacing: 12) {
             Capsule()
-                .fill(edge.color.gradient)
+                .fill(LinearGradient(colors: [edge.color.opacity(0.75), edge.color], startPoint: .top, endPoint: .bottom))
                 .frame(width: 200, height: 14)
                 .rotationEffect(.degrees(-roll))
                 .animation(.easeOut(duration: 0.1), value: roll)

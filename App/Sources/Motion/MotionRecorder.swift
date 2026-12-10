@@ -1,23 +1,22 @@
+import Combine
 import CoreMotion
-import Observation
 import SBCoachKit
 
 /// Records CoreMotion `deviceMotion` at 100 Hz as `RawSample`s.
 /// In the Simulator (no motion sensors) it plays a `SimulatedMotion` script instead.
-@Observable
-final class MotionRecorder {
+final class MotionRecorder: ObservableObject {
     static let rateHz = 100.0
 
-    private(set) var isRunning = false
+    @Published private(set) var isRunning = false
     /// Everything recorded since `start()`. Not observed: it changes 100 times a second.
-    @ObservationIgnored private(set) var samples: [RawSample] = []
+    private(set) var samples: [RawSample] = []
     /// Called on the main queue for every sample.
-    @ObservationIgnored var onSample: ((RawSample) -> Void)?
+    var onSample: ((RawSample) -> Void)?
 
-    @ObservationIgnored private let manager = CMMotionManager()
-    @ObservationIgnored private var startTimestamp: TimeInterval?
-    @ObservationIgnored private let simulation: SimulatedMotion
-    @ObservationIgnored private var simulationTimer: Timer?
+    private let manager = CMMotionManager()
+    private var startTimestamp: TimeInterval?
+    private let simulation: SimulatedMotion
+    private var simulationTimer: Timer?
 
     init(simulation: SimulatedMotion = .ride) {
         self.simulation = simulation

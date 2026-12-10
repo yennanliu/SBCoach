@@ -1,21 +1,22 @@
-import Observation
+import Combine
 import SBCoachKit
 
 /// A calibrated recording: raw samples in, board samples (edge angle, turning) and edges out, live.
-@Observable
-final class RideSession {
+/// Views that show the live readings observe it (`@ObservedObject`); screens that only start and stop it
+/// keep it in `@State`, so they don't redraw ~20 times a second.
+final class RideSession: ObservableObject {
     let recorder = MotionRecorder()
     /// Latest board reading, updated ~20 times a second for the UI.
-    private(set) var latest: BoardSample?
+    @Published private(set) var latest: BoardSample?
     /// Current edge, using the same thresholds as the scoring.
-    private(set) var edge: BoardEdge = .flat
+    @Published private(set) var edge: BoardEdge = .flat
 
-    @ObservationIgnored private(set) var boardSamples: [BoardSample] = []
-    @ObservationIgnored private(set) var profile: BoardProfile?
+    private(set) var boardSamples: [BoardSample] = []
+    private(set) var profile: BoardProfile?
     /// Called when the rider gets onto an edge (not when returning to flat).
-    @ObservationIgnored var onEdge: ((BoardEdge) -> Void)?
-    @ObservationIgnored private var processor: MotionProcessor?
-    @ObservationIgnored private var edges: EdgeStateMachine?
+    var onEdge: ((BoardEdge) -> Void)?
+    private var processor: MotionProcessor?
+    private var edges: EdgeStateMachine?
 
     var isRunning: Bool { recorder.isRunning }
 

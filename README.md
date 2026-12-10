@@ -31,7 +31,7 @@ All the logic lives in `SBCoachKit`, which has no iOS-only dependencies, so it b
 
 ## Develop
 
-Requirements: Xcode 16+ (Swift 6 toolchain, iOS 17+ SDK) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+The app runs on iOS 15 and later (iPhone 6s and newer). To build: Xcode 16+ (Swift 6 toolchain) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```sh
 make open          # generate SBCoach.xcodeproj and open it in Xcode

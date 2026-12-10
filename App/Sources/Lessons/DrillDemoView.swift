@@ -62,12 +62,12 @@ struct StepDemoView: View {
                 Image(systemName: symbol)
                     .font(.system(size: 34))
                     .foregroundStyle(.tint)
-                    .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
+                    .pulsing(!reduceMotion)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(.tint.opacity(0.06), in: .rect(cornerRadius: 12))
+                    .background(.tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else if step == .feet {
                 StanceDiagram(mirrored: stance == .goofy)
-                    .background(.tint.opacity(0.06), in: .rect(cornerRadius: 12))
+                    .background(.tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else {
                 let demo = DrillDemo(step: step)
                 TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { context in
@@ -102,7 +102,7 @@ private struct DemoPanels: View {
         VStack(spacing: 4) {
             content()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(.tint.opacity(0.06), in: .rect(cornerRadius: 12))
+                .background(.tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             if captions {
                 Text(title).font(.caption).foregroundStyle(.secondary)
             }
@@ -166,7 +166,7 @@ struct StanceGuideView: View {
         VStack(alignment: .leading, spacing: 10) {
             StanceDiagram(mirrored: stance == .goofy, labelled: true)
                 .frame(height: 150)
-                .background(.tint.opacity(0.06), in: .rect(cornerRadius: 12))
+                .background(.tint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             ForEach(StanceGuide.points, id: \.self) { point in
                 Label(point.current, systemImage: "checkmark.circle")
                     .font(.footnote)
@@ -241,11 +241,11 @@ struct StanceDiagram: View {
             span.move(to: CGPoint(x: x(StanceGuide.backFoot), y: y))
             span.addLine(to: CGPoint(x: x(StanceGuide.frontFoot), y: y))
             context.stroke(span, with: .color(.secondary), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
-            context.draw(Text("Shoulder width").font(.caption2).foregroundStyle(.secondary),
+            context.draw(Text("Shoulder width").font(.caption2).foregroundColor(.secondary),
                          at: CGPoint(x: center.x, y: y + 10))
-            context.draw(Text("Nose").font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x(1.06), y: center.y))
-            context.draw(Text("Tail").font(.caption2).foregroundStyle(.secondary), at: CGPoint(x: x(-0.06), y: center.y))
-            context.draw(Text("Toe edge").font(.caption2).foregroundStyle(.secondary),
+            context.draw(Text("Nose").font(.caption2).foregroundColor(.secondary), at: CGPoint(x: x(1.06), y: center.y))
+            context.draw(Text("Tail").font(.caption2).foregroundColor(.secondary), at: CGPoint(x: x(-0.06), y: center.y))
+            context.draw(Text("Toe edge").font(.caption2).foregroundColor(.secondary),
                          at: CGPoint(x: center.x, y: center.y + width * 0.5 + 9))
         }
     }

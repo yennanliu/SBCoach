@@ -6,7 +6,7 @@
 |---|---|
 | Status | Draft v0.1 |
 | Date | 2026-12-07 |
-| Platform | iOS 17+ (SwiftUI) |
+| Platform | iOS 15+ (SwiftUI), iPhone 6s and newer |
 | Other language | [繁體中文版](./design-doc-zh-tw.md) |
 
 ---
@@ -238,7 +238,7 @@ flowchart LR
     Camera --> Pose[Pose Extractor<br/>Vision body pose]
     Pose --> Engine
     Engine --> Feedback[Feedback<br/>voice · haptics · charts]
-    Engine --> Store[(SwiftData<br/>sessions · metrics · raw data)]
+    Engine --> Store[(JSON file<br/>sessions · metrics · raw data)]
     Store -. optional .-> Coach[Coach Service<br/>backend proxy → LLM API]
     Coach --> UI
 ```
@@ -252,7 +252,7 @@ flowchart LR
 | Analysis | Filtering, edge FSM, turn/event detection, scores | Accelerate (vDSP) optional |
 | Pose (v2) | Joint extraction & posture metrics | Vision |
 | Feedback | Real-time voice cues, haptics, post-run charts | AVSpeechSynthesizer, Swift Charts |
-| Storage | Sessions, metrics, raw samples (for future ML) | SwiftData |
+| Storage | Sessions, metrics, raw samples (for future ML) | JSON file (`AttemptStore`) + CSV files; SwiftData would need iOS 17 |
 | Coach (v3) | Natural-language summary | URLSession → own backend → LLM |
 
 ### Data model (simplified)

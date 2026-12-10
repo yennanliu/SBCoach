@@ -1,14 +1,13 @@
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// "How did it feel?": the rider's yes/no answers, saved with the attempt.
 /// Where the phone measured the same thing, its answer is shown too, so the rider sees where they disagree.
 struct SelfCheckSection: View {
-    let record: AttemptRecord
+    let recordID: AttemptRecord.ID
     let result: DrillResult
 
-    @Environment(\.modelContext) private var context
+    @EnvironmentObject private var store: AttemptStore
 
     var body: some View {
         Section {
@@ -36,17 +35,16 @@ struct SelfCheckSection: View {
     }
 
     private func isOn(_ item: SelfCheckItem) -> Bool {
-        record.selfCheck?.contains(item.rawValue) ?? false
+        store.record(recordID)?.selfCheck?.contains(item.rawValue) ?? false
     }
 
     private func binding(_ item: SelfCheckItem) -> Binding<Bool> {
         Binding {
             isOn(item)
         } set: { on in
-            var answers = Set(record.selfCheck ?? [])
+            var answers = Set(store.record(recordID)?.selfCheck ?? [])
             if on { answers.insert(item.rawValue) } else { answers.remove(item.rawValue) }
-            record.selfCheck = SelfCheckItem.allCases.map(\.rawValue).filter(answers.contains)
-            try? context.save()
+            store.setSelfCheck(answers, for: recordID)
         }
     }
 }

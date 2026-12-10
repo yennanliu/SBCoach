@@ -6,7 +6,7 @@ struct OnboardingView: View {
     @State private var acceptedSafety = false
 
     var body: some View {
-        NavigationStack {
+        NavStack {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
@@ -26,7 +26,7 @@ struct OnboardingView: View {
                 Section {
                     Button("Start", action: onDone)
                         .frame(maxWidth: .infinity)
-                        .bold()
+                        .font(.body.bold())
                         .disabled(!acceptedSafety)
                 }
             }

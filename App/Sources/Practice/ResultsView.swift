@@ -1,6 +1,4 @@
-import Charts
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// Score, the one thing to fix, the numbers, the edge-angle chart and the turn path.
@@ -10,12 +8,12 @@ struct ResultsView: View {
     let onTryAgain: () -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @Query private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
 
     private var result: DrillResult { outcome.result }
 
     var body: some View {
-        let progress = LessonProgress(catalog: .bundled, attempts: attempts.map(\.outcome))
+        let progress = LessonProgress(catalog: .bundled, attempts: store.outcomes)
         List {
             Section {
                 HStack(spacing: 20) {
@@ -42,9 +40,8 @@ struct ResultsView: View {
 
             Section("Details") {
                 ForEach(Array(result.metrics.enumerated()), id: \.offset) { _, metric in
-                    LabeledContent(metric.name.current) {
-                        Text(metric.formatted).monospacedDigit()
-                    }
+                    ValueRow(verbatim: metric.name.current, value: metric.formatted)
+                        .monospacedDigit()
                 }
             }
 
@@ -61,7 +58,7 @@ struct ResultsView: View {
             }
 
             if lesson.track == .snowboard {
-                SelfCheckSection(record: outcome.record, result: result)
+                SelfCheckSection(recordID: outcome.recordID, result: result)
             }
 
             Section {
@@ -78,7 +75,7 @@ private struct ScoreRing: View {
 
     var body: some View {
         ZStack {
-            Circle().stroke(.quaternary, lineWidth: 10)
+            Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 10)
             Circle()
                 .trim(from: 0, to: CGFloat(score) / 100)
                 .stroke(passed ? Color.green : Color.accentColor, style: StrokeStyle(lineWidth: 10, lineCap: .round))
@@ -87,51 +84,5 @@ private struct ScoreRing: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Score \(score) of 100"))
-    }
-}
-
-/// Edge angle over time, with each edge segment shaded in its color.
-struct EdgeChart: View {
-    let ride: RideAnalysis
-
-    var body: some View {
-        Chart {
-            ForEach(Array(ride.segments.enumerated()), id: \.offset) { _, segment in
-                if segment.edge != .flat {
-                    RectangleMark(xStart: .value("Start", segment.start), xEnd: .value("End", segment.end))
-                        .foregroundStyle(segment.edge.color.opacity(0.15))
-                }
-            }
-            ForEach(ride.samples.every(5), id: \.t) { sample in
-                LineMark(x: .value("Time", sample.t), y: .value("Edge angle", sample.roll))
-                    .foregroundStyle(.primary)
-            }
-            RuleMark(y: .value("Level", 0)).foregroundStyle(.secondary.opacity(0.5))
-        }
-        .chartXAxisLabel("s")
-        .chartYAxisLabel("°")
-    }
-}
-
-/// Top-down sketch of the ride (constant-speed assumption): shows the turn shape.
-struct PathChart: View {
-    let ride: RideAnalysis
-
-    var body: some View {
-        let points = HeadingPath.points(ride.samples)
-        let xs = points.map(\.x), ys = points.map(\.y)
-        let span = max((xs.max() ?? 1) - (xs.min() ?? 0), (ys.max() ?? 1) - (ys.min() ?? 0), 1) / 2 * 1.1
-        let cx = ((xs.max() ?? 0) + (xs.min() ?? 0)) / 2, cy = ((ys.max() ?? 0) + (ys.min() ?? 0)) / 2
-        Chart(points, id: \.t) { point in
-            LineMark(x: .value("x", point.x), y: .value("y", point.y))
-                .foregroundStyle(Color.accentColor)
-                .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round))
-        }
-        .chartXScale(domain: (cx - span)...(cx + span))
-        .chartYScale(domain: (cy - span)...(cy + span))
-        .chartXAxis(.hidden)
-        .chartYAxis(.hidden)
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: .infinity)
     }
 }

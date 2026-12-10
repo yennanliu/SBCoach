@@ -1,14 +1,13 @@
-import Charts
 import SBCoachKit
-import SwiftData
 import SwiftUI
 
 /// Past attempts per lesson: score trend, each try, and its raw recording.
 struct HistoryView: View {
-    @Query(sort: \AttemptRecord.date, order: .reverse) private var attempts: [AttemptRecord]
+    @EnvironmentObject private var store: AttemptStore
     private let catalog = LessonCatalog.bundled
 
     var body: some View {
+        let attempts = store.attempts
         let byLesson = Dictionary(grouping: attempts, by: \.lessonId)
         List {
             ForEach(catalog.lessons.filter { byLesson[$0.id] != nil }) { lesson in
@@ -32,24 +31,11 @@ struct HistoryView: View {
         }
         .overlay {
             if attempts.isEmpty {
-                ContentUnavailableView("No sessions yet", systemImage: "clock",
-                                       description: Text("Practice a lesson to see your scores here."))
+                EmptyStateView(title: "No sessions yet", systemImage: "clock",
+                               message: "Practice a lesson to see your scores here.")
             }
         }
         .navigationTitle("History")
-    }
-}
-
-private struct ScoreTrend: View {
-    let attempts: [AttemptRecord]
-
-    var body: some View {
-        Chart(attempts) { attempt in
-            LineMark(x: .value("Date", attempt.date), y: .value("Score", attempt.score ?? 0))
-            PointMark(x: .value("Date", attempt.date), y: .value("Score", attempt.score ?? 0))
-                .foregroundStyle(attempt.passed ? Color.green : Color.accentColor)
-        }
-        .chartYScale(domain: 0...100)
     }
 }
 
@@ -73,10 +59,11 @@ private struct AttemptRow: View {
             }
             Spacer()
             if let name = attempt.csvFileName,
-               FileManager.default.fileExists(atPath: SessionFiles.url(for: name).path()) {
-                ShareLink(item: SessionFiles.url(for: name)) {
+               FileManager.default.fileExists(atPath: SessionFiles.url(for: name).path) {
+                ShareButton(url: SessionFiles.url(for: name)) {
                     Image(systemName: "square.and.arrow.up")
                 }
+                .buttonStyle(.borderless)
                 .accessibilityLabel("Share recording")
             }
         }
