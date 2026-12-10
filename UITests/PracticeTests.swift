@@ -20,7 +20,8 @@ final class PracticeTests: XCTestCase {
         app.buttons["Start calibration"].tap()
         XCTAssertTrue(app.buttons["Go"].waitForExistence(timeout: 20), "calibration should finish")
         app.buttons["Go"].tap()
-        XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 8), "the ride should start")
+        // Go → 4 s spoken countdown → ride. Slow CI runners have taken more than 8 s.
+        XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 20), "the ride should start")
         // Wait for the verdict, not a section header (iOS 18 shows headers in capitals).
         let verdict = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Passed", "Keep practicing"])).firstMatch
         XCTAssertTrue(verdict.waitForExistence(timeout: timeout), "results should appear")
