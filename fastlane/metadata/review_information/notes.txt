@@ -6,4 +6,6 @@ To try it without a skateboard:
 3. Lessons → A0 "Safety & gear" and A1 "Find your stance" need no equipment.
 4. Lessons → B2 "Static edge rocking" → Practice → Start calibration. Follow the voice: hold the phone flat and still, then tilt it to one side (as if leaning onto your toes). Then tap Go and tilt the phone left and right, like a board rocking from edge to edge, to get a score.
 
+Background audio (UIBackgroundModes: audio): during calibration and a ride the app speaks coaching prompts and plays a tick on every edge change, for a rider whose phone is in a pocket or under the board. It keeps its audio session running while recording so the coaching and the motion recording continue when the rider locks the screen. It stops as soon as the calibration or ride ends.
+
 The app itself makes no network requests. Each lesson has a "Find videos on YouTube" link, which opens a YouTube search outside the app (in the YouTube app or Safari).

@@ -13,7 +13,7 @@ Snowboard Coach: learn skateboard basics, then train snowboard fundamentals (edg
 ## What V1 does
 
 - 13 bilingual lessons (EN / 繁中): skateboard basics A0–A6, snowboard-on-skateboard drills B1–B6, with YouTube videos
-- Voice-guided calibration that works with the phone under the board or in a pocket, on a surfskate or a regular skateboard
+- Voice-guided calibration that works with the phone under the board or in a pocket, on a surfskate or a regular skateboard. In a pocket the ride runs hands-free and keeps recording with the screen locked
 - Rule-based scoring of edge holds, edge changes, C-turns and S-turns; one tip per run, edge-angle and turn-path charts
 - Fully offline (except YouTube), no accounts, no third-party SDKs; data stays on the device
 

@@ -7,8 +7,12 @@ final class Speaker {
 
     private let synthesizer = AVSpeechSynthesizer()
 
+    /// Mixed over the rider's music, without turning it down: `BackgroundAudio` keeps the session active for
+    /// a whole ride, and ducking would keep the music quiet all that time, not only while SBCoach speaks.
+    static let sessionOptions: AVAudioSession.CategoryOptions = [.mixWithOthers]
+
     private init() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers, .mixWithOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: Self.sessionOptions)
     }
 
     func say(_ text: LocalizedText, interrupt: Bool = true) {

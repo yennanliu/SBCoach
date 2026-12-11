@@ -38,6 +38,8 @@ targets:
         # Only Apple's HTTPS (YouTube embeds), which is exempt: App Store Connect then skips the
         # export-compliance question on every upload.
         ITSAppUsesNonExemptEncryption: false
+        # Keeps recording with the screen locked (phone in a pocket): see BackgroundAudio.swift.
+        UIBackgroundModes: [audio]
         NSMotionUsageDescription: "SBCoach reads the motion sensors to measure your board's edge angle and turns. All data stays on your device."
     settings:
       base:

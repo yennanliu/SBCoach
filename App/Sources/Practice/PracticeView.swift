@@ -15,6 +15,8 @@ struct PracticeView: View {
         case ready(Calibration)
         case riding(Calibration)
         case result(PracticeOutcome, Calibration)
+        /// The recording has holes (the app was suspended): nothing to score.
+        case interrupted(Calibration)
     }
 
     @State private var stage = Stage.calibrate
@@ -23,26 +25,35 @@ struct PracticeView: View {
     @State private var elapsed = 0.0
     @State private var stopRequested = false
     @State private var rideTask: Task<Void, Never>?
+    @State private var showHoldHint = false
+    /// False once the screen is gone: a calibration finishing late must not start a ride.
+    @State private var isVisible = false
 
     var body: some View {
         Group {
             switch stage {
             case .calibrate:
-                CalibrationView { stage = .ready($0) }
+                CalibrationView(ridesNext: true) { calibrated($0) }
             case .ready(let calibration):
                 ready(calibration)
             case .riding:
                 riding
             case .result(let outcome, let calibration):
-                ResultsView(lesson: lesson, outcome: outcome) {
-                    stage = .ready(calibration)
-                }
+                ResultsView(lesson: lesson, outcome: outcome) { tryAgain(calibration) }
+            case .interrupted(let calibration):
+                interrupted(calibration)
             }
         }
         .navigationTitle(lesson.title.current)
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { Feedback.keepScreenAwake(true) }
+        // Screen-on in a pocket, a touch on Back would end the ride.
+        .navigationBarBackButtonHidden(rideTask != nil)
+        .onAppear {
+            isVisible = true
+            Feedback.keepScreenAwake(true)
+        }
         .onDisappear {
+            isVisible = false
             rideTask?.cancel()
             session.stop()
             Feedback.keepScreenAwake(false)
@@ -71,12 +82,13 @@ struct PracticeView: View {
                 .multilineTextAlignment(.center)
             Spacer(minLength: 0)
             Button {
-                rideTask = Task { await ride(calibration) }
+                startRide(calibration)
             } label: {
                 Label("Go", systemImage: "play.fill")
             }
             .buttonStyle(.primary)
             .accessibilityLabel(Text("Go"))
+            .disabled(rideTask != nil)
         }
         .padding()
     }
@@ -100,21 +112,67 @@ struct PracticeView: View {
             LiveGauge(session: session)
                 .frame(height: 120)
             Spacer(minLength: 0)
+            if showHoldHint {
+                Text("Press and hold to stop.").font(.footnote).foregroundColor(.secondary)
+            }
+            // Press and hold, so a phone in a pocket, screen on, can't stop the ride by itself.
             Button(role: .destructive) {
-                stopRequested = true
+                if UIAccessibility.isVoiceOverRunning { stopRequested = true } else { showHoldHint = true }
             } label: {
-                Label("Stop", systemImage: "stop.fill")
+                Label("Hold to stop", systemImage: "stop.fill")
                     .font(.headline.weight(.heavy))
                     .frame(maxWidth: .infinity, minHeight: 54)
             }
             .buttonStyle(.bordered)
             .clipShape(Capsule())
+            .simultaneousGesture(LongPressGesture(minimumDuration: 0.8).onEnded { _ in stopRequested = true })
             .accessibilityLabel(Text("Stop"))
         }
         .padding()
     }
 
+    private func interrupted(_ calibration: Calibration) -> some View {
+        VStack(spacing: 20) {
+            Spacer(minLength: 0)
+            Image(systemName: "exclamationmark.triangle")
+                .font(.system(size: 64))
+                .foregroundColor(Theme.sunset)
+            Text("Recording stopped").font(.title2.bold())
+            Text("SBCoach got no motion data for part of the ride, so it wasn't scored. You can lock the screen, but keep SBCoach open: don't switch to another app.")
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer(minLength: 0)
+            Button("Try again") { tryAgain(calibration) }
+                .buttonStyle(.primary)
+        }
+        .padding()
+    }
+
     // MARK: - Run
+
+    /// In a pocket the rider can't tap Go without taking the phone out, which moves it and spoils the
+    /// calibration: the ride starts by itself. Under the board the phone stays put, so Go waits for a tap.
+    private func calibrated(_ calibration: Calibration) {
+        stage = .ready(calibration)
+        if mount == .pocket && isVisible { startRide(calibration) }
+    }
+
+    /// After a pocket ride the phone came out to show the results: calibrate again once it is back in.
+    private func tryAgain(_ calibration: Calibration) {
+        stage = mount == .pocket ? .calibrate : .ready(calibration)
+    }
+
+    /// Starts the countdown and the ride. Keeps the app running from now, even if the screen locks
+    /// (called synchronously, so calibration's background audio hands over without a gap).
+    private func startRide(_ calibration: Calibration) {
+        guard rideTask == nil else { return }
+        BackgroundAudio.shared.begin()
+        rideTask = Task {
+            await ride(calibration)
+            BackgroundAudio.shared.end()
+            rideTask = nil
+        }
+    }
 
     @MainActor
     private func ride(_ calibration: Calibration) async {
@@ -124,6 +182,7 @@ struct PracticeView: View {
         guard !Task.isCancelled else { return }
 
         stopRequested = false
+        showHoldHint = false
         elapsed = 0
         session.onEdge = { _ in Feedback.tick() }
         session.start(calibration: calibration, profile: profile)
@@ -143,7 +202,7 @@ struct PracticeView: View {
             }
         }
         guard !Task.isCancelled else { return }
-        finish(calibration: calibration, profile: profile)
+        finish(calibration: calibration, profile: profile, seconds: ProcessInfo.processInfo.systemUptime - start)
     }
 
     /// The ride, with pushes only when the drill needs them (B11) and the phone is on the board.
@@ -159,8 +218,13 @@ struct PracticeView: View {
     }
 
     @MainActor
-    private func finish(calibration: Calibration, profile: BoardProfile) {
+    private func finish(calibration: Calibration, profile: BoardProfile, seconds: Double) {
         let (raw, samples) = session.stop()
+        guard RecordingCheck.isComplete(raw, seconds: seconds, rateHz: MotionRecorder.rateHz) else {
+            Speaker.shared.say(Prompt.interrupted)
+            stage = .interrupted(calibration)
+            return
+        }
         let ride = analysis(raw: raw, samples: samples, calibration: calibration, profile: profile)
         let result = DrillEvaluator.evaluate(drill, ride)
         let file = try? SessionFiles.save(raw, calibration: calibration, label: lesson.id)

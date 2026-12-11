@@ -21,8 +21,11 @@ public struct Calibration: Codable, Equatable, Sendable {
         case leanTooSmall
     }
 
-    /// Largest allowed wobble while standing still.
+    /// Largest wobble allowed for most (90 %) of the "stand still" step. A rider on a loose surfskate,
+    /// or with the phone in a pocket, sways a little: requiring every sample within it failed real riders.
     public static let maxStillDeviationDeg = 3.0
+    /// Largest wobble allowed at any moment of the "stand still" step.
+    public static let maxStillPeakDeg = 8.0
     /// Smallest toe lean that gives a reliable axis.
     public static let minLeanDeg = 4.0
 
@@ -36,7 +39,9 @@ public struct Calibration: Codable, Equatable, Sendable {
         guard still.count >= 10, toeLean.count >= 10 else { throw Failure.notEnoughData }
 
         let level = Vector3.mean(still.map(\.gravity)).normalized
-        guard still.allSatisfy({ $0.gravity.angle(to: level) <= Self.maxStillDeviationDeg }) else {
+        let wobble = still.map { $0.gravity.angle(to: level) }
+        let steady = wobble.filter { $0 <= Self.maxStillDeviationDeg }.count
+        guard steady * 10 >= wobble.count * 9, wobble.max()! <= Self.maxStillPeakDeg else {
             throw Failure.notStill
         }
 

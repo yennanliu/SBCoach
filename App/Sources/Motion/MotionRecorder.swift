@@ -13,7 +13,12 @@ final class MotionRecorder: ObservableObject {
     /// Called on the main queue for every sample.
     var onSample: ((RawSample) -> Void)?
 
-    private let manager = CMMotionManager()
+    /// One for the whole app, as Apple asks: several managers can lower the rate each one gets. Calibration and
+    /// the ride each have a recorder, and SwiftUI may build a new screen before the old one has stopped.
+    private static let sharedManager = CMMotionManager()
+    private var manager: CMMotionManager { Self.sharedManager }
+    /// The recorder that started the updates: one stopped late cannot stop the one running now.
+    private static var activeRecorder: ObjectIdentifier?
     private var startTimestamp: TimeInterval?
     private let simulation: SimulatedMotion
     private var simulationTimer: Timer?
@@ -33,6 +38,7 @@ final class MotionRecorder: ObservableObject {
             startSimulation()
             return
         }
+        Self.activeRecorder = ObjectIdentifier(self)
         manager.deviceMotionUpdateInterval = 1 / Self.rateHz
         manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
             guard let self, let motion else { return }
@@ -49,7 +55,10 @@ final class MotionRecorder: ObservableObject {
 
     @discardableResult
     func stop() -> [RawSample] {
-        manager.stopDeviceMotionUpdates()
+        if Self.activeRecorder == ObjectIdentifier(self) {
+            manager.stopDeviceMotionUpdates()
+            Self.activeRecorder = nil
+        }
         simulationTimer?.invalidate()
         simulationTimer = nil
         isRunning = false

@@ -82,3 +82,21 @@ public enum SampleCSV {
         return Recording(samples: samples, calibration: calibration)
     }
 }
+
+/// Did the recording keep up? iOS stops motion updates while SBCoach is suspended (screen locked without
+/// background audio, a phone call), which leaves a hole in the samples, or none at all.
+public enum RecordingCheck {
+    /// A hole longer than this means the recording stopped for a while.
+    public static let maxGapSec = 1.0
+    /// Fewer samples than this share of what the rate promises means updates were lost.
+    public static let minCoverage = 0.5
+
+    /// True when `samples`, recorded at `rateHz` over `seconds`, are complete enough to score.
+    public static func isComplete(_ samples: [RawSample], seconds: Double, rateHz: Double) -> Bool {
+        guard seconds > 0 else { return true }
+        // `t` counts from the first sample, so a late start shows as samples ending early.
+        guard let last = samples.last, seconds - last.t <= maxGapSec + 0.5 else { return false }
+        for (a, b) in zip(samples, samples.dropFirst()) where b.t - a.t > maxGapSec { return false }
+        return Double(samples.count) >= seconds * rateHz * minCoverage
+    }
+}
