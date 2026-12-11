@@ -78,7 +78,7 @@ EOF
         exit 0 ;;
       *) die "--auto-refresh takes on or off" ;;
     esac ;;
-  -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h|--help) awk 'NR == 1 { next } !/^#/ { exit } { sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
   *) die "unknown option $1 (see --help)" ;;
 esac
 
