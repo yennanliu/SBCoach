@@ -6,4 +6,4 @@ To try it without a skateboard:
 3. Lessons → A0 "Safety & gear" and A1 "Find your stance" need no equipment.
 4. Lessons → B2 "Static edge rocking" → Practice → Start calibration. Follow the voice: hold the phone flat and still, then tilt it to one side (as if leaning onto your toes). Then tap Go and tilt the phone left and right, like a board rocking from edge to edge, to get a score.
 
-The only network access is the embedded YouTube player (youtube-nocookie.com) for lesson videos.
+The app itself makes no network requests. Each lesson has a "Find videos on YouTube" link, which opens a YouTube search outside the app (in the YouTube app or Safari).

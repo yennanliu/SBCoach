@@ -7,8 +7,9 @@ cd "$(dirname "$0")/../fastlane/metadata"
 status=0
 check() {  # file, max characters
   [ -f "$1" ] || { echo "missing: $1"; status=1; return; }
-  # Characters, not bytes (Chinese is 3 bytes a character), without the final newline.
-  local n; n=$(printf '%s' "$(cat "$1")" | LC_ALL=C.UTF-8 wc -m | tr -d ' ')
+  # Characters, not bytes (Chinese is 3 bytes a character), without the final newline. Perl decodes
+  # UTF-8 itself, so this needs no UTF-8 locale (macOS 15.3 and earlier have no C.UTF-8).
+  local n; n=$(perl -CSD -0777 -ne 's/\n\z//; print length' "$1")
   if [ "$n" -gt "$2" ]; then echo "too long: $1 ($n > $2)"; status=1; fi
   if [ "$n" -le 0 ]; then echo "empty: $1"; status=1; fi
 }

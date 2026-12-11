@@ -47,7 +47,8 @@ make build-release # unsigned Release build for a device
 make device TEAM=<Team ID> DEVICE=<UDID>   # build, install and launch on your iPhone (iOS 17+)
 make ci            # everything CI runs except the UI tests
 make screenshots   # App Store screenshots (EN, 繁中) on a 6.9" Simulator → build/screenshots/
-make bump [VERSION=0.2.0]          # raise the build number (and the store version)
+make bump                          # raise the build number (before every upload)
+make bump VERSION=0.2.0            # new store version, and build number + 1
 make upload TEAM=<Team ID>         # archive and upload to App Store Connect (paid developer account)
 ```
 
