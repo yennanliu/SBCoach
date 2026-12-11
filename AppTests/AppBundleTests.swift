@@ -24,6 +24,21 @@ import Testing
         #expect(text.count > 20, "CoreMotion without a usage string crashes on device and is rejected in review")
     }
 
+    /// Without it, every upload waits on the export-compliance question in App Store Connect.
+    @Test func exportComplianceIsDeclared() {
+        #expect(info["ITSAppUsesNonExemptEncryption"] as? Bool == false)
+    }
+
+    /// Guideline 5.1.1(i): the privacy policy must be linked from inside the app, not only from the store.
+    /// About links to it, and to the support page (both served from site/ by GitHub Pages).
+    @Test func privacyPolicyIsLinked() throws {
+        #expect(AppLinks.privacyPolicy.scheme == "https")
+        #expect(AppLinks.support.scheme == "https")
+        let listing = Self.sourceRoot.appendingPathComponent("fastlane/metadata/en-US/privacy_url.txt")
+        let storeURL = try String(contentsOf: listing, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
+        #expect(storeURL == AppLinks.privacyPolicy.absoluteString, "the app and the App Store listing link the same policy")
+    }
+
     @Test func privacyManifestIsBundled() throws {
         let url = try #require(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"),
                                "App Store Connect requires a privacy manifest")

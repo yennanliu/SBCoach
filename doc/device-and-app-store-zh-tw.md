@@ -137,6 +137,29 @@ swift run sbcoach-analyze ~/Downloads/<檔名>.csv --lesson B4 --board surfskate
 
 ## 二、上架 App Store
 
+### 2.0 有沒有免費的方式？
+
+**上架 App Store 沒有免費的方式**：一定要加入 Apple Developer Program（US$99／年，各地區以當地價格計）。
+TestFlight 也一樣。除此之外，整個流程用到的東西都可以免費：
+
+| 項目 | 費用 |
+|---|---|
+| Apple Developer Program | **US$99／年**（唯一必要的支出） |
+| 免年費的例外 | 以**非營利組織、受認可的教育機構、政府機關**名義（組織帳號，不是個人）申請 [membership fee waiver](https://developer.apple.com/support/membership-fee-waiver/)，限部分國家／地區，請先確認資格 |
+| Xcode、TestFlight、App Store Connect | 免費（加入開發者計畫後） |
+| 上架費、抽成 | 免費 app 不收；Apple 只對付費 app 和 App 內購買抽成 |
+| 隱私權政策、支援網頁 | 免費：本 repo 的 `site/` 用 GitHub Pages 發佈（2.5） |
+| 截圖、上架文字 | 免費：`make screenshots`、`fastlane/metadata/`（2.5） |
+| 上傳 | 免費：`make upload` 或 Xcode Organizer（2.6） |
+
+**完全不付費的替代方案**（都不是 App Store）：
+
+- **免費 Apple ID 裝到自己的手機**（第一部分）：每 7 天要重裝，最多 3 個 app，無法給別人用。
+- **AltStore／SideStore** 之類的工具可以用免費 Apple ID 自動每 7 天重新簽署，但限制一樣，只適合自己用。
+- 歐盟的第三方 app 商店（依 DMA）也要求開發者計畫會員，並不免費。
+
+結論：只想自己用 → 免費 Apple ID；要給別人用 → 付 US$99（或用組織申請免年費）。
+
 整體流程：
 
 ```
@@ -152,10 +175,21 @@ swift run sbcoach-analyze ~/Downloads/<檔名>.csv --lesson B4 --board surfskate
 | 最低版本、裝置 | iOS 15、只支援 iPhone、直式 |
 | 版本號／建置號 | `MARKETING_VERSION` 0.1.0、`CURRENT_PROJECT_VERSION` 1 |
 | 動作感測器權限說明、隱私清單（`PrivacyInfo.xcprivacy`）、1024×1024 圖示、中英文翻譯 | 已完成，CI 每次都會檢查（`AppTests/AppBundleTests.swift`） |
+| 出口合規（加密） | 已宣告 `ITSAppUsesNonExemptEncryption: false`（只用 Apple 內建 HTTPS），上傳時不會再問 |
 | 第三方 SDK | 沒有；只有 YouTube 內嵌播放會連網 |
-| 簽署團隊 | **尚未設定** |
-| 隱私權政策網址、支援網址 | **缺** |
-| 截圖、描述、關鍵字 | **缺** |
+| 隱私權政策、支援網頁 | 已完成：`site/`，由 GitHub Pages 發佈；App 的「關於與隱私」也有連結（審查準則 5.1.1） |
+| 上架文字（名稱、副標題、描述、關鍵字、宣傳文字、審查備註），中英文 | 已完成：`fastlane/metadata/`，CI 檢查長度上限（`make check-metadata`） |
+| 截圖（6.9 吋，中英文各 6 張） | `make screenshots` 產生到 `build/screenshots/` |
+| 封存、上傳、版本號 | `make archive`、`make upload`、`make bump` |
+| 簽署團隊 | **尚未設定**：要帳號持有人的 Team ID（2.3） |
+
+**還要帳號持有人自己做的事**（repo 做不到）：
+
+1. 加入 Apple Developer Program（2.2）。
+2. GitHub repo → Settings → Pages → Source 選 **GitHub Actions**（一次即可），讓 `site/` 發佈到
+   `https://yennanliu.github.io/SBCoach/`。合併後在 Actions 頁確認 *Pages* 工作成功、網址打得開。
+3. 在 App Store Connect 建立 App（2.4），把 `fastlane/metadata/` 的內容貼上、上傳截圖（2.5）。
+4. `make upload TEAM=…`（2.6）→ TestFlight（2.7）→ 送審（2.8）。
 
 ### 2.2 加入 Apple Developer Program
 
@@ -196,22 +230,27 @@ swift run sbcoach-analyze ~/Downloads/<檔名>.csv --lesson B4 --board surfskate
 
 - **App 隱私權**：SBCoach 不收集任何資料（感測器資料、練習紀錄、CSV 都留在手機上，只有使用者主動分享時才會離開），
   選 **「不收集資料」**。YouTube 是使用者自己按播放的內嵌播放器，在隱私權政策裡說明即可。
-- **隱私權政策網址**（必填）、**支援網址**：GitHub Pages 或本 repo 裡的一個頁面就可以，內容要和 `PrivacyInfo.xcprivacy` 一致。
+- **上架文字都在 `fastlane/metadata/`**：`en-US/`、`zh-Hant/` 各有 `name.txt`（名稱）、`subtitle.txt`（副標題）、
+  `description.txt`（描述）、`keywords.txt`（關鍵字）、`promotional_text.txt`（宣傳文字）、`release_notes.txt`（新功能），
+  `review_information/notes.txt` 是審查備註。可以直接複製貼上；或安裝免費的 [fastlane](https://fastlane.tools) 一次上傳：
+  `fastlane deliver --app_identifier app.sbcoach.SBCoach --skip_binary_upload --skip_screenshots`。
+  App 名稱若被佔用，改 `name.txt`。修改後跑 `make check-metadata` 檢查長度。
+- **隱私權政策網址**（必填）、**支援網址**：`https://yennanliu.github.io/SBCoach/privacy.html`、
+  `https://yennanliu.github.io/SBCoach/support.html`（原始檔在 `site/`，內容和 `PrivacyInfo.xcprivacy` 一致）。
 - **類別**：運動（次要：健康與健身）。
 - **年齡分級問卷**：沒有不當內容；「不受限制的網頁存取」要誠實回答（YouTube 播放器可以連到 YouTube）。
 - **描述、關鍵字、宣傳文字**：英文和繁體中文都要填，可以從 `lessons.json` 的課程摘要改寫。
-- **截圖**：Apple 要求最大尺寸 iPhone（目前是 6.9 吋）的截圖，較小尺寸會自動縮放。UI 測試本來就會截圖：
+- **截圖**：Apple 要求最大尺寸 iPhone（目前是 6.9 吋，1320×2868）的截圖，較小尺寸會自動縮放。
 
   ```sh
-  make ui-test SIM="iPhone 17 Pro Max"
-  xcrun xcresulttool export attachments --path build/UITests.xcresult --output-path build/screenshots
+  make screenshots            # 約 3 分鐘；SHOTS_SIM="..." 可換模擬器
   ```
 
-- **審查資訊**：聯絡人，以及給審查人員的備註。審查人員是在桌上測試，不會去滑板，請告訴他們怎麼看到主要功能（建議用英文寫）：
+  會在模擬器上跑 `UITests/StoreScreenshotTests.swift`（課程、示範、評分、圖表、首頁、紀錄），狀態列固定為 9:41、滿電，
+  輸出到 `build/screenshots/en/` 和 `build/screenshots/zh-Hant/`，各自上傳到對應語言。
 
-  > No login. The app reads the motion sensors while the rider stands or rides on a skateboard.
-  > To try it without riding, open Settings → Sensor check and tilt the phone left and right.
-  > Lessons A0 and A1 need no equipment.
+- **審查資訊**：聯絡人（姓名、email、電話），以及給審查人員的備註。審查人員是在桌上測試，不會去滑板，
+  備註（`fastlane/metadata/review_information/notes.txt`，英文）告訴他們怎麼不用滑板就看到主要功能。
 
 ### 2.6 封存並上傳
 
@@ -219,12 +258,25 @@ swift run sbcoach-analyze ~/Downloads/<檔名>.csv --lesson B4 --board surfskate
    （[upcoming requirements](https://developer.apple.com/news/upcoming-requirements/)）。用本機最新的 Xcode 封存。
 2. **每次上傳前增加建置號**：`project.yml` 的 `CURRENT_PROJECT_VERSION` 每次上傳都要比上次大；
    每個新的商店版本改 `MARKETING_VERSION`（例如 0.1.0 → 0.2.0）。
-3. **用 Xcode 上傳**（最簡單）：
+
+   ```sh
+   make bump                   # 建置號 +1
+   make bump VERSION=0.2.0     # 新的商店版本，建置號也 +1
+   ```
+
+3. **用命令列上傳**：Xcode → Settings → Accounts 登入付費帳號後，
+
+   ```sh
+   make upload TEAM=ABCDE12345     # 封存（build/SBCoach.xcarchive）並上傳到 App Store Connect
+   ```
+
+   只想封存不上傳：`make archive TEAM=…`。上傳設定在 `ExportOptions.plist`。
+4. **或用 Xcode 上傳**：
    - `make open`，執行目標選 **Any iOS Device (arm64)**。
    - Product → **Archive**，完成後會打開 Organizer。
    - **Distribute App → App Store Connect → Upload**，選項維持預設。
-4. **出口合規（加密）**：每個建置都會問是否使用加密。SBCoach 只用 Apple 內建的 HTTPS，屬於豁免範圍。
-   帳號持有人確認後，可在 `project.yml` 的 `info.properties` 加上 `ITSAppUsesNonExemptEncryption: false`，以後就不會再問。
+5. **出口合規（加密）**：SBCoach 只用 Apple 內建的 HTTPS，屬於豁免範圍，`project.yml` 已設定
+   `ITSAppUsesNonExemptEncryption: false`，上傳後不會再問。日後若加入自己的加密功能，要改掉並重新評估。
 
 上傳後約 5–30 分鐘處理完成。處理失敗時 Apple 會寄信說明原因。命令列上傳、CI 自動上傳的做法見
 [ios-onboarding.md §5、§8](ios-onboarding.md#5-upload-a-build)。
@@ -257,7 +309,8 @@ swift run sbcoach-analyze ~/Downloads/<檔名>.csv --lesson B4 --board surfskate
 
 ### 2.10 之後每次更新
 
-- [ ] `project.yml`：`MARKETING_VERSION` 改新版號、`CURRENT_PROJECT_VERSION` 加一
+- [ ] `make bump VERSION=x.y.z`（新版號、建置號加一）
+- [ ] `fastlane/metadata/*/release_notes.txt` 寫這一版的新功能（中英文）；畫面有變就 `make screenshots`
 - [ ] `make ci` 和 `make ui-test` 通過；實機跑一次 [testflight-checklist.md](testflight-checklist.md) 第 2 節
-- [ ] Archive → 上傳 → TestFlight 內部測試
+- [ ] `make upload TEAM=…` → TestFlight 內部測試
 - [ ] 在 App Store Connect 建立新版本、選建置、寫「此版本的新功能」（中英文）→ 送審

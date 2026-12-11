@@ -19,9 +19,12 @@ Apple's rules change every year, so check the linked pages for current details b
 | Languages | English, 繁體中文 (`zh-Hant`), every UI string translated | `Localizable.xcstrings` |
 | Third-party SDKs | none; network only for YouTube embeds (`youtube-nocookie.com`) | |
 | Release build for a device | built in CI on every PR (unsigned) | `.github/workflows/ci.yml` |
+| Export compliance | `ITSAppUsesNonExemptEncryption: false` (Apple's HTTPS only) | `project.yml` |
+| Privacy policy URL, support URL | `site/`, published by GitHub Pages (`.github/workflows/pages.yml`); linked from About too | step 4 |
+| Name, subtitle, description, keywords, review notes (EN, 繁中) | `fastlane/metadata/`, length limits checked in CI | step 4 |
+| Screenshots (6.9", EN and 繁中) | `make screenshots` → `build/screenshots/` | step 4 |
+| Archive and upload | `make archive TEAM=…`, `make upload TEAM=…`, `make bump` | step 5 |
 | Signing team | **not set**: add yours (step 3) | `project.yml` |
-| Privacy policy URL, support URL | **missing**: App Store Connect requires both | step 4 |
-| Screenshots, description, keywords | **missing** | step 4 |
 
 `AppTests/AppBundleTests.swift` checks the bundle ID, version format, motion usage text, privacy
 manifest, icon (name, size, no alpha channel) and translations on every CI run, so they can't
@@ -142,8 +145,8 @@ with an `ExportOptions.plist` such as:
 
 **Export compliance.** Every build asks whether the app uses encryption. SBCoach uses only Apple's
 HTTPS (for YouTube), which is exempt. To skip the question on every build, add
-`ITSAppUsesNonExemptEncryption: false` under `info.properties` in `project.yml`. The account
-holder decides this, so it is not set here yet.
+`ITSAppUsesNonExemptEncryption: false` under `info.properties` in `project.yml`. It is set: if the
+app ever adds its own encryption, revisit it.
 
 The build appears in App Store Connect after processing, usually within 5–30 minutes. If processing
 fails, Apple emails the reason (for example ITMS-90717, an icon with an alpha channel).

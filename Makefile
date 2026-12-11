@@ -1,4 +1,5 @@
-.PHONY: project open test test-docker test-cli unit-test ui-test build-release device ci clean
+.PHONY: project open test test-docker test-cli unit-test ui-test build-release device ci clean \
+	archive upload screenshots bump check-metadata
 
 # Generate SBCoach.xcodeproj from project.yml
 project:
@@ -55,8 +56,38 @@ device: project
 	xcrun devicectl device install app --device $(DEVICE) $(DEVICE_APP)
 	xcrun devicectl device process launch --device $(DEVICE) $(BUNDLE_ID)
 
+# ---- App Store (doc/device-and-app-store-zh-tw.md, part 2) ----
+
+# Signed App Store archive: build/SBCoach.xcarchive. Needs a paid Apple Developer Program team,
+# signed in under Xcode → Settings → Accounts.   make archive TEAM=<Team ID>
+ARCHIVE = build/SBCoach.xcarchive
+archive: project
+	@test -n "$(TEAM)" || { echo "Set TEAM=<Team ID> (developer.apple.com/account → Membership details)"; exit 1; }
+	xcodebuild archive -project SBCoach.xcodeproj -scheme SBCoach -configuration Release \
+		-destination "generic/platform=iOS" -archivePath $(ARCHIVE) -allowProvisioningUpdates \
+		DEVELOPMENT_TEAM=$(TEAM) CODE_SIGN_STYLE=Automatic
+
+# Archive, then upload to App Store Connect (it shows in TestFlight after processing).
+# Raise the build number first: make bump
+upload: archive
+	xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportOptionsPlist ExportOptions.plist \
+		-exportPath build/export -allowProvisioningUpdates
+
+# App Store screenshots in English and Chinese, 6.9" iPhone: build/screenshots/
+SHOTS_SIM ?= iPhone 17 Pro Max
+screenshots: project
+	scripts/screenshots.sh "$(SHOTS_SIM)"
+
+# Build number + 1 in project.yml; with VERSION=x.y.z, also the store version
+bump:
+	scripts/bump-version.sh $(VERSION)
+
+# Store listing text (fastlane/metadata) within App Store Connect's length limits
+check-metadata:
+	scripts/check-metadata.sh
+
 # Everything CI runs, except the slow UI tests
-ci: test test-cli build-release unit-test
+ci: test test-cli check-metadata build-release unit-test
 
 clean:
 	rm -rf SBCoach.xcodeproj Packages/SBCoachKit/.build

@@ -35,6 +35,9 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Only Apple's HTTPS (YouTube embeds), which is exempt: App Store Connect then skips the
+        # export-compliance question on every upload.
+        ITSAppUsesNonExemptEncryption: false
         NSMotionUsageDescription: "SBCoach reads the motion sensors to measure your board's edge angle and turns. All data stays on your device."
     settings:
       base:
