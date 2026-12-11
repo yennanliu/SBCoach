@@ -39,21 +39,11 @@ build-release: project
 	xcodebuild build -project SBCoach.xcodeproj -scheme SBCoach -configuration Release \
 		-destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO
 
-# Build, install and launch on an iPhone connected to this Mac (doc/device-and-app-store-zh-tw.md):
-#   make device TEAM=<Team ID> DEVICE=<UDID from `xcrun xctrace list devices`> [BUNDLE_ID=<your own ID>]
-# Install and launch use devicectl, which needs iOS 17+; on older iPhones, run from Xcode instead.
-TEAM ?=
-DEVICE ?=
-BUNDLE_ID ?= app.sbcoach.SBCoach
-DEVICE_APP = build/device/Build/Products/Debug-iphoneos/SBCoach.app
-device: project
-	@test -n "$(TEAM)" || { echo "Set TEAM=<Team ID> (Xcode → Settings → Accounts)"; exit 1; }
-	@test -n "$(DEVICE)" || { echo "Set DEVICE=<UDID> (xcrun xctrace list devices)"; exit 1; }
-	xcodebuild build -project SBCoach.xcodeproj -scheme SBCoach -configuration Debug \
-		-destination "platform=iOS,id=$(DEVICE)" -derivedDataPath build/device -allowProvisioningUpdates \
-		DEVELOPMENT_TEAM=$(TEAM) CODE_SIGN_STYLE=Automatic PRODUCT_BUNDLE_IDENTIFIER=$(BUNDLE_ID)
-	xcrun devicectl device install app --device $(DEVICE) $(DEVICE_APP)
-	xcrun devicectl device process launch --device $(DEVICE) $(BUNDLE_ID)
+# Build, install and open SBCoach on the iPhone connected to this Mac, or reinstall it to restart
+# a free Apple ID's 7 days. Finds the team and iPhone itself; TEAM=, DEVICE=, BUNDLE_ID= override.
+# Guide: doc/install-on-iphone.md. Needs iOS 17+ on the phone; on older ones, run from Xcode.
+device:
+	scripts/install-iphone.sh
 
 # Everything CI runs, except the slow UI tests
 ci: test test-cli build-release unit-test
