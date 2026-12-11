@@ -25,7 +25,9 @@ UITests/                UI tests (Simulator)
 doc/                    design doc, plans, TestFlight checklist, iOS onboarding
 Packages/SBCoachKit/    Platform-independent core: lessons, signal processing, analysis
 project.yml             XcodeGen spec for SBCoach.xcodeproj (not committed)
-scripts/                app icon, CLI smoke test, CI helpers
+scripts/                app icon, CLI smoke test, CI helpers, screenshots, version bump
+fastlane/metadata/      App Store listing text (EN, 繁中) and review notes
+site/                   privacy policy and support pages (GitHub Pages)
 ```
 
 All the logic lives in `SBCoachKit`, which has no iOS-only dependencies, so it builds and tests anywhere Swift runs. The app is a thin layer on top.
@@ -44,6 +46,9 @@ make ui-test       # UI tests on a Simulator
 make build-release # unsigned Release build for a device
 make device TEAM=<Team ID> DEVICE=<UDID>   # build, install and launch on your iPhone (iOS 17+)
 make ci            # everything CI runs except the UI tests
+make screenshots   # App Store screenshots (EN, 繁中) on a 6.9" Simulator → build/screenshots/
+make bump [VERSION=0.2.0]          # raise the build number (and the store version)
+make upload TEAM=<Team ID>         # archive and upload to App Store Connect (paid developer account)
 ```
 
 ### Tuning thresholds on real rides

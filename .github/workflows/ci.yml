@@ -25,6 +25,8 @@ jobs:
         run: swift test
       - name: CLI smoke test
         run: scripts/test-cli.sh
+      - name: App Store metadata length limits
+        run: scripts/check-metadata.sh
 
   ios-build:
     name: iOS build & unit tests

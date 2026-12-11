@@ -1,0 +1,25 @@
+Learn skateboard basics, then train snowboard fundamentals on a skateboard, with your iPhone as the coach.
+
+SBCoach reads your iPhone's motion sensors while you ride. It measures your board's edge angle, finds every edge change and turn, scores the run and gives you one clear tip for the next try.
+
+FROM ZERO TO S-TURNS
+• Skateboard basics: safety and gear, stance, balance, pushing, stopping, lean turns, kick turns and tic-tacs
+• Snowboard drills on land: basic stance, edge rocking, single-edge glides, edge changes, C-turns, S-turns, radius ladders and figure 8s
+• Graduation drill: 10 linked turns without putting a foot down
+• A weekly training plan, a guide to what transfers to snow, and tips for filming yourself
+
+A COACH IN YOUR POCKET
+• Voice-guided calibration: strap the phone under the board for the most accurate angles, or keep it in your pocket
+• Works on a surfskate or a regular skateboard, regular or goofy
+• Spoken countdown and cues, so you never need to look at the screen while riding
+• Edge-angle and turn-path charts after every run
+• Animated demos and step-by-step guides for every drill, plus lesson videos
+
+PRIVATE BY DESIGN
+• No account, no ads, no tracking, no third-party SDKs
+• Lessons, calibration, scoring and history work offline (videos need the internet)
+• Your profile, scores and recordings stay on your iPhone; share a run only if you want to
+
+English and Traditional Chinese.
+
+Ride safely: always wear a helmet, wrist guards and knee pads, practice on a flat, empty area at low speed, and never look at your phone while riding. SBCoach gives training feedback, not professional instruction.

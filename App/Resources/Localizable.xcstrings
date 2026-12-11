@@ -523,6 +523,16 @@
         }
       }
     },
+    "Help & feedback" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "說明與意見回饋"
+          }
+        }
+      }
+    },
     "History" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1049,6 +1059,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隱私"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱私權政策"
           }
         }
       }
