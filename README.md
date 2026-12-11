@@ -28,7 +28,7 @@ Packages/SBCoachKit/    Platform-independent core: lessons, signal processing, a
 project.yml             XcodeGen spec for SBCoach.xcodeproj (not committed)
 scripts/                app icon, CLI smoke test, CI helpers, screenshots, version bump
 fastlane/metadata/      App Store listing text (EN, 繁中) and review notes
-site/                   privacy policy and support pages (GitHub Pages)
+site/                   landing page, privacy policy and support pages (GitHub Pages)
 ```
 
 All the logic lives in `SBCoachKit`, which has no iOS-only dependencies, so it builds and tests anywhere Swift runs. The app is a thin layer on top.
