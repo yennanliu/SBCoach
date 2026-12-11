@@ -1,6 +1,7 @@
 name: Pages
 
-# Publishes site/ (privacy policy and support pages for App Store Connect) to GitHub Pages:
+# Publishes site/ (landing page, and the privacy and support pages App Store Connect links) to GitHub Pages:
+#   https://yennanliu.github.io/SBCoach/
 #   https://yennanliu.github.io/SBCoach/privacy.html
 #   https://yennanliu.github.io/SBCoach/support.html
 # One-time setup: repo Settings → Pages → Source: GitHub Actions.

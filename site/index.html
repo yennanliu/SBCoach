@@ -1,24 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SBCoach</title>
-<link rel="stylesheet" href="style.css">
+<title>SBCoach – Train snowboard turns on a skateboard</title>
+<meta name="description" content="Learn skateboard basics, then train snowboard fundamentals (edge change, C-turn, S-turn) on a skateboard, with your iPhone as the coach. No account, no ads, no tracking.">
+<meta property="og:title" content="SBCoach – Train snowboard turns on a skateboard">
+<meta property="og:description" content="Your iPhone measures your edge angle and turns, scores every run and tells you what to fix next.">
+<meta property="og:image" content="img/icon.png">
+<meta name="theme-color" content="#f7893b">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="landing.css">
+<script>
+  // English or Traditional Chinese: the visitor's last choice, else the browser's language.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("sbcoach-lang"); } catch (e) {}
+    var lang = saved || (/^zh/i.test(navigator.language || "") ? "zh-Hant" : "en");
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+  })();
+</script>
 </head>
 <body>
-<nav><a href="./">SBCoach</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-<h1>SBCoach</h1>
-<p>Learn skateboard basics, then train snowboard fundamentals (edge change, C-turn, S-turn) on a
-skateboard, with your iPhone as the coach.</p>
-<ul>
-  <li>Bilingual lessons (English / 繁體中文) with step-by-step guides, animated demos and a YouTube search for each lesson</li>
-  <li>Voice-guided calibration, with the phone under the board or in a pocket</li>
-  <li>On-device scoring of edge holds, edge changes, C-turns and S-turns</li>
-  <li>No account, no ads, no tracking: everything stays on your iPhone</li>
-</ul>
-<hr>
-<p lang="zh-Hant">先學滑板基礎，再用滑板練單板滑雪的基本功（換刃、C 字轉、S 字轉），iPhone 就是你的教練。
-不需要帳號、沒有廣告、不追蹤，所有資料都留在你的手機上。</p>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="32" height="32">SBCoach</a>
+    <nav>
+      <a href="#how"><span lang="en">How it works</span><span lang="zh-Hant">怎麼運作</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="zh-Hant">功能</span></a>
+      <a href="#lessons"><span lang="en">Lessons</span><span lang="zh-Hant">課程</span></a>
+      <a href="support.html"><span lang="en">Support</span><span lang="zh-Hant">支援</span></a>
+    </nav>
+    <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language / 切換語言">
+      <span lang="en">中文</span><span lang="zh-Hant">English</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="eyebrow"><span lang="en">Skateboard × Snowboard coach for iPhone</span><span lang="zh-Hant">iPhone 上的滑板 × 單板滑雪教練</span></div>
+        <h1>
+          <span lang="en">Train snowboard turns on a skateboard.</span>
+          <span lang="zh-Hant">用滑板，練好單板滑雪轉彎。</span>
+        </h1>
+        <p>
+          <span lang="en">Strap your iPhone under the board or keep it in your pocket. SBCoach measures your edge angle and turns, scores every run, and tells you the one thing to fix next.</span>
+          <span lang="zh-Hant">把 iPhone 綁在板子底下或放進口袋。SBCoach 量測你的立刃角度和轉彎，替每一趟評分，並告訴你下一次最該改進的一件事。</span>
+        </p>
+        <div class="buttons">
+          <span class="button primary" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.21z"/></svg>
+            <span><span lang="en">App Store</span><span lang="zh-Hant">App Store</span>
+              <span class="soon"><span lang="en">· coming soon</span><span lang="zh-Hant">· 即將上架</span></span></span>
+          </span>
+          <a class="button secondary" href="https://github.com/yennanliu/SBCoach">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+            <span lang="en">Source on GitHub</span><span lang="zh-Hant">GitHub 原始碼</span>
+          </a>
+        </div>
+      </div>
+      <div class="phone">
+        <img lang="en" src="img/en-home.jpg" alt="SBCoach home screen: up next, weekly sessions and the last run's score" width="460" height="1000">
+        <img lang="zh-Hant" src="img/zh-Hant-home.jpg" alt="SBCoach 首頁：下一堂課、本週練習次數和上一趟的分數" width="460" height="1000" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2><span lang="en">How it works</span><span lang="zh-Hant">怎麼運作</span></h2>
+      <p class="lead"><span lang="en">No extra hardware: the motion sensors in your iPhone do the measuring.</span><span lang="zh-Hant">不需要額外的設備：iPhone 內建的動作感測器就能量測。</span></p>
+      <div class="steps">
+        <div class="step">
+          <h3><span lang="en">Place and calibrate</span><span lang="zh-Hant">放好手機、校正</span></h3>
+          <p><span lang="en">Strap the phone under the deck for the most accurate angles, or put it in a front pocket. A voice guides a 10-second calibration.</span><span lang="zh-Hant">手機綁在板子底下角度最準，也可以放進前口袋。語音會帶你完成 10 秒的校正。</span></p>
+        </div>
+        <div class="step">
+          <h3><span lang="en">Ride the drill</span><span lang="zh-Hant">照著練習滑</span></h3>
+          <p><span lang="en">Tap Go and ride. A spoken countdown and cues mean you never look at the screen while riding.</span><span lang="zh-Hant">按下開始就滑。語音倒數和提示，讓你滑行中完全不用看螢幕。</span></p>
+        </div>
+        <div class="step">
+          <h3><span lang="en">Get a score and one tip</span><span lang="zh-Hant">拿到分數和一個建議</span></h3>
+          <p><span lang="en">See your edge-angle chart and turn path, a score, and the single thing to work on next.</span><span lang="zh-Hant">看立刃角度圖、轉彎路徑和分數，以及下一次最該練的一件事。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top: 0">
+    <div class="wrap">
+      <h2><span lang="en">A coach in your pocket</span><span lang="zh-Hant">口袋裡的教練</span></h2>
+      <p class="lead"><span lang="en">From your first push to linked S-turns, and the habits that carry over to snow.</span><span lang="zh-Hant">從第一次蹬地到連續 S 字轉，練出能帶到雪地上的習慣。</span></p>
+      <div class="features">
+        <div class="feature"><div class="icon">📐</div>
+          <h3><span lang="en">Real edge angles</span><span lang="zh-Hant">真實的立刃角度</span></h3>
+          <p><span lang="en">Toe-side and heel-side angles, edge changes and turns, measured on every run.</span><span lang="zh-Hant">每一趟都量測前刃、後刃角度、換刃和轉彎。</span></p></div>
+        <div class="feature"><div class="icon">🏂</div>
+          <h3><span lang="en">Snowboard drills on land</span><span lang="zh-Hant">陸上單板訓練</span></h3>
+          <p><span lang="en">Edge rocking, single-edge glides, C-turns, S-turns, radius ladders and figure 8s.</span><span lang="zh-Hant">原地換刃搖擺、單刃滑行、C 字轉、S 字轉、半徑階梯、8 字形。</span></p></div>
+        <div class="feature"><div class="icon">🛹</div>
+          <h3><span lang="en">Surfskate or regular board</span><span lang="zh-Hant">衝浪滑板或一般滑板</span></h3>
+          <p><span lang="en">Each board type has its own thresholds. Regular or goofy, both work.</span><span lang="zh-Hant">每種板子有各自的門檻，regular 或 goofy 都可以。</span></p></div>
+        <div class="feature"><div class="icon">🎯</div>
+          <h3><span lang="en">One tip at a time</span><span lang="zh-Hant">一次一個建議</span></h3>
+          <p><span lang="en">Not a wall of numbers: the single change that will help most on the next try.</span><span lang="zh-Hant">不是一堆數字，而是下一次最有幫助的那一個改變。</span></p></div>
+        <div class="feature"><div class="icon">🗓️</div>
+          <h3><span lang="en">Weekly plan</span><span lang="zh-Hant">每週訓練計畫</span></h3>
+          <p><span lang="en">A step-by-step program, practice reminders, and a guide to what transfers to snow.</span><span lang="zh-Hant">循序漸進的課表、練習提醒，以及「哪些能用到雪上」指南。</span></p></div>
+        <div class="feature"><div class="icon">🎬</div>
+          <h3><span lang="en">Demos and guides</span><span lang="zh-Hant">示範與說明</span></h3>
+          <p><span lang="en">Animated demos and steps for every drill, plus a YouTube search for each lesson.</span><span lang="zh-Hant">每個練習都有動畫示範和步驟，每堂課都能一鍵搜尋 YouTube。</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" style="padding-top: 0">
+    <div class="wrap">
+      <h2><span lang="en">See it in action</span><span lang="zh-Hant">實際畫面</span></h2>
+      <p class="lead"><span lang="en">Real screens from the app.</span><span lang="zh-Hant">App 的真實畫面。</span></p>
+      <div class="shots">
+        <figure>
+          <img lang="en" src="img/en-lesson.jpg" alt="S-turn lesson with an animated demo" width="460" height="1000" loading="lazy">
+          <img lang="zh-Hant" src="img/zh-Hant-lesson.jpg" alt="S 字轉課程與動畫示範" width="460" height="1000" loading="lazy">
+          <figcaption><span lang="en">Every drill, demonstrated</span><span lang="zh-Hant">每個練習都有示範</span></figcaption>
+        </figure>
+        <figure>
+          <img lang="en" src="img/en-results.jpg" alt="Results: a score of 100, passed" width="460" height="1000" loading="lazy">
+          <img lang="zh-Hant" src="img/zh-Hant-results.jpg" alt="結果：100 分，已通過" width="460" height="1000" loading="lazy">
+          <figcaption><span lang="en">A score and one tip</span><span lang="zh-Hant">分數和一個建議</span></figcaption>
+        </figure>
+        <figure>
+          <img lang="en" src="img/en-charts.jpg" alt="Edge-angle chart and turn path" width="460" height="1000" loading="lazy">
+          <img lang="zh-Hant" src="img/zh-Hant-charts.jpg" alt="立刃角度圖和轉彎路徑" width="460" height="1000" loading="lazy">
+          <figcaption><span lang="en">Edge angle and turn path</span><span lang="zh-Hant">立刃角度和轉彎路徑</span></figcaption>
+        </figure>
+        <figure>
+          <img lang="en" src="img/en-home.jpg" alt="Home: up next and this week's sessions" width="460" height="1000" loading="lazy">
+          <img lang="zh-Hant" src="img/zh-Hant-home.jpg" alt="首頁：下一堂課和本週練習" width="460" height="1000" loading="lazy">
+          <figcaption><span lang="en">Your progress at a glance</span><span lang="zh-Hant">進度一目了然</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons" style="padding-top: 0">
+    <div class="wrap">
+      <h2><span lang="en">20 lessons, two tracks</span><span lang="zh-Hant">20 堂課，兩條路線</span></h2>
+      <p class="lead"><span lang="en">Every lesson is open from day one, in English and Traditional Chinese, and works offline.</span><span lang="zh-Hant">所有課程第一天就全部開放，中英文都有，離線也能用。</span></p>
+      <div class="tracks">
+        <div class="track">
+          <h3><span lang="en">Part A · Skateboard basics</span><span lang="zh-Hant">A 部分・滑板基礎</span></h3>
+          <ul class="chips">
+            <li><b>A0</b><span lang="en">Safety &amp; gear</span><span lang="zh-Hant">安全與裝備</span></li>
+            <li><b>A1</b><span lang="en">Find your stance</span><span lang="zh-Hant">找到你的站姿</span></li>
+            <li><b>A2</b><span lang="en">Standing balance</span><span lang="zh-Hant">原地平衡</span></li>
+            <li><b>A3</b><span lang="en">Push &amp; glide</span><span lang="zh-Hant">蹬地與滑行</span></li>
+            <li><b>A4</b><span lang="en">Stopping</span><span lang="zh-Hant">停止</span></li>
+            <li><b>A5</b><span lang="en">Lean turns</span><span lang="zh-Hant">壓板轉彎入門</span></li>
+            <li><b>A6</b><span lang="en">Kick turn</span><span lang="zh-Hant">Kick turn</span></li>
+            <li><b>A7</b><span lang="en">Tic-tac</span><span lang="zh-Hant">Tic-tac 推擺</span></li>
+          </ul>
+        </div>
+        <div class="track">
+          <h3><span lang="en">Part B · Snowboard on a skateboard</span><span lang="zh-Hant">B 部分・用滑板練單板</span></h3>
+          <ul class="chips">
+            <li><b>B1</b><span lang="en">Basic stance</span><span lang="zh-Hant">基本站姿</span></li>
+            <li><b>B2</b><span lang="en">Static edge rocking</span><span lang="zh-Hant">原地前後刃搖擺</span></li>
+            <li><b>B3</b><span lang="en">Single-edge glide</span><span lang="zh-Hant">單刃滑行</span></li>
+            <li><b>B4</b><span lang="en">Edge change</span><span lang="zh-Hant">換刃</span></li>
+            <li><b>B5</b><span lang="en">C-turn</span><span lang="zh-Hant">C 字轉</span></li>
+            <li><b>B6</b><span lang="en">S-turn</span><span lang="zh-Hant">S 字轉</span></li>
+            <li><b>B9</b><span lang="en">Radius ladder</span><span lang="zh-Hant">半徑階梯</span></li>
+            <li><b>B10</b><span lang="en">Figure 8</span><span lang="zh-Hant">8 字形</span></li>
+            <li><b>B11</b><span lang="en">S-turn, no foot down</span><span lang="zh-Hant">S 字轉：不踩地</span></li>
+            <li><b>B12</b><span lang="en">Flexion &amp; extension</span><span lang="zh-Hant">屈伸控制</span></li>
+            <li><b>B13</b><span lang="en">Look ahead</span><span lang="zh-Hant">視線看前方</span></li>
+            <li><b>B14</b><span lang="en">Quiet upper body</span><span lang="zh-Hant">穩定上半身</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <div class="privacy">
+        <h2><span lang="en">Private by design</span><span lang="zh-Hant">重視隱私</span></h2>
+        <p><span lang="en">Your rides are yours. Everything stays on your iPhone unless you choose to share it.</span><span lang="zh-Hant">你的練習紀錄屬於你。除非你主動分享，所有資料都留在你的 iPhone 上。</span></p>
+        <ul>
+          <li><span lang="en">No account</span><span lang="zh-Hant">不需要帳號</span></li>
+          <li><span lang="en">No ads</span><span lang="zh-Hant">沒有廣告</span></li>
+          <li><span lang="en">No tracking or analytics</span><span lang="zh-Hant">不追蹤、不分析</span></li>
+          <li><span lang="en">No third-party SDKs</span><span lang="zh-Hant">沒有第三方 SDK</span></li>
+          <li><span lang="en">Works offline</span><span lang="zh-Hant">可離線使用</span></li>
+        </ul>
+        <a href="privacy.html"><span lang="en">Read the privacy policy →</span><span lang="zh-Hant">閱讀隱私權政策 →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <p class="safety">
+        <span lang="en"><strong>Ride safely.</strong> Always wear a helmet, wrist guards and knee pads. Practice on a flat, empty area at low speed, and never look at your phone while riding. SBCoach gives training feedback, not professional instruction.</span>
+        <span lang="zh-Hant"><strong>請安全滑行。</strong>一定要戴安全帽、護腕、護膝，在平坦空曠的地方低速練習，滑行中絕對不要看手機。SBCoach 提供的是訓練回饋，不是專業教學。</span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SBCoach · <span lang="en">iPhone, iOS 15 or later</span><span lang="zh-Hant">iPhone，iOS 15 以上</span></span>
+    <nav>
+      <a href="privacy.html"><span lang="en">Privacy</span><span lang="zh-Hant">隱私權</span></a>
+      <a href="support.html"><span lang="en">Support</span><span lang="zh-Hant">支援</span></a>
+      <a href="https://github.com/yennanliu/SBCoach">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    var lang = document.documentElement.dataset.lang === "en" ? "zh-Hant" : "en";
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("sbcoach-lang", lang); } catch (e) {}
+  });
+</script>
 </body>
 </html>
