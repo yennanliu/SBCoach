@@ -7,8 +7,11 @@ final class Speaker {
 
     private let synthesizer = AVSpeechSynthesizer()
 
+    /// Over the rider's music, which is turned down while SBCoach speaks.
+    static let sessionOptions: AVAudioSession.CategoryOptions = [.duckOthers, .mixWithOthers]
+
     private init() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers, .mixWithOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: Self.sessionOptions)
     }
 
     func say(_ text: LocalizedText, interrupt: Bool = true) {

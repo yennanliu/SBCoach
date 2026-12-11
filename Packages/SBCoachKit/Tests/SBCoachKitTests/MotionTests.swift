@@ -33,6 +33,20 @@ import Testing
         #expect(throws: Calibration.Failure.notStill) { try Calibration(still: wobbly, toeLean: lean) }
     }
 
+    /// A real rider sways a little while standing still: a short wobble must not fail calibration.
+    @Test func acceptsABriefSway() throws {
+        let swaying = ride.samples(duration: 3, roll: { t in t > 1 && t < 1.2 ? 5 : 0 })
+        let lean = ride.samples(duration: 2, roll: { _ in 10 })
+        let cal = try Calibration(still: swaying, toeLean: lean)
+        #expect(abs(cal.roll(gravity: ride.level.rotated(around: ride.axis, degrees: 10)) - 10) < 0.5)
+    }
+
+    @Test func rejectsABigLurchWhileStill() {
+        let lurch = ride.samples(duration: 3, roll: { t in t > 1 && t < 1.2 ? 12 : 0 })
+        let lean = ride.samples(duration: 2, roll: { _ in 10 })
+        #expect(throws: Calibration.Failure.notStill) { try Calibration(still: lurch, toeLean: lean) }
+    }
+
     @Test func rejectsTinyLean() {
         let still = ride.samples(duration: 3, roll: { _ in 0 })
         let lean = ride.samples(duration: 2, roll: { _ in 1.5 })
@@ -95,4 +109,33 @@ import Testing
     #expect((decoded.level - calibration.level).length < 1e-5)
     #expect((decoded.rollAxis - calibration.rollAxis).length < 1e-5)
     #expect(recording.samples.count == 10)
+}
+
+/// A locked, suspended app gets no motion updates: the ride must say so, not score an empty recording.
+@Suite struct RecordingCheckTests {
+    let ride = SyntheticRide()
+
+    @Test func aFullRecordingIsComplete() {
+        let samples = ride.samples(duration: 10, roll: { _ in 0 })
+        #expect(RecordingCheck.isComplete(samples, seconds: 10, rateHz: 100))
+    }
+
+    @Test func noSamplesIsIncomplete() {
+        #expect(!RecordingCheck.isComplete([], seconds: 10, rateHz: 100))
+    }
+
+    @Test func samplesThatStopEarlyAreIncomplete() {
+        let samples = ride.samples(duration: 3, roll: { _ in 0 })
+        #expect(!RecordingCheck.isComplete(samples, seconds: 10, rateHz: 100))
+    }
+
+    @Test func aHoleInTheMiddleIsIncomplete() {
+        let samples = ride.samples(duration: 10, roll: { _ in 0 }).filter { $0.t < 4 || $0.t > 7 }
+        #expect(!RecordingCheck.isComplete(samples, seconds: 10, rateHz: 100))
+    }
+
+    @Test func aSlowRateIsIncomplete() {
+        let samples = ride.samples(duration: 10, roll: { _ in 0 }).enumerated().filter { $0.offset % 4 == 0 }.map(\.element)
+        #expect(!RecordingCheck.isComplete(samples, seconds: 10, rateHz: 100))
+    }
 }

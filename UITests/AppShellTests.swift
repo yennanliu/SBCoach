@@ -63,8 +63,9 @@ final class AppShellTests: XCTestCase {
         XCTAssertTrue(app.navigationBars.element.waitForExistence(timeout: 3))
     }
 
+    // On the board: in a pocket the ride starts right after calibration, and the ready screen goes by.
     func testDrillDemoOnLessonAndPractice() {
-        let app = launch(["-resetData", "YES"])
+        let app = launch(["-resetData", "YES", "-mount", "board"])
         onboard(app)
         let sTurn = app.button(containing: "B6")
         app.scroll(to: sTurn)

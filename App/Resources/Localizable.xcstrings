@@ -543,6 +543,16 @@
         }
       }
     },
+    "Hold to stop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住停止"
+          }
+        }
+      }
+    },
     "Home" : {
       "localizations" : {
         "zh-Hant" : {
@@ -619,6 +629,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "繼續練習"
+          }
+        }
+      }
+    },
+    "Keep your knees bent about the same while riding: in a pocket, bending them more reads like leaning onto your toes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑行時膝蓋彎曲的程度盡量維持一致：手機在口袋時，膝蓋彎更多會被當成壓腳尖。"
           }
         }
       }
@@ -823,12 +843,12 @@
         }
       }
     },
-    "Not enough sensor data. Try again." : {
+    "Not enough sensor data. Keep SBCoach open (locking the screen is fine) and try again." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感測器資料不足，請再試一次。"
+            "value" : "感測器資料不足。請保持 SBCoach 開啟（鎖定螢幕沒關係），再試一次。"
           }
         }
       }
@@ -1043,6 +1063,16 @@
         }
       }
     },
+    "Press and hold to stop." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住不放即可停止。"
+          }
+        }
+      }
+    },
     "Press your toes so the board tilts." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1093,6 +1123,16 @@
         }
       }
     },
+    "Put the phone in your pocket and step on in your riding stance." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把手機放進口袋，以滑行站姿站上板子。"
+          }
+        }
+      }
+    },
     "Recalibrate" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1109,6 +1149,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "錄製"
+          }
+        }
+      }
+    },
+    "Recording stopped" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錄製中斷"
           }
         }
       }
@@ -1182,6 +1232,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SBCoach 提供的是練習回饋，不是專業教學。練習風險請自行承擔。"
+          }
+        }
+      }
+    },
+    "SBCoach got no motion data for part of the ride, so it wasn't scored. You can lock the screen, but keep SBCoach open: don't switch to another app." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這趟滑行有一段時間沒有收到動作資料，所以沒有評分。可以鎖定螢幕，但請保持 SBCoach 開啟，不要切換到其他 App。"
           }
         }
       }
@@ -1456,12 +1516,32 @@
         }
       }
     },
+    "Tap Start, put the phone in your front pocket (you can lock it), then step on the board (on grass or carpet). Follow the voice: stand still, then lean onto your toes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點「開始」，把手機放進褲子前口袋（可以鎖定螢幕），再站上板子（在草地或地毯上）。跟著語音：先保持不動，再壓腳尖。"
+          }
+        }
+      }
+    },
     "The phone checks that your weight is centred and steady. It can't see your feet, so check where they are with this picture." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "手機會檢查重心是否置中、穩定，但看不到你的腳，請對照這張圖確認腳的位置。"
+          }
+        }
+      }
+    },
+    "The ride starts by itself after calibration: leave the phone in your pocket until it ends." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "校正完成後會自動開始滑行：結束前請把手機留在口袋裡。"
           }
         }
       }
@@ -1752,6 +1832,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "有推地"
+          }
+        }
+      }
+    },
+    "You can lock the screen: SBCoach keeps recording. Keep the app open, though: don't switch to another app." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以鎖定螢幕，SBCoach 會繼續錄製。但請保持 App 開啟，不要切換到其他 App。"
           }
         }
       }

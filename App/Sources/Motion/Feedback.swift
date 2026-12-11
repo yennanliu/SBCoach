@@ -9,7 +9,7 @@ enum Feedback {
         AudioServicesPlaySystemSound(1057)
     }
 
-    /// Keeps the screen on during practice, so motion updates and speech keep running.
+    /// Keeps the screen on during practice. If the rider locks it anyway, `BackgroundAudio` keeps recording.
     static func keepScreenAwake(_ awake: Bool) {
         UIApplication.shared.isIdleTimerDisabled = awake
     }
@@ -18,4 +18,6 @@ enum Feedback {
 extension Prompt {
     static let countdown = LocalizedText(en: "Get ready. Three, two, one, go!", zhTW: "準備。三、二、一，開始！")
     static let passed = LocalizedText(en: "Passed! Well done.", zhTW: "過關！做得好。")
+    static let interrupted = LocalizedText(en: "The recording stopped. Keep SBCoach open and try again.",
+                                           zhTW: "錄製中斷了。請保持 SBCoach 開啟，再試一次。")
 }

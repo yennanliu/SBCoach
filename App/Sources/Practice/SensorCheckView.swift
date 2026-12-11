@@ -23,7 +23,12 @@ struct SensorCheckView: View {
             }
         }
         .navigationTitle("Sensor check")
-        .onDisappear { session.stop() }
+        // Keeps reading with the screen locked, to test a phone in a pocket.
+        .onAppear { BackgroundAudio.shared.begin() }
+        .onDisappear {
+            session.stop()
+            BackgroundAudio.shared.end()
+        }
     }
 
     private func live(_ calibration: Calibration) -> some View {

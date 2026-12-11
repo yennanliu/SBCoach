@@ -18,6 +18,8 @@ struct MountGuideView: View {
             Section {
                 GuideStep(symbol: "figure.stand", text: "Put the phone in a front trouser pocket or a tight armband, so it doesn't bounce.")
                 GuideStep(symbol: "arrow.triangle.2.circlepath", text: "Calibrate again every time you put it back in the pocket.")
+                GuideStep(symbol: "lock.iphone", text: "You can lock the screen: SBCoach keeps recording. Keep the app open, though: don't switch to another app.")
+                GuideStep(symbol: "exclamationmark.circle", text: "Keep your knees bent about the same while riding: in a pocket, bending them more reads like leaning onto your toes.")
             } header: {
                 Text("In your pocket (safest)")
             } footer: {
