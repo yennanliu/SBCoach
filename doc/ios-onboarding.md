@@ -46,7 +46,8 @@ Then invite the other people under **Users and Access** in
 uploads builds and submits, *Developer* for people who only build.
 
 Without a membership, a free Apple ID can still put the app on **your own** iPhone from Xcode (the
-install expires after 7 days). That is enough for the device smoke test, but not for TestFlight.
+install expires after 7 days). That is enough for the device smoke test, but not for TestFlight:
+`make device` does it in one step and can refresh the 7 days by itself ([install-on-iphone.md](install-on-iphone.md)).
 
 ## 3. Signing
 
