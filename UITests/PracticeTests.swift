@@ -96,8 +96,8 @@ final class PracticeTests: XCTestCase {
         stop.tap()
         XCTAssertTrue(app.staticTexts["Press and hold to stop."].waitForExistence(timeout: 3), "a tap alone doesn't stop")
         stop.press(forDuration: 1.2)
-        let verdict = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Passed", "Keep practicing"])).firstMatch
-        XCTAssertTrue(verdict.waitForExistence(timeout: 20), "holding Stop should end the ride")
+        // A few seconds of riding can't pass B6 and the ride has 45 s left: only Stop ends it this soon.
+        XCTAssertTrue(app.staticTexts["Keep practicing"].waitForExistence(timeout: 10), "holding Stop should end the ride")
         screenshot("pocket results")
     }
 

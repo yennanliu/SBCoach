@@ -26,6 +26,8 @@ struct PracticeView: View {
     @State private var stopRequested = false
     @State private var rideTask: Task<Void, Never>?
     @State private var showHoldHint = false
+    /// False once the screen is gone: a calibration finishing late must not start a ride.
+    @State private var isVisible = false
 
     var body: some View {
         Group {
@@ -46,8 +48,12 @@ struct PracticeView: View {
         .navigationBarTitleDisplayMode(.inline)
         // Screen-on in a pocket, a touch on Back would end the ride.
         .navigationBarBackButtonHidden(rideTask != nil)
-        .onAppear { Feedback.keepScreenAwake(true) }
+        .onAppear {
+            isVisible = true
+            Feedback.keepScreenAwake(true)
+        }
         .onDisappear {
+            isVisible = false
             rideTask?.cancel()
             session.stop()
             Feedback.keepScreenAwake(false)
@@ -148,7 +154,7 @@ struct PracticeView: View {
     /// calibration: the ride starts by itself. Under the board the phone stays put, so Go waits for a tap.
     private func calibrated(_ calibration: Calibration) {
         stage = .ready(calibration)
-        if mount == .pocket { startRide(calibration) }
+        if mount == .pocket && isVisible { startRide(calibration) }
     }
 
     /// After a pocket ride the phone came out to show the results: calibrate again once it is back in.

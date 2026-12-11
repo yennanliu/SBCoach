@@ -41,6 +41,15 @@ import Testing
         #expect(abs(cal.roll(gravity: ride.level.rotated(around: ride.axis, degrees: 10)) - 10) < 0.5)
     }
 
+    /// Exactly 90 % within 3° passes.
+    @Test func acceptsExactlyTheNinetyPercentBoundary() throws {
+        let still = (0..<300).map { i in
+            ride.samples(duration: 0.01, roll: { _ in i < 270 ? 0 : (i < 285 ? 5 : -5) })[0]
+        }
+        let lean = ride.samples(duration: 2, roll: { _ in 10 })
+        _ = try Calibration(still: still, toeLean: lean)
+    }
+
     @Test func rejectsABigLurchWhileStill() {
         let lurch = ride.samples(duration: 3, roll: { t in t > 1 && t < 1.2 ? 12 : 0 })
         let lean = ride.samples(duration: 2, roll: { _ in 10 })

@@ -16,6 +16,7 @@ struct CalibrationView: View {
     /// In `@State`, not observed: this screen only starts and stops it.
     @State private var recorder = MotionRecorder(simulation: .calibration)
     @AppStorage(SettingsKey.mount) private var mount: MountMode = .pocket
+    @State private var runTask: Task<Void, Never>?
 
     var body: some View {
         VStack(spacing: 24) {
@@ -37,7 +38,7 @@ struct CalibrationView: View {
             }
             if phase == .intro || isFailure {
                 Button(isFailure ? "Try again" : "Start calibration") {
-                    Task { await run() }
+                    runTask = Task { await run() }
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -47,7 +48,11 @@ struct CalibrationView: View {
         .padding()
         // Screen-on in a pocket, a touch on Back would cancel the calibration.
         .navigationBarBackButtonHidden(phase != .intro && !isFailure)
-        .onDisappear { recorder.stop() }
+        .onDisappear {
+            // Leaving mid-calibration (e.g. another tab) must not carry on and start a pocket ride unseen.
+            runTask?.cancel()
+            recorder.stop()
+        }
     }
 
     private var isFailure: Bool {
@@ -62,18 +67,21 @@ struct CalibrationView: View {
         phase = .getReady
         Speaker.shared.say(mount == .pocket ? Prompt.pocketGetReady : Prompt.getReady)
         try? await Task.sleep(seconds: mount == .pocket ? 8 : 5)
+        guard !Task.isCancelled else { return }
 
         phase = .still
         Speaker.shared.say(Prompt.standStill)
         recorder.start()
         let start = ProcessInfo.processInfo.systemUptime
         try? await Task.sleep(seconds: 3.5)
+        guard !Task.isCancelled else { return }
         let stillCount = recorder.samples.count
 
         phase = .lean
         Speaker.shared.say(Prompt.leanToes)
         try? await Task.sleep(seconds: 3)
         let all = recorder.stop()
+        guard !Task.isCancelled else { return }
         guard RecordingCheck.isComplete(all, seconds: ProcessInfo.processInfo.systemUptime - start,
                                         rateHz: MotionRecorder.rateHz) else {
             Speaker.shared.say(Prompt.failed)

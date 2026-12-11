@@ -21,14 +21,19 @@ final class BackgroundAudio {
             guard let self, users > 0,
                   let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                   AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
-            try? AVAudioSession.sharedInstance().setActive(true)
-            try? engine?.start()
+            if let engine {
+                try? AVAudioSession.sharedInstance().setActive(true)
+                try? engine.start()
+            } else {
+                start()
+            }
         }
     }
 
     func begin() {
         users += 1
-        guard users == 1 else { return }
+        // Also retries when an earlier start failed (e.g. during a call), not only for the first user.
+        guard engine == nil else { return }
         #if !targetEnvironment(simulator)
         start()
         #endif
@@ -44,6 +49,8 @@ final class BackgroundAudio {
 
     private func start() {
         let session = AVAudioSession.sharedInstance()
+        // Same mix-only category as Speaker (it must not duck the rider's music for the whole ride).
+        _ = Speaker.shared
         try? session.setCategory(.playback, options: Speaker.sessionOptions)
         try? session.setActive(true)
 

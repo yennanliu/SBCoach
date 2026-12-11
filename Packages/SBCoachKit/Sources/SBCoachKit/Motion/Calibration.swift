@@ -39,8 +39,9 @@ public struct Calibration: Codable, Equatable, Sendable {
         guard still.count >= 10, toeLean.count >= 10 else { throw Failure.notEnoughData }
 
         let level = Vector3.mean(still.map(\.gravity)).normalized
-        let wobble = still.map { $0.gravity.angle(to: level) }.sorted()
-        guard wobble[wobble.count * 9 / 10] <= Self.maxStillDeviationDeg, wobble.last! <= Self.maxStillPeakDeg else {
+        let wobble = still.map { $0.gravity.angle(to: level) }
+        let steady = wobble.filter { $0 <= Self.maxStillDeviationDeg }.count
+        guard steady * 10 >= wobble.count * 9, wobble.max()! <= Self.maxStillPeakDeg else {
             throw Failure.notStill
         }
 
